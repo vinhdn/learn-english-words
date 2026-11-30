@@ -72,7 +72,7 @@ Samantha là giọng hệ thống, chưa phải neural TTS hiện đại. Nếu 
 | Thuộc tính | Giá trị |
 |---|---|
 | Giọng | `en-US-AvaNeural` qua `edge-tts` (neural, English US) |
-| File | 306 MP3 `public/audio/ioe-*.mp3`: 200 từ + mẫu câu, câu điền từ, câu sắp xếp |
+| File | 414 MP3 `public/audio/ioe-*.mp3`: 239 từ + mẫu câu, câu điền từ, câu sắp xếp (gồm câu nâng cao cấp xã) |
 | Tốc độ | từ -15%, câu -8% so với tốc độ mặc định của giọng |
 | Xử lý | cắt khoảng lặng đầu/cuối, rồi -17 LUFS, 140ms đầu, 280ms cuối, mono 44.1kHz 64kbps |
 | Tên file | `ioeAudioKey(text)` trong `src/data/ioe.ts`; app và script dùng chung hàm này |

@@ -6,6 +6,8 @@ import {
   Palette, PenLine, Pencil, Pizza, Plane, Popcorn, Presentation, Puzzle, Rabbit, Rainbow, Rat, Ruler,
   Sailboat, Scissors, Shirt, Smile, Snail, Snowflake, Sofa, Squirrel, Star, Sun, TrainFront, TreeDeciduous,
   Turtle, Tv, Umbrella, UsersRound, Utensils, Volleyball, Waves, Wind, Hash, Shapes,
+  Store, TreePalm, Tractor, ShoppingCart, Hospital, Library, Clapperboard, Bus, Stethoscope, MicVocal,
+  CalendarDays, Calendar, Sunset,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -37,11 +39,14 @@ export interface IoeSentence {
   answer: string
   options: string[]
   hint: string
+  /** 2 = harder item used mainly in the commune-level (cấp xã) mock exam. */
+  level?: 1 | 2
 }
 
 export interface IoeReorder {
   topicId: string
   sentence: string
+  level?: 1 | 2
 }
 
 const word = (english: string, vietnamese: string, visual?: IoeVisual): IoeWord => ({ english, vietnamese, visual })
@@ -229,7 +234,7 @@ export const IOE_TOPICS: IoeTopic[] = [
     words: [
       word('read', 'đọc', icon(BookOpen)), word('write', 'viết', icon(PenLine)), word('draw', 'vẽ', icon(Paintbrush)),
       word('sing', 'hát', icon(Music)), word('sleep', 'ngủ', icon(BedDouble)), word('swim', 'bơi', icon(Waves)),
-      word('eat', 'ăn', icon(Utensils)), word('drink', 'uống', icon(GlassWater)), word('cook', 'nấu ăn', icon(ChefHat)),
+      word('eat', 'ăn', icon(Utensils)), word('drink', 'uống', icon(GlassWater)), word('climb', 'leo, trèo'),
       word('ride', 'đạp xe/cưỡi', icon(Bike)), word('run', 'chạy'), word('jump', 'nhảy'), word('walk', 'đi bộ'),
       word('dance', 'nhảy múa'), word('fly', 'bay'), word('sit', 'ngồi'), word('stand', 'đứng'), word('play', 'chơi'),
     ],
@@ -247,6 +252,47 @@ export const IOE_TOPICS: IoeTopic[] = [
       word('fine', 'khỏe'), word('scared', 'sợ hãi'), word('sleepy', 'buồn ngủ'),
     ],
     patterns: ['I am happy.', 'How are you? – I’m fine, thank you.', 'I am hungry. I want some rice.', 'Are you tired? – Yes, I am.'],
+  },
+  {
+    id: 'places',
+    title: 'Nơi chốn',
+    english: 'Places',
+    icon: Store,
+    color: '#4F46E5',
+    words: [
+      word('zoo', 'sở thú'), word('park', 'công viên', icon(TreePalm)), word('farm', 'nông trại', icon(Tractor)),
+      word('shop', 'cửa hàng', icon(Store)), word('supermarket', 'siêu thị', icon(ShoppingCart)),
+      word('hospital', 'bệnh viện', icon(Hospital)), word('library', 'thư viện', icon(Library)), word('cinema', 'rạp chiếu phim', icon(Clapperboard)),
+      word('playground', 'sân chơi'), word('village', 'làng quê'), word('city', 'thành phố'), word('bus stop', 'trạm xe buýt', icon(Bus)), word('market', 'chợ'),
+    ],
+    patterns: ['Let’s go to the zoo.', 'Where are you? – I’m at the park.', 'I can see a cow on the farm.', 'We buy food at the supermarket.'],
+  },
+  {
+    id: 'jobs',
+    title: 'Nghề nghiệp',
+    english: 'Jobs',
+    icon: Stethoscope,
+    color: '#0F766E',
+    words: [
+      word('doctor', 'bác sĩ', icon(Stethoscope)), word('nurse', 'y tá'), word('farmer', 'nông dân'), word('driver', 'tài xế'),
+      word('chef', 'đầu bếp'), word('singer', 'ca sĩ', icon(MicVocal)), word('dancer', 'vũ công'), word('pilot', 'phi công'),
+      word('baker', 'thợ làm bánh'), word('police officer', 'cảnh sát'), word('worker', 'công nhân'), word('firefighter', 'lính cứu hỏa'),
+    ],
+    patterns: ['What does your father do? – He is a doctor.', 'My mother is a nurse.', 'I want to be a pilot.', 'A farmer works on a farm.'],
+  },
+  {
+    id: 'time',
+    title: 'Ngày trong tuần & thời gian',
+    english: 'Days & Time',
+    icon: CalendarDays,
+    color: '#BE185D',
+    words: [
+      word('Monday', 'thứ Hai'), word('Tuesday', 'thứ Ba'), word('Wednesday', 'thứ Tư'), word('Thursday', 'thứ Năm'),
+      word('Friday', 'thứ Sáu'), word('Saturday', 'thứ Bảy'), word('Sunday', 'Chủ nhật'), word('today', 'hôm nay', icon(Calendar)),
+      word('week', 'tuần'), word('birthday', 'sinh nhật'), word('afternoon', 'buổi chiều', icon(Sunset)), word('evening', 'buổi tối (chiều tối)'),
+      word('time', 'thời gian'), word('month', 'tháng'),
+    ],
+    patterns: ['What day is it today? – It’s Monday.', 'What time is it? – It’s seven o’clock.', 'I go to school on Monday.', 'Happy birthday to you!'],
   },
 ]
 
@@ -298,6 +344,57 @@ export const IOE_SENTENCES: IoeSentence[] = [
   { topicId: 'feelings', text: 'How are you? – I’m ___, thank you.', answer: 'fine', options: ['fine', 'seven', 'Nam'], hint: 'Đáp lời hỏi thăm sức khỏe.' },
   { topicId: 'feelings', text: 'I’m ___. I want some bread.', answer: 'hungry', options: ['hungry', 'thirsty', 'happy'], hint: 'Đói thì muốn ăn.' },
   { topicId: 'feelings', text: 'I ___ happy.', answer: 'am', options: ['am', 'is', 'are'], hint: '“I” đi với “am”.' },
+  // Level 2: harder grammar for the commune-level exam.
+  ...([
+    ['numbers', 'There ___ three books on the desk.', 'are', ['are', 'is', 'am'], 'Nhiều đồ vật dùng “There are”.'],
+    ['animals', 'There ___ a cat under the table.', 'is', ['is', 'are', 'am'], 'Một con vật dùng “There is”.'],
+    ['home', 'The ball is ___ the chair. (bên dưới)', 'under', ['under', 'on', 'in'], 'under = bên dưới.'],
+    ['home', 'The dog is ___ the door. (phía sau)', 'behind', ['behind', 'under', 'on'], 'behind = phía sau.'],
+    ['home', 'The lamp is ___ the bed. (bên cạnh)', 'next to', ['next to', 'in', 'under'], 'next to = bên cạnh.'],
+    ['home', 'Where ___ my shoes? – They are under the bed.', 'are', ['are', 'is', 'am'], '“shoes” số nhiều nên dùng “are”.'],
+    ['school', 'What are these? – They ___ rulers.', 'are', ['are', 'is', 'am'], '“They” đi với “are”.'],
+    ['school', 'What’s this? – It’s ___ orange pencil.', 'an', ['an', 'a', 'two'], 'Trước “orange” (nguyên âm o) dùng “an”.'],
+    ['clothes', 'What’s that? – It’s ___ umbrella.', 'an', ['an', 'a', 'the'], 'Trước “umbrella” (nguyên âm u) dùng “an”.'],
+    ['family', 'This is my sister. ___ name is Lan.', 'Her', ['Her', 'His', 'My'], 'Tên của bạn nữ: “Her name”.'],
+    ['family', 'This is my brother. ___ name is Minh.', 'His', ['His', 'Her', 'Your'], 'Tên của bạn nam: “His name”.'],
+    ['family', 'He ___ a big dog.', 'has', ['has', 'have', 'is'], '“He/She” đi với “has”.'],
+    ['body', 'My sister ___ long hair.', 'has', ['has', 'have', 'are'], '“My sister” = she, dùng “has”.'],
+    ['body', 'I brush my ___ every morning.', 'teeth', ['teeth', 'hair', 'ears'], 'Đánh răng: brush my teeth.'],
+    ['body', 'Wash your ___ before you eat.', 'hands', ['hands', 'legs', 'eyes'], 'Rửa tay trước khi ăn.'],
+    ['actions', 'Can he swim? – No, he ___.', 'can’t', ['can’t', 'can', 'isn’t'], 'Trả lời “Không” với “Can” dùng can’t.'],
+    ['actions', 'I can run, but I ___ swim.', 'can’t', ['can’t', 'can', 'don’t'], '“but” (nhưng) báo ý ngược lại.'],
+    ['actions', '___ you dance? – Yes, I can.', 'Can', ['Can', 'Do', 'Are'], 'Câu trả lời “I can” nên hỏi bằng “Can”.'],
+    ['actions', 'Let’s ___ a picture.', 'draw', ['draw', 'drink', 'sleep'], 'Vẽ tranh: draw a picture.'],
+    ['toys', 'I can ___ a kite.', 'fly', ['fly', 'read', 'eat'], 'Thả diều: fly a kite.'],
+    ['food', 'Do you like milk? – No, I ___.', 'don’t', ['don’t', 'can’t', 'isn’t'], 'Trả lời “Không” với “Do you” dùng don’t.'],
+    ['food', '___ you like bananas? – Yes, I do.', 'Do', ['Do', 'Can', 'Are'], 'Câu trả lời “I do” nên hỏi bằng “Do”.'],
+    ['food', 'I have two ___.', 'boxes', ['boxes', 'boxs', 'box'], '“box” thêm “es” thành boxes.'],
+    ['numbers', 'How many ___ are there? – There are two.', 'pens', ['pens', 'pen', 'a pen'], 'Sau “How many” dùng danh từ số nhiều.'],
+    ['numbers', 'Ten minus four is ___.', 'six', ['six', 'five', 'seven'], '10 − 4 = 6.'],
+    ['numbers', 'Seven and eight is ___.', 'fifteen', ['fifteen', 'fourteen', 'fifty'], '7 + 8 = 15.'],
+    ['greetings', 'Is this your bag? – Yes, ___ is.', 'it', ['it', 'he', 'she'], 'Đồ vật dùng “it”.'],
+    ['greetings', 'Are they your friends? – Yes, they ___.', 'are', ['are', 'is', 'do'], '“they” đi với “are”.'],
+    ['greetings', '___ are you? – I’m fine, thanks.', 'How', ['How', 'What', 'Who'], 'Hỏi thăm sức khỏe: How are you?'],
+    ['greetings', 'Good ___! – It’s seven o’clock in the morning.', 'morning', ['morning', 'night', 'evening'], 'Buổi sáng: Good morning.'],
+    ['nature', 'It’s ___ today. Take your umbrella.', 'rainy', ['rainy', 'sunny', 'hot'], 'Mang ô vì trời mưa.'],
+    ['nature', 'Fish live in the ___.', 'water', ['water', 'tree', 'sky'], 'Cá sống dưới nước.'],
+    ['animals', 'A cow lives on a ___.', 'farm', ['farm', 'zoo', 'shop'], 'Bò sống ở nông trại.'],
+    ['animals', 'A monkey can ___ trees.', 'climb', ['climb', 'swim', 'read'], 'Khỉ trèo cây: climb.'],
+    ['places', 'We can see lions at the ___.', 'zoo', ['zoo', 'farm', 'school'], 'Xem sư tử ở sở thú.'],
+    ['places', 'I buy food at the ___.', 'supermarket', ['supermarket', 'hospital', 'library'], 'Mua đồ ăn ở siêu thị.'],
+    ['places', 'I read books in the ___.', 'library', ['library', 'kitchen', 'pool'], 'Đọc sách ở thư viện.'],
+    ['jobs', 'My father works in a hospital. He is a ___.', 'doctor', ['doctor', 'farmer', 'pilot'], 'Làm ở bệnh viện: bác sĩ.'],
+    ['jobs', 'A ___ flies a plane.', 'pilot', ['pilot', 'driver', 'chef'], 'Phi công lái máy bay.'],
+    ['jobs', 'A ___ cooks food in a restaurant.', 'chef', ['chef', 'nurse', 'singer'], 'Đầu bếp nấu ăn.'],
+    ['time', 'What ___ is it today? – It’s Monday.', 'day', ['day', 'time', 'colour'], 'Hỏi thứ: What day…?'],
+    ['time', 'What ___ is it? – It’s nine o’clock.', 'time', ['time', 'day', 'old'], 'Hỏi giờ: What time…?'],
+    ['time', 'I go to school ___ Monday.', 'on', ['on', 'in', 'at'], 'Trước thứ trong tuần dùng “on”.'],
+    ['time', 'I get up ___ six o’clock.', 'at', ['at', 'on', 'in'], 'Trước giờ dùng “at”.'],
+    ['time', 'The day after Friday is ___.', 'Saturday', ['Saturday', 'Thursday', 'Sunday'], 'Sau thứ Sáu là thứ Bảy.'],
+    ['time', 'Sunday, Monday, ___, Wednesday.', 'Tuesday', ['Tuesday', 'Thursday', 'Friday'], 'Thứ tự: Chủ nhật, thứ Hai, thứ Ba.'],
+    ['feelings', 'She is crying. She is ___.', 'sad', ['sad', 'happy', 'hungry'], 'Khóc vì buồn.'],
+    ['feelings', 'I want to sleep. I’m ___.', 'sleepy', ['sleepy', 'thirsty', 'angry'], 'Muốn ngủ: buồn ngủ.'],
+  ] as const).map(([topicId, text, answer, options, hint]) => ({ topicId, text, answer, options: [...options], hint, level: 2 as const })),
 ]
 
 export const IOE_REORDERS: IoeReorder[] = [
@@ -330,6 +427,27 @@ export const IOE_REORDERS: IoeReorder[] = [
   { topicId: 'actions', sentence: 'I can sing a song.' },
   { topicId: 'feelings', sentence: 'I am happy.' },
   { topicId: 'feelings', sentence: 'Are you hungry?' },
+  { topicId: 'places', sentence: 'Let’s go to the zoo.' },
+  { topicId: 'jobs', sentence: 'My mother is a nurse.' },
+  { topicId: 'time', sentence: 'What day is it today?' },
+  ...([
+    ['numbers', 'There are two cats on the bed.'],
+    ['home', 'The ball is under the chair.'],
+    ['home', 'Where are my shoes?'],
+    ['time', 'What time is it?'],
+    ['time', 'I go to school on Monday.'],
+    ['body', 'She has long black hair.'],
+    ['food', 'Do you like ice cream?'],
+    ['family', 'This is her new doll.'],
+    ['numbers', 'How many pens do you have?'],
+    ['jobs', 'My father is a doctor.'],
+    ['actions', 'I can’t ride a bike.'],
+    ['greetings', 'They are my friends.'],
+    ['places', 'We buy food at the supermarket.'],
+    ['animals', 'A monkey can climb trees.'],
+    ['actions', 'Can you fly a kite?'],
+    ['time', 'Happy birthday to you!'],
+  ] as const).map(([topicId, sentence]) => ({ topicId, sentence, level: 2 as const })),
 ]
 
 export const IOE_FORMATS = [
@@ -359,7 +477,62 @@ export type IoeQuestion =
 
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'
 const VOWELS = 'aeiou'
-const ODD_TOPICS = ['colors', 'numbers', 'family', 'school', 'toys', 'animals', 'food', 'body', 'clothes', 'home', 'nature', 'actions', 'feelings']
+const ODD_TOPICS = ['colors', 'numbers', 'family', 'school', 'toys', 'animals', 'food', 'body', 'clothes', 'home', 'nature', 'actions', 'feelings', 'places', 'jobs', 'time']
+/** Topic pairs that look closer together, used for harder odd-one-out questions. */
+const RELATED_TOPICS: [string, string][] = [
+  ['animals', 'food'], ['clothes', 'body'], ['home', 'places'], ['jobs', 'family'], ['actions', 'feelings'],
+  ['colors', 'numbers'], ['school', 'toys'], ['nature', 'places'], ['time', 'numbers'], ['food', 'home'],
+]
+/** Words that belong to two groups (fish = animal/food, orange = colour/fruit…), never used in odd-one-out. */
+const ODD_EXCLUDE = new Set(['fish', 'orange', 'water', 'star', 'chef', 'kitchen'])
+/** Letters children often confuse; used as distractors in harder missing-letter questions. */
+const LOOKALIKE_LETTERS: Record<string, string> = {
+  b: 'dpq', d: 'bpq', p: 'bdq', q: 'bdp', m: 'nwu', n: 'mhu', u: 'nvo', v: 'wyu', w: 'vmu',
+  a: 'eou', e: 'aio', i: 'eyl', o: 'aeu', c: 'kes', k: 'cgh', s: 'czx', g: 'jqy', j: 'gyi',
+  l: 'iet', t: 'fld', f: 'tvh', h: 'nkb', r: 'ln', y: 'ijv', x: 'zks', z: 'sx',
+}
+
+export type IoeDifficulty = 1 | 2
+
+export interface IoeExamPreset {
+  id: 'quick' | 'school' | 'commune'
+  /** Value stored in IoeAttempt.topicId; quick keeps null for compatibility with earlier results. */
+  attemptId: string | null
+  title: string
+  subtitle: string
+  description: string
+  questions: number
+  seconds: number
+  difficulty: IoeDifficulty
+  /** Exam mode: no feedback between questions, answers auto-advance, review at the end. */
+  exam: boolean
+  plan: Partial<Record<IoeQuestionKind, number>>
+}
+
+export const IOE_EXAMS: IoeExamPreset[] = [
+  {
+    id: 'quick', attemptId: null, title: 'Khởi động', subtitle: '20 câu · 5 phút',
+    description: 'Có báo đúng/sai và giải thích sau từng câu. Hợp để làm quen dạng bài.',
+    questions: 20, seconds: 5 * 60, difficulty: 1, exam: false,
+    plan: { picture: 4, listen: 3, 'missing-letter': 3, unscramble: 2, 'odd-one-out': 2, 'fill-blank': 4, reorder: 2 },
+  },
+  {
+    id: 'school', attemptId: 'exam:school', title: 'Đề cấp trường', subtitle: '100 câu · 15 phút',
+    description: 'Giống áp lực thi thật: khoảng 9 giây mỗi câu, chọn xong tự sang câu mới, xem đáp án ở cuối bài.',
+    questions: 100, seconds: 15 * 60, difficulty: 1, exam: true,
+    plan: { picture: 20, listen: 16, 'missing-letter': 16, unscramble: 8, 'odd-one-out': 10, 'fill-blank': 22, reorder: 8 },
+  },
+  {
+    id: 'commune', attemptId: 'exam:commune', title: 'Đề cấp xã', subtitle: '100 câu · 15 phút · khó hơn',
+    description: 'Nhiều câu ngữ pháp hơn (there is/are, his/her, can’t, on/at, giới từ), đáp án nhiễu gần giống nhau, từ dài hơn.',
+    questions: 100, seconds: 15 * 60, difficulty: 2, exam: true,
+    plan: { picture: 14, listen: 14, 'missing-letter': 16, unscramble: 10, 'odd-one-out': 12, 'fill-blank': 26, reorder: 8 },
+  },
+]
+
+export function examById(id: IoeExamPreset['id']): IoeExamPreset {
+  return IOE_EXAMS.find((exam) => exam.id === id) ?? IOE_EXAMS[0]
+}
 
 function shuffle<T>(items: readonly T[]): T[] {
   const copy = [...items]
@@ -379,55 +552,118 @@ export function topicById(id: string): IoeTopic {
 }
 
 const allWords = IOE_TOPICS.flatMap((topic) => topic.words)
-const isSimpleWord = (value: string) => /^[a-z]+$/.test(value)
+const isSimpleWord = (value: string) => /^[A-Za-z]+$/.test(value)
 
-function wordOptions(answer: IoeWord, topic: IoeTopic): string[] {
+/** Higher score = looks/sounds more like the answer (same start, similar length, shared letters). */
+function similarity(a: string, b: string): number {
+  const x = a.toLowerCase()
+  const y = b.toLowerCase()
+  let score = 0
+  if (x[0] === y[0]) score += 3
+  if (x.slice(-2) === y.slice(-2)) score += 2
+  score += Math.max(0, 2 - Math.abs(x.length - y.length))
+  const letters = new Set(x)
+  score += [...new Set(y)].filter((letter) => letters.has(letter)).length * 0.5
+  return score
+}
+
+const sameVisual = (a: IoeWord, b: IoeWord) => Boolean(a.visual && b.visual && (
+  (a.visual.icon && a.visual.icon === b.visual.icon) || (a.visual.swatch && a.visual.swatch === b.visual.swatch) || (a.visual.glyph && a.visual.glyph === b.visual.glyph)
+))
+
+function wordOptions(answer: IoeWord, topic: IoeTopic, difficulty: IoeDifficulty): string[] {
+  // Never offer a distractor drawn with the same picture (sun/morning, bed/sleep…).
+  const allowed = (item: IoeWord) => item.english !== answer.english && !sameVisual(item, answer)
   const pool = topic.words.length >= 4 ? topic.words : allWords
-  const distractors = shuffle(pool.filter((item) => item.english !== answer.english)).slice(0, 3)
-  return shuffle([answer.english, ...distractors.map((item) => item.english)])
+  const sameTopic = shuffle(pool.filter(allowed))
+  if (difficulty === 1) return shuffle([answer.english, ...sameTopic.slice(0, 3).map((item) => item.english)])
+
+  const lookalikes = allWords
+    .filter((item) => allowed(item) && !item.english.includes(' '))
+    .map((item) => ({ item, score: similarity(answer.english, item.english) + Math.random() }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6)
+    .map(({ item }) => item)
+  const chosen: string[] = []
+  for (const item of [...shuffle(lookalikes).slice(0, 2), ...sameTopic]) {
+    if (chosen.length >= 3) break
+    if (!chosen.includes(item.english)) chosen.push(item.english)
+  }
+  return shuffle([answer.english, ...chosen])
 }
 
 let questionCounter = 0
 const nextId = () => `ioe-${Date.now()}-${(questionCounter += 1)}`
 
-function makeWordQuestion(kind: 'picture' | 'listen' | 'missing-letter' | 'unscramble', topic: IoeTopic, used: Set<string>): IoeQuestion | null {
-  const candidates = topic.words.filter((item) => {
-    if (used.has(`${kind}:${item.english}`)) return false
-    if (kind === 'picture') return Boolean(item.visual)
-    if (kind === 'missing-letter') return isSimpleWord(item.english) && item.english.length >= 3
-    if (kind === 'unscramble') return isSimpleWord(item.english) && item.english.length >= 3 && item.english.length <= 8
-    return true
-  })
+interface BuildContext {
+  used: Set<string>
+  difficulty: IoeDifficulty
+  /** Topic drills use every level of their own topic; mixed exams pick by difficulty. */
+  scoped: boolean
+}
+
+type WordKind = 'picture' | 'listen' | 'missing-letter' | 'unscramble'
+
+function wordFits(kind: WordKind, value: string, difficulty: IoeDifficulty): boolean {
+  if (kind === 'missing-letter') return isSimpleWord(value) && value.length >= (difficulty === 2 ? 4 : 3)
+  if (kind === 'unscramble') return isSimpleWord(value) && value.length >= (difficulty === 2 ? 5 : 3) && value.length <= (difficulty === 2 ? 9 : 7)
+  return true
+}
+
+function makeWordQuestion(kind: WordKind, topic: IoeTopic, context: BuildContext): IoeQuestion | null {
+  const { used, difficulty } = context
+  const eligible = topic.words.filter((item) => (kind !== 'picture' || Boolean(item.visual)) && wordFits(kind, item.english, difficulty))
+  const fresh = eligible.filter((item) => !used.has(`word:${item.english}`))
+  const candidates = fresh.length ? fresh : eligible.filter((item) => !used.has(`${kind}:${item.english}`))
   if (!candidates.length) return null
   const target = pick(candidates)
+  used.add(`word:${target.english}`)
   used.add(`${kind}:${target.english}`)
 
   if (kind === 'picture' || kind === 'listen') {
-    return { id: nextId(), topicId: topic.id, kind, word: target, options: wordOptions(target, topic), answer: target.english }
+    return { id: nextId(), topicId: topic.id, kind, word: target, options: wordOptions(target, topic, difficulty), answer: target.english }
   }
 
   if (kind === 'missing-letter') {
     const letters = [...target.english]
-    const vowelPositions = letters.flatMap((letter, index) => VOWELS.includes(letter) ? [index] : [])
-    const position = vowelPositions.length && Math.random() < 0.65 ? pick(vowelPositions) : Math.floor(Math.random() * letters.length)
-    const answer = letters[position]
+    const allowed = letters.flatMap((letter, index) => (index === 0 && letter !== letter.toLowerCase()) ? [] : [index])
+    const vowelPositions = allowed.filter((index) => VOWELS.includes(letters[index]))
+    const vowelChance = difficulty === 2 ? 0.4 : 0.65
+    const position = vowelPositions.length && Math.random() < vowelChance ? pick(vowelPositions) : pick(allowed)
+    const answer = letters[position].toLowerCase()
     const masked = letters.map((letter, index) => index === position ? '_' : letter).join(' ')
+    const near = difficulty === 2 ? [...(LOOKALIKE_LETTERS[answer] ?? '')] : []
     const sourcePool = VOWELS.includes(answer) ? VOWELS : ALPHABET
-    const distractors = shuffle([...sourcePool].filter((letter) => letter !== answer)).slice(0, 3)
+    const distractors: string[] = []
+    for (const letter of [...shuffle(near), ...shuffle([...sourcePool])]) {
+      if (distractors.length >= 3) break
+      if (letter !== answer && !distractors.includes(letter)) distractors.push(letter)
+    }
     return { id: nextId(), topicId: topic.id, kind, word: target, masked, options: shuffle([answer, ...distractors]), answer }
   }
 
   let letters = shuffle([...target.english])
-  for (let attempt = 0; attempt < 6 && letters.join('') === target.english; attempt += 1) letters = shuffle(letters)
+  for (let attempt = 0; attempt < 8 && letters.join('') === target.english; attempt += 1) letters = shuffle(letters)
   return { id: nextId(), topicId: topic.id, kind, word: target, letters, answer: target.english }
 }
 
-function makeOddQuestion(topic: IoeTopic): IoeQuestion | null {
-  const baseTopic = ODD_TOPICS.includes(topic.id) ? topic : topicById(pick(ODD_TOPICS))
-  const otherTopic = topicById(pick(ODD_TOPICS.filter((id) => id !== baseTopic.id)))
-  const group = shuffle(baseTopic.words).slice(0, 3)
-  const odd = pick(otherTopic.words)
+function makeOddQuestion(topic: IoeTopic, context: BuildContext): IoeQuestion | null {
+  let baseTopic = ODD_TOPICS.includes(topic.id) ? topic : topicById(pick(ODD_TOPICS))
+  let otherTopic: IoeTopic
+  const related = RELATED_TOPICS.filter((pair) => pair.includes(baseTopic.id))
+  if (context.difficulty === 2 && !context.scoped && Math.random() < 0.7) {
+    const pair = related.length ? pick(related) : pick(RELATED_TOPICS)
+    if (!pair.includes(baseTopic.id)) baseTopic = topicById(pair[0])
+    otherTopic = topicById(pair[0] === baseTopic.id ? pair[1] : pair[0])
+  } else {
+    otherTopic = topicById(pick(ODD_TOPICS.filter((id) => id !== baseTopic.id)))
+  }
+  const group = shuffle(baseTopic.words.filter((item) => !ODD_EXCLUDE.has(item.english))).slice(0, 3)
+  const odd = pick(otherTopic.words.filter((item) => !ODD_EXCLUDE.has(item.english)))
   if (group.length < 3) return null
+  const key = `odd:${[...group.map((item) => item.english), odd.english].sort().join('|')}`
+  if (context.used.has(key)) return null
+  context.used.add(key)
   return {
     id: nextId(),
     topicId: topic.id,
@@ -438,73 +674,102 @@ function makeOddQuestion(topic: IoeTopic): IoeQuestion | null {
   }
 }
 
-function makeSentenceQuestion(topic: IoeTopic | null, used: Set<string>): IoeQuestion | null {
-  const pool = IOE_SENTENCES.filter((item) => (!topic || item.topicId === topic.id) && !used.has(`fill:${item.text}`))
-  if (!pool.length) return null
-  const sentence = pick(pool)
-  used.add(`fill:${sentence.text}`)
+/** Picks an unused item; exams prefer the level that matches the difficulty and fall back to the other. */
+function pickLeveled<T extends { topicId: string; level?: 1 | 2 }>(items: T[], topic: IoeTopic | null, context: BuildContext, keyOf: (item: T) => string): T | null {
+  const unused = items.filter((item) => (!topic || item.topicId === topic.id) && !context.used.has(keyOf(item)))
+  if (!unused.length) return null
+  if (context.scoped) return pick(unused)
+  const hard = unused.filter((item) => item.level === 2)
+  const easy = unused.filter((item) => item.level !== 2)
+  const preferHard = context.difficulty === 2 ? Math.random() < 0.65 : Math.random() < 0.1
+  const preferred = preferHard ? hard : easy
+  return pick(preferred.length ? preferred : unused)
+}
+
+function makeSentenceQuestion(topic: IoeTopic | null, context: BuildContext): IoeQuestion | null {
+  const sentence = pickLeveled(IOE_SENTENCES, topic, context, (item) => `fill:${item.text}`)
+  if (!sentence) return null
+  context.used.add(`fill:${sentence.text}`)
   return { id: nextId(), topicId: sentence.topicId, kind: 'fill-blank', sentence, options: shuffle(sentence.options), answer: sentence.answer }
 }
 
-function makeReorderQuestion(topic: IoeTopic | null, used: Set<string>): IoeQuestion | null {
-  const pool = IOE_REORDERS.filter((item) => (!topic || item.topicId === topic.id) && !used.has(`reorder:${item.sentence}`))
-  if (!pool.length) return null
-  const item = pick(pool)
-  used.add(`reorder:${item.sentence}`)
+function makeReorderQuestion(topic: IoeTopic | null, context: BuildContext): IoeQuestion | null {
+  const item = pickLeveled(IOE_REORDERS, topic, context, (entry) => `reorder:${entry.sentence}`)
+  if (!item) return null
+  context.used.add(`reorder:${item.sentence}`)
   const ending = /[.?!]$/.test(item.sentence) ? item.sentence.slice(-1) : ''
   const body = ending ? item.sentence.slice(0, -1) : item.sentence
   const words = body.split(' ')
   let tokens = shuffle(words)
-  for (let attempt = 0; attempt < 6 && tokens.join(' ') === body; attempt += 1) tokens = shuffle(words)
+  for (let attempt = 0; attempt < 8 && tokens.join(' ') === body; attempt += 1) tokens = shuffle(words)
   return { id: nextId(), topicId: item.topicId, kind: 'reorder', tokens, answer: body, ending }
 }
 
-function makeQuestion(kind: IoeQuestionKind, topic: IoeTopic, used: Set<string>, scoped: boolean): IoeQuestion | null {
+function makeQuestion(kind: IoeQuestionKind, topic: IoeTopic, context: BuildContext): IoeQuestion | null {
   switch (kind) {
     case 'picture':
     case 'listen':
     case 'missing-letter':
     case 'unscramble':
-      return makeWordQuestion(kind, topic, used)
+      return makeWordQuestion(kind, topic, context)
     case 'odd-one-out':
-      return makeOddQuestion(topic)
+      return makeOddQuestion(topic, context)
     case 'fill-blank':
-      return makeSentenceQuestion(scoped ? topic : null, used)
+      return makeSentenceQuestion(context.scoped ? topic : null, context)
     case 'reorder':
-      return makeReorderQuestion(scoped ? topic : null, used)
+      return makeReorderQuestion(context.scoped ? topic : null, context)
   }
 }
 
 const TOPIC_PLAN: IoeQuestionKind[] = ['picture', 'listen', 'missing-letter', 'fill-blank', 'picture', 'unscramble', 'listen', 'odd-one-out', 'missing-letter', 'reorder']
-const MOCK_PLAN: IoeQuestionKind[] = [
-  'picture', 'picture', 'picture', 'picture',
-  'listen', 'listen', 'listen',
-  'missing-letter', 'missing-letter', 'missing-letter',
-  'unscramble', 'unscramble',
-  'odd-one-out', 'odd-one-out',
-  'fill-blank', 'fill-blank', 'fill-blank', 'fill-blank',
-  'reorder', 'reorder',
-]
-const FALLBACK_ORDER: IoeQuestionKind[] = ['listen', 'missing-letter', 'fill-blank', 'picture', 'unscramble', 'reorder']
+const FALLBACK_ORDER: IoeQuestionKind[] = ['listen', 'missing-letter', 'fill-blank', 'picture', 'odd-one-out', 'unscramble', 'reorder']
+const KIND_ORDER: IoeQuestionKind[] = ['picture', 'listen', 'missing-letter', 'unscramble', 'odd-one-out', 'fill-blank', 'reorder']
 
-/** Builds a topic drill (10 questions) or a mixed mock test (20 questions across all topics). */
-export function buildIoeQuestions(topicId?: string): IoeQuestion[] {
-  const used = new Set<string>()
-  const scopedTopic = topicId ? topicById(topicId) : null
-  const plan = scopedTopic ? TOPIC_PLAN : MOCK_PLAN
-  const topicCycle = shuffle(IOE_TOPICS)
-  const questions: IoeQuestion[] = []
-
-  plan.forEach((kind, index) => {
-    const topic = scopedTopic ?? (kind === 'picture'
-      ? pick(IOE_TOPICS.filter((item) => item.words.some((entry) => entry.visual)))
-      : topicCycle[index % topicCycle.length])
-    const question = makeQuestion(kind, topic, used, Boolean(scopedTopic))
-      ?? FALLBACK_ORDER.map((fallback) => makeQuestion(fallback, topic, used, Boolean(scopedTopic))).find(Boolean)
-    if (question) questions.push(question)
+/** 10-question drill for one topic (all levels of that topic, with feedback). */
+export function buildTopicQuestions(topicId: string): IoeQuestion[] {
+  const topic = topicById(topicId)
+  const context: BuildContext = { used: new Set(), difficulty: 1, scoped: true }
+  return TOPIC_PLAN.flatMap((kind) => {
+    const question = makeQuestion(kind, topic, context)
+      ?? FALLBACK_ORDER.map((fallback) => makeQuestion(fallback, topic, context)).find(Boolean)
+    return question ? [question] : []
   })
+}
 
-  return scopedTopic ? questions : shuffle(questions)
+/**
+ * Mixed exam across all topics. Questions are grouped by format like exam sections
+ * (shuffled inside each section) and topics rotate so every topic appears.
+ */
+export function buildExamQuestions(examId: IoeExamPreset['id']): IoeQuestion[] {
+  const exam = examById(examId)
+  const context: BuildContext = { used: new Set(), difficulty: exam.difficulty, scoped: false }
+  const pictureTopics = IOE_TOPICS.filter((topic) => topic.words.some((entry) => entry.visual))
+  const sections: IoeQuestion[][] = []
+  let rotation = shuffle(IOE_TOPICS)
+  let cursor = 0
+  const nextTopic = (kind: IoeQuestionKind) => {
+    if (kind === 'picture') return pick(pictureTopics)
+    if (cursor >= rotation.length) { rotation = shuffle(IOE_TOPICS); cursor = 0 }
+    return rotation[(cursor += 1) - 1]
+  }
+
+  for (const kind of KIND_ORDER) {
+    const section: IoeQuestion[] = []
+    const target = exam.plan[kind] ?? 0
+    for (let attempt = 0; section.length < target && attempt < target * 6; attempt += 1) {
+      const question = makeQuestion(kind, nextTopic(kind), context)
+      if (question) section.push(question)
+    }
+    sections.push(section)
+  }
+
+  const questions = sections.flatMap((section) => shuffle(section))
+  for (let attempt = 0; questions.length < exam.questions && attempt < exam.questions * 6; attempt += 1) {
+    const kind = FALLBACK_ORDER[attempt % FALLBACK_ORDER.length]
+    const question = makeQuestion(kind, nextTopic(kind), context)
+    if (question) questions.push(question)
+  }
+  return questions.slice(0, exam.questions)
 }
 
 /** Text as it should be read aloud: no Vietnamese hints, curly quotes and dialogue dashes normalized. */

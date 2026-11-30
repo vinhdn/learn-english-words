@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T13:54:31.340Z",
+  "generatedAt": "2026-11-30T14:41:53.927Z",
   "voice": "en-US-AvaNeural",
   "engine": "edge-tts",
   "locale": "en-US",
-  "files": 306,
-  "words": 200,
-  "sentences": 106,
+  "files": 414,
+  "words": 239,
+  "sentences": 175,
   "processing": {
     "rates": {
       "word": "-15%",
@@ -927,8 +927,8 @@
       "kind": "word"
     },
     {
-      "key": "ioe-cook",
-      "text": "cook",
+      "key": "ioe-climb",
+      "text": "climb",
       "kind": "word"
     },
     {
@@ -1019,6 +1019,201 @@
     {
       "key": "ioe-sleepy",
       "text": "sleepy",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-zoo",
+      "text": "zoo",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-park",
+      "text": "park",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-farm",
+      "text": "farm",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-shop",
+      "text": "shop",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-supermarket",
+      "text": "supermarket",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-hospital",
+      "text": "hospital",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-library",
+      "text": "library",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-cinema",
+      "text": "cinema",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-playground",
+      "text": "playground",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-village",
+      "text": "village",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-city",
+      "text": "city",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-bus-stop",
+      "text": "bus stop",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-market",
+      "text": "market",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-doctor",
+      "text": "doctor",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-nurse",
+      "text": "nurse",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-farmer",
+      "text": "farmer",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-driver",
+      "text": "driver",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-chef",
+      "text": "chef",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-singer",
+      "text": "singer",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-dancer",
+      "text": "dancer",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-pilot",
+      "text": "pilot",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-baker",
+      "text": "baker",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-police-officer",
+      "text": "police officer",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-worker",
+      "text": "worker",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-firefighter",
+      "text": "firefighter",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-monday",
+      "text": "Monday",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-tuesday",
+      "text": "Tuesday",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-wednesday",
+      "text": "Wednesday",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-thursday",
+      "text": "Thursday",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-friday",
+      "text": "Friday",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-saturday",
+      "text": "Saturday",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-sunday",
+      "text": "Sunday",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-today",
+      "text": "today",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-week",
+      "text": "week",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-birthday",
+      "text": "birthday",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-afternoon",
+      "text": "afternoon",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-evening",
+      "text": "evening",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-time",
+      "text": "time",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-month",
+      "text": "month",
       "kind": "word"
     },
     {
@@ -1312,6 +1507,66 @@
       "kind": "sentence"
     },
     {
+      "key": "ioe-lets-go-to-the-zoo",
+      "text": "Let's go to the zoo.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-where-are-you-im-at-the-park",
+      "text": "Where are you? I'm at the park.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-can-see-a-cow-on-the-farm",
+      "text": "I can see a cow on the farm.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-we-buy-food-at-the-supermarket",
+      "text": "We buy food at the supermarket.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-what-does-your-father-do-he-is-a-doctor",
+      "text": "What does your father do? He is a doctor.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-my-mother-is-a-nurse",
+      "text": "My mother is a nurse.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-want-to-be-a-pilot",
+      "text": "I want to be a pilot.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-a-farmer-works-on-a-farm",
+      "text": "A farmer works on a farm.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-what-day-is-it-today-its-monday",
+      "text": "What day is it today? It's Monday.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-what-time-is-it-its-seven-oclock",
+      "text": "What time is it? It's seven o'clock.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-go-to-school-on-monday",
+      "text": "I go to school on Monday.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-happy-birthday-to-you",
+      "text": "Happy birthday to you!",
+      "kind": "sentence"
+    },
+    {
       "key": "ioe-whats-your-name-my-name-is-mai",
       "text": "What's your name? My name is Mai.",
       "kind": "sentence"
@@ -1477,6 +1732,231 @@
       "kind": "sentence"
     },
     {
+      "key": "ioe-there-are-three-books-on-the-desk",
+      "text": "There are three books on the desk.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-there-is-a-cat-under-the-table",
+      "text": "There is a cat under the table.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-the-ball-is-under-the-chair",
+      "text": "The ball is under the chair.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-the-dog-is-behind-the-door",
+      "text": "The dog is behind the door.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-the-lamp-is-next-to-the-bed",
+      "text": "The lamp is next to the bed.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-where-are-my-shoes-they-are-under-the-bed",
+      "text": "Where are my shoes? They are under the bed.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-what-are-these-they-are-rulers",
+      "text": "What are these? They are rulers.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-whats-this-its-an-orange-pencil",
+      "text": "What's this? It's an orange pencil.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-whats-that-its-an-umbrella",
+      "text": "What's that? It's an umbrella.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-this-is-my-sister-her-name-is-lan",
+      "text": "This is my sister. Her name is Lan.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-this-is-my-brother-his-name-is-minh",
+      "text": "This is my brother. His name is Minh.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-he-has-a-big-dog",
+      "text": "He has a big dog.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-my-sister-has-long-hair",
+      "text": "My sister has long hair.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-brush-my-teeth-every-morning",
+      "text": "I brush my teeth every morning.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-wash-your-hands-before-you-eat",
+      "text": "Wash your hands before you eat.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-can-he-swim-no-he-cant",
+      "text": "Can he swim? No, he can't.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-can-run-but-i-cant-swim",
+      "text": "I can run, but I can't swim.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-lets-draw-a-picture",
+      "text": "Let's draw a picture.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-can-fly-a-kite",
+      "text": "I can fly a kite.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-do-you-like-milk-no-i-dont",
+      "text": "Do you like milk? No, I don't.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-do-you-like-bananas-yes-i-do",
+      "text": "Do you like bananas? Yes, I do.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-have-two-boxes",
+      "text": "I have two boxes.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-how-many-pens-are-there-there-are-two",
+      "text": "How many pens are there? There are two.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-ten-minus-four-is-six",
+      "text": "Ten minus four is six.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-seven-and-eight-is-fifteen",
+      "text": "Seven and eight is fifteen.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-is-this-your-bag-yes-it-is",
+      "text": "Is this your bag? Yes, it is.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-are-they-your-friends-yes-they-are",
+      "text": "Are they your friends? Yes, they are.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-how-are-you-im-fine-thanks",
+      "text": "How are you? I'm fine, thanks.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-good-morning-its-seven-oclock-in-the-morning",
+      "text": "Good morning! It's seven o'clock in the morning.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-its-rainy-today-take-your-umbrella",
+      "text": "It's rainy today. Take your umbrella.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-fish-live-in-the-water",
+      "text": "Fish live in the water.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-a-cow-lives-on-a-farm",
+      "text": "A cow lives on a farm.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-a-monkey-can-climb-trees",
+      "text": "A monkey can climb trees.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-we-can-see-lions-at-the-zoo",
+      "text": "We can see lions at the zoo.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-buy-food-at-the-supermarket",
+      "text": "I buy food at the supermarket.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-read-books-in-the-library",
+      "text": "I read books in the library.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-my-father-works-in-a-hospital-he-is-a-doctor",
+      "text": "My father works in a hospital. He is a doctor.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-a-pilot-flies-a-plane",
+      "text": "A pilot flies a plane.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-a-chef-cooks-food-in-a-restaurant",
+      "text": "A chef cooks food in a restaurant.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-what-time-is-it-its-nine-oclock",
+      "text": "What time is it? It's nine o'clock.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-get-up-at-six-oclock",
+      "text": "I get up at six o'clock.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-the-day-after-friday-is-saturday",
+      "text": "The day after Friday is Saturday.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-sunday-monday-tuesday-wednesday",
+      "text": "Sunday, Monday, Tuesday, Wednesday.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-she-is-crying-she-is-sad",
+      "text": "She is crying. She is sad.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-want-to-sleep-im-sleepy",
+      "text": "I want to sleep. I'm sleepy.",
+      "kind": "sentence"
+    },
+    {
       "key": "ioe-what-is-your-name",
       "text": "What is your name?",
       "kind": "sentence"
@@ -1549,6 +2029,66 @@
     {
       "key": "ioe-are-you-hungry",
       "text": "Are you hungry?",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-what-day-is-it-today",
+      "text": "What day is it today?",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-there-are-two-cats-on-the-bed",
+      "text": "There are two cats on the bed.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-where-are-my-shoes",
+      "text": "Where are my shoes?",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-what-time-is-it",
+      "text": "What time is it?",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-she-has-long-black-hair",
+      "text": "She has long black hair.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-do-you-like-ice-cream",
+      "text": "Do you like ice cream?",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-this-is-her-new-doll",
+      "text": "This is her new doll.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-how-many-pens-do-you-have",
+      "text": "How many pens do you have?",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-my-father-is-a-doctor",
+      "text": "My father is a doctor.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-cant-ride-a-bike",
+      "text": "I can't ride a bike.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-they-are-my-friends",
+      "text": "They are my friends.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-can-you-fly-a-kite",
+      "text": "Can you fly a kite?",
       "kind": "sentence"
     }
   ]

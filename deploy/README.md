@@ -38,7 +38,7 @@ stat -c '%a %n' /root/edge-traefik/letsencrypt/acme.json
 Build lại `dist`, tải lên VPS rồi chạy:
 
 ```bash
-# Container hi?n t?i thu?c project "learn-english-words"; lu�n truy?n -p d? kh�ng t?o container tr�ng t�n.
+# Container hiện tại thuộc project "learn-english-words"; luôn truyền -p để không tạo container trùng tên.
 docker compose -p learn-english-words -f /opt/learn-english-words/deploy/docker-compose.yml up -d --build
 ```
 

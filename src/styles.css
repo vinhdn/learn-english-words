@@ -3408,33 +3408,78 @@ svg {
   margin-top: var(--space-10);
 }
 
-.ioe-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: var(--space-8);
+.ioe-exam-section {
   border: 1px solid var(--color-border);
   border-radius: 32px;
   background: var(--white);
-  padding: clamp(24px, 4vw, 44px);
+  padding: clamp(20px, 3.5vw, 36px);
   box-shadow: var(--shadow-md);
 }
 
-.ioe-hero-copy h2 {
-  margin: var(--space-2) 0 var(--space-3);
-  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+.ioe-exam-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
 }
 
-.ioe-hero-copy p {
+.ioe-exam-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-muted);
+  padding: var(--space-5);
+}
+
+.ioe-exam-card.level-school {
+  border-color: var(--blue-200);
+  background: var(--blue-50);
+}
+
+.ioe-exam-card.level-commune {
+  border-color: color-mix(in srgb, var(--amber-700) 45%, var(--color-border));
+  background: var(--amber-50);
+}
+
+.ioe-exam-card h3 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+
+.ioe-exam-card p {
+  flex: 1;
+  margin: 0;
   color: var(--color-muted-foreground);
   font-weight: 600;
 }
 
-.ioe-hero-actions {
+.ioe-exam-badge {
+  align-self: flex-start;
+  border-radius: var(--radius-full);
+  background: var(--white);
+  color: var(--color-primary-hover);
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.level-commune .ioe-exam-badge {
+  color: var(--amber-700);
+}
+
+.ioe-exam-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4);
-  margin-top: var(--space-5);
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.ioe-exam-section .ioe-format-list {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  margin-top: var(--space-6);
 }
 
 .ioe-best {
@@ -3986,6 +4031,55 @@ svg {
   margin-left: auto;
 }
 
+.ioe-exam-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.ioe-breakdown {
+  margin-top: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  padding: var(--space-5);
+}
+
+.ioe-breakdown ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ioe-breakdown li {
+  display: grid;
+  grid-template-columns: auto minmax(140px, 1fr) minmax(80px, 2fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ioe-breakdown-name {
+  font-weight: 800;
+}
+
+.ioe-breakdown-bar {
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--blue-100);
+}
+
+.ioe-breakdown-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-success);
+}
+
 .ioe-next-row {
   display: flex;
   justify-content: center;
@@ -4104,7 +4198,7 @@ svg {
 }
 
 @media (max-width: 980px) {
-  .ioe-hero {
+  .ioe-exam-grid {
     grid-template-columns: 1fr;
   }
 }
