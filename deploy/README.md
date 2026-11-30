@@ -38,7 +38,8 @@ stat -c '%a %n' /root/edge-traefik/letsencrypt/acme.json
 Build láº¡i `dist`, táº£i lÃªn VPS rá»“i cháº¡y:
 
 ```bash
-docker compose -f /opt/learn-english-words/deploy/docker-compose.yml up -d --build
+# Container hi?n t?i thu?c project "learn-english-words"; luôn truy?n -p d? không t?o container trùng tên.
+docker compose -p learn-english-words -f /opt/learn-english-words/deploy/docker-compose.yml up -d --build
 ```
 
 ## Rollback

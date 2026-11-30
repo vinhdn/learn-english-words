@@ -2,10 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   BarChart3, BookHeart, BookOpen, CalendarDays, Check, ChevronRight, Clock3, Download,
   Ear, Heart, Home, Lightbulb, LockKeyhole, Map, Menu, Mic2, Play, RotateCcw, Search, Settings2,
-  ShieldCheck, Sparkles, Sprout, Star, Volume2, X,
+  ShieldCheck, Sparkles, Sprout, Star, Trophy, Volume2, X,
 } from 'lucide-react'
 import { CATEGORY_LABELS, WEEKS, WORDS, lessonsForWeek, nextLessonAfter, sessionWordsForLesson } from './data/curriculum'
 import { AccountPanel, type SyncStatus } from './components/AccountPanel'
+import { IoePage } from './components/IoePractice'
+import { mergeIoeAttempts } from './lib/ioeStorage'
 import { LearnSession } from './components/LearnSession'
 import { WordIllustration } from './components/WordIllustration'
 import { ApiError, getCloudProgress, getCurrentUser, saveCloudProgress, type AuthUser } from './lib/api'
@@ -16,6 +18,7 @@ import type { AppPage, LearningLesson, LearningState, LearningWord, WordCategory
 const NAV_ITEMS: { id: AppPage; label: string; icon: typeof Home }[] = [
   { id: 'home', label: 'Hôm nay', icon: Home },
   { id: 'library', label: 'Từ của con', icon: BookOpen },
+  { id: 'ioe', label: 'Ôn IOE', icon: Trophy },
   { id: 'roadmap', label: 'Lộ trình', icon: Map },
   { id: 'parents', label: 'Phụ huynh', icon: Settings2 },
 ]
@@ -243,6 +246,7 @@ function App() {
       <main id="main-content" className="main-content">
         {page === 'home' && <HomePage state={state} week={currentWeek} lesson={currentLesson} lessons={weekLessons} completedLessonIds={completedLessonIds} sessionWords={sessionWords} onSelectLesson={selectLesson} onStart={startSession} onNavigate={navigate} />}
         {page === 'library' && <LibraryPage state={state} />}
+        {page === 'ioe' && <IoePage settings={state.settings} attempts={state.ioeAttempts} onRecordAttempt={(attempt) => setState((previous) => ({ ...previous, ioeAttempts: mergeIoeAttempts(previous.ioeAttempts, [attempt]) }))} />}
         {page === 'roadmap' && <RoadmapPage state={state} onSelectWeek={(week) => { setState((previous) => ({ ...previous, selectedWeek: week, selectedLessonId: undefined })); navigate('home') }} />}
         {page === 'parents' && <ParentsPage state={state} setState={setState} authUser={authUser} authLoading={authLoading} syncStatus={syncStatus} onAuthenticated={handleAuthenticated} onLoggedOut={handleLoggedOut} onSyncNow={syncNow} />}
       </main>

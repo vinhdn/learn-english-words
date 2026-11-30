@@ -11,7 +11,8 @@ import { z } from 'zod'
 
 const PORT = Number(process.env.PORT || 3000)
 const DB_PATH = process.env.DB_PATH || '/data/learning.sqlite'
-const PUBLIC_ORIGIN = process.env.PUBLIC_ORIGIN || 'https://learn.22792.me'
+// Comma-separated list of origins allowed to send mutating requests.
+const PUBLIC_ORIGINS = (process.env.PUBLIC_ORIGIN || 'https://learn.22792.me').split(',').map((origin) => origin.trim()).filter(Boolean)
 const IS_PRODUCTION = process.env.NODE_ENV === 'production'
 const COOKIE_NAME = 'vtv_session'
 const SESSION_DAYS = 30
@@ -89,11 +90,20 @@ const sessionRecordSchema = z.object({
   correct: z.number().int().min(0).max(100),
   durationMinutes: z.number().int().min(0).max(180),
 })
+const ioeAttemptSchema = z.object({
+  id: z.string().min(1).max(100),
+  date: z.string().max(50),
+  topicId: z.string().max(40).nullable(),
+  score: z.number().int().min(0).max(100),
+  total: z.number().int().min(1).max(100),
+  seconds: z.number().int().min(0).max(36000),
+})
 const learningStateSchema = z.object({
   selectedWeek: z.number().int().min(1).max(13),
   selectedLessonId: z.string().max(100).optional(),
   wordProgress: z.record(z.string().max(120), wordProgressSchema),
   sessions: z.array(sessionRecordSchema).max(500),
+  ioeAttempts: z.array(ioeAttemptSchema).max(200).default([]),
   settings: z.object({
     childName: z.string().trim().min(1).max(20),
     sessionMinutes: z.union([z.literal(15), z.literal(20)]),
@@ -158,7 +168,7 @@ app.use((req, res, next) => {
   res.setHeader('Cache-Control', 'no-store')
   const mutating = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)
   const origin = req.get('origin')
-  if (mutating && origin && origin !== PUBLIC_ORIGIN) return res.status(403).json({ error: 'Origin không hợp lệ.' })
+  if (mutating && origin && !PUBLIC_ORIGINS.includes(origin)) return res.status(403).json({ error: 'Origin không hợp lệ.' })
   next()
 })
 

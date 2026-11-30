@@ -1,0 +1,1555 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-30T13:54:31.340Z",
+  "voice": "en-US-AvaNeural",
+  "engine": "edge-tts",
+  "locale": "en-US",
+  "files": 306,
+  "words": 200,
+  "sentences": 106,
+  "processing": {
+    "rates": {
+      "word": "-15%",
+      "sentence": "-8%"
+    },
+    "leadingSilenceMs": 140,
+    "trailingSilenceMs": 280,
+    "loudness": "-17 LUFS",
+    "truePeak": "-2 dBTP",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrate": "64k"
+  },
+  "entries": [
+    {
+      "key": "ioe-hello",
+      "text": "hello",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-goodbye",
+      "text": "goodbye",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-name",
+      "text": "name",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-friend",
+      "text": "friend",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-teacher",
+      "text": "teacher",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-boy",
+      "text": "boy",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-girl",
+      "text": "girl",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-morning",
+      "text": "morning",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-night",
+      "text": "night",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-please",
+      "text": "please",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-sorry",
+      "text": "sorry",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-thanks",
+      "text": "thanks",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-red",
+      "text": "red",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-blue",
+      "text": "blue",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-yellow",
+      "text": "yellow",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-green",
+      "text": "green",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-pink",
+      "text": "pink",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-orange",
+      "text": "orange",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-purple",
+      "text": "purple",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-brown",
+      "text": "brown",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-black",
+      "text": "black",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-white",
+      "text": "white",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-circle",
+      "text": "circle",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-square",
+      "text": "square",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-triangle",
+      "text": "triangle",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-one",
+      "text": "one",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-two",
+      "text": "two",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-three",
+      "text": "three",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-four",
+      "text": "four",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-five",
+      "text": "five",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-six",
+      "text": "six",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-seven",
+      "text": "seven",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-eight",
+      "text": "eight",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-nine",
+      "text": "nine",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-ten",
+      "text": "ten",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-eleven",
+      "text": "eleven",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-twelve",
+      "text": "twelve",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-thirteen",
+      "text": "thirteen",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-fifteen",
+      "text": "fifteen",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-eighteen",
+      "text": "eighteen",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-twenty",
+      "text": "twenty",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-mother",
+      "text": "mother",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-father",
+      "text": "father",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-mum",
+      "text": "mum",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-dad",
+      "text": "dad",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-sister",
+      "text": "sister",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-brother",
+      "text": "brother",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-grandma",
+      "text": "grandma",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-grandpa",
+      "text": "grandpa",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-baby",
+      "text": "baby",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-family",
+      "text": "family",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-uncle",
+      "text": "uncle",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-aunt",
+      "text": "aunt",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-pen",
+      "text": "pen",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-pencil",
+      "text": "pencil",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-ruler",
+      "text": "ruler",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-eraser",
+      "text": "eraser",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-book",
+      "text": "book",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-bag",
+      "text": "bag",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-notebook",
+      "text": "notebook",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-board",
+      "text": "board",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-scissors",
+      "text": "scissors",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-crayon",
+      "text": "crayon",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-desk",
+      "text": "desk",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-classroom",
+      "text": "classroom",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-school",
+      "text": "school",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-ball",
+      "text": "ball",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-bike",
+      "text": "bike",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-car",
+      "text": "car",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-robot",
+      "text": "robot",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-puzzle",
+      "text": "puzzle",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-train",
+      "text": "train",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-plane",
+      "text": "plane",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-boat",
+      "text": "boat",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-gift",
+      "text": "gift",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-doll",
+      "text": "doll",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-kite",
+      "text": "kite",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-yo-yo",
+      "text": "yo-yo",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-slide",
+      "text": "slide",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-swing",
+      "text": "swing",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-cat",
+      "text": "cat",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-dog",
+      "text": "dog",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-bird",
+      "text": "bird",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-fish",
+      "text": "fish",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-rabbit",
+      "text": "rabbit",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-turtle",
+      "text": "turtle",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-snail",
+      "text": "snail",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-squirrel",
+      "text": "squirrel",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-mouse",
+      "text": "mouse",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-bee",
+      "text": "bee",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-duck",
+      "text": "duck",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-hen",
+      "text": "hen",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-cow",
+      "text": "cow",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-pig",
+      "text": "pig",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-monkey",
+      "text": "monkey",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-elephant",
+      "text": "elephant",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-tiger",
+      "text": "tiger",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-zebra",
+      "text": "zebra",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-lion",
+      "text": "lion",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-apple",
+      "text": "apple",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-banana",
+      "text": "banana",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-grapes",
+      "text": "grapes",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-cherry",
+      "text": "cherry",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-carrot",
+      "text": "carrot",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-cake",
+      "text": "cake",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-cookie",
+      "text": "cookie",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-candy",
+      "text": "candy",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-egg",
+      "text": "egg",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-pizza",
+      "text": "pizza",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-popcorn",
+      "text": "popcorn",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-ice-cream",
+      "text": "ice cream",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-milk",
+      "text": "milk",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-water",
+      "text": "water",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-juice",
+      "text": "juice",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-bread",
+      "text": "bread",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-rice",
+      "text": "rice",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-noodles",
+      "text": "noodles",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-jam",
+      "text": "jam",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-eye",
+      "text": "eye",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-ear",
+      "text": "ear",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-hand",
+      "text": "hand",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-foot",
+      "text": "foot",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-head",
+      "text": "head",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-nose",
+      "text": "nose",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-mouth",
+      "text": "mouth",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-hair",
+      "text": "hair",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-face",
+      "text": "face",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-leg",
+      "text": "leg",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-arm",
+      "text": "arm",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-teeth",
+      "text": "teeth",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-shirt",
+      "text": "shirt",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-glasses",
+      "text": "glasses",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-umbrella",
+      "text": "umbrella",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-shorts",
+      "text": "shorts",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-shoes",
+      "text": "shoes",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-hat",
+      "text": "hat",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-dress",
+      "text": "dress",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-skirt",
+      "text": "skirt",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-socks",
+      "text": "socks",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-jacket",
+      "text": "jacket",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-t-shirt",
+      "text": "T-shirt",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-jeans",
+      "text": "jeans",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-house",
+      "text": "house",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-bed",
+      "text": "bed",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-chair",
+      "text": "chair",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-door",
+      "text": "door",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-lamp",
+      "text": "lamp",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-sofa",
+      "text": "sofa",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-bath",
+      "text": "bath",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-tv",
+      "text": "TV",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-clock",
+      "text": "clock",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-key",
+      "text": "key",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-kitchen",
+      "text": "kitchen",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-table",
+      "text": "table",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-window",
+      "text": "window",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-bedroom",
+      "text": "bedroom",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-sun",
+      "text": "sun",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-moon",
+      "text": "moon",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-star",
+      "text": "star",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-cloud",
+      "text": "cloud",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-rain",
+      "text": "rain",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-snow",
+      "text": "snow",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-wind",
+      "text": "wind",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-tree",
+      "text": "tree",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-flower",
+      "text": "flower",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-rainbow",
+      "text": "rainbow",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-leaf",
+      "text": "leaf",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-mountain",
+      "text": "mountain",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-sea",
+      "text": "sea",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-sand",
+      "text": "sand",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-river",
+      "text": "river",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-sunny",
+      "text": "sunny",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-rainy",
+      "text": "rainy",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-read",
+      "text": "read",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-write",
+      "text": "write",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-draw",
+      "text": "draw",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-sing",
+      "text": "sing",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-sleep",
+      "text": "sleep",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-swim",
+      "text": "swim",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-eat",
+      "text": "eat",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-drink",
+      "text": "drink",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-cook",
+      "text": "cook",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-ride",
+      "text": "ride",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-run",
+      "text": "run",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-jump",
+      "text": "jump",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-walk",
+      "text": "walk",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-dance",
+      "text": "dance",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-fly",
+      "text": "fly",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-sit",
+      "text": "sit",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-stand",
+      "text": "stand",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-play",
+      "text": "play",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-happy",
+      "text": "happy",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-sad",
+      "text": "sad",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-angry",
+      "text": "angry",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-tired",
+      "text": "tired",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-hungry",
+      "text": "hungry",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-thirsty",
+      "text": "thirsty",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-fine",
+      "text": "fine",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-scared",
+      "text": "scared",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-sleepy",
+      "text": "sleepy",
+      "kind": "word"
+    },
+    {
+      "key": "ioe-hello-im-mai",
+      "text": "Hello, I'm Mai.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-whats-your-name-my-name-is-nam",
+      "text": "What's your name? My name is Nam.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-how-old-are-you-im-seven",
+      "text": "How old are you? I'm seven.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-nice-to-meet-you",
+      "text": "Nice to meet you.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-goodbye-see-you-later",
+      "text": "Goodbye. See you later.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-what-colour-is-it-its-red",
+      "text": "What colour is it? It's red.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-my-bag-is-blue",
+      "text": "My bag is blue.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-like-green",
+      "text": "I like green.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-it-is-a-big-circle",
+      "text": "It is a big circle.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-how-many-apples-five-apples",
+      "text": "How many apples? Five apples.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-how-old-are-you-im-eight",
+      "text": "How old are you? I'm eight.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-can-count-to-twenty",
+      "text": "I can count to twenty.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-who-is-she-she-is-my-mother",
+      "text": "Who is she? She is my mother.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-who-is-he-he-is-my-brother",
+      "text": "Who is he? He is my brother.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-this-is-my-family",
+      "text": "This is my family.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-love-my-grandma",
+      "text": "I love my grandma.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-this-is-my-pencil",
+      "text": "This is my pencil.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-open-your-book-please",
+      "text": "Open your book, please.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-close-your-book-please",
+      "text": "Close your book, please.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-may-i-come-in",
+      "text": "May I come in?",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-look-at-the-board",
+      "text": "Look at the board.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-have-a-kite",
+      "text": "I have a kite.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-lets-play-with-the-ball",
+      "text": "Let's play with the ball.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-this-is-my-robot",
+      "text": "This is my robot.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-can-ride-a-bike",
+      "text": "I can ride a bike.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-it-is-a-monkey",
+      "text": "It is a monkey.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-can-see-a-zebra",
+      "text": "I can see a zebra.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-the-duck-is-in-the-river",
+      "text": "The duck is in the river.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-look-at-the-elephant-it-is-big",
+      "text": "Look at the elephant. It is big.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-like-apples",
+      "text": "I like apples.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-want-some-milk",
+      "text": "I want some milk.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-do-you-like-pizza-yes-i-do",
+      "text": "Do you like pizza? Yes, I do.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-have-some-cake",
+      "text": "Have some cake!",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-touch-your-nose",
+      "text": "Touch your nose.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-this-is-my-mouth",
+      "text": "This is my mouth.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-have-two-eyes",
+      "text": "I have two eyes.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-clap-your-hands",
+      "text": "Clap your hands.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-like-my-shirt",
+      "text": "I like my shirt.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-these-are-my-shoes",
+      "text": "These are my shoes.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-she-has-a-red-dress",
+      "text": "She has a red dress.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-put-on-your-hat",
+      "text": "Put on your hat.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-this-is-my-house",
+      "text": "This is my house.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-the-cat-is-on-the-bed",
+      "text": "The cat is on the bed.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-where-is-mum-she-is-in-the-kitchen",
+      "text": "Where is Mum? She is in the kitchen.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-open-the-window-please",
+      "text": "Open the window, please.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-it-is-sunny-today",
+      "text": "It is sunny today.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-can-see-a-rainbow",
+      "text": "I can see a rainbow.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-look-at-the-sea",
+      "text": "Look at the sea.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-the-flower-is-red",
+      "text": "The flower is red.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-can-swim",
+      "text": "I can swim.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-can-you-dance-yes-i-can",
+      "text": "Can you dance? Yes, I can.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-stand-up-please",
+      "text": "Stand up, please.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-sit-down-please",
+      "text": "Sit down, please.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-lets-sing-a-song",
+      "text": "Let's sing a song.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-am-happy",
+      "text": "I am happy.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-how-are-you-im-fine-thank-you",
+      "text": "How are you? I'm fine, thank you.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-am-hungry-i-want-some-rice",
+      "text": "I am hungry. I want some rice.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-are-you-tired-yes-i-am",
+      "text": "Are you tired? Yes, I am.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-whats-your-name-my-name-is-mai",
+      "text": "What's your name? My name is Mai.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-thank-you-very-much",
+      "text": "Thank you very much.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-what-colour-is-it-its-yellow",
+      "text": "What colour is it? It's yellow.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-the-sky-is-blue",
+      "text": "The sky is blue.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-the-banana-is-yellow",
+      "text": "The banana is yellow.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-how-many-cats-three-cats",
+      "text": "How many cats? Three cats.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-two-and-three-is-five",
+      "text": "Two and three is five.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-have-ten-fingers",
+      "text": "I have ten fingers.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-who-is-she-she-is-my-sister",
+      "text": "Who is she? She is my sister.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-who-is-he-he-is-my-father",
+      "text": "Who is he? He is my father.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-it-is-an-eraser",
+      "text": "It is an eraser.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-it-is-a-ruler",
+      "text": "It is a ruler.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-have-a-new-kite",
+      "text": "I have a new kite.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-lets-play-football",
+      "text": "Let's play football.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-is-it-a-dog-no-it-isnt",
+      "text": "Is it a dog? No, it isn't.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-is-it-a-bird-yes-it-is",
+      "text": "Is it a bird? Yes, it is.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-a-fish-can-swim",
+      "text": "A fish can swim.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-it-is-an-elephant",
+      "text": "It is an elephant.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-want-some-water-im-thirsty",
+      "text": "I want some water. I'm thirsty.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-do-you-like-cake-yes-i-do",
+      "text": "Do you like cake? Yes, I do.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-can-see-with-my-eyes",
+      "text": "I can see with my eyes.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-can-hear-with-my-ears",
+      "text": "I can hear with my ears.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-she-has-a-pink-dress",
+      "text": "She has a pink dress.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-it-is-raining-take-your-umbrella",
+      "text": "It is raining. Take your umbrella.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-the-cat-is-in-the-box",
+      "text": "The cat is in the box.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-the-book-is-on-the-table",
+      "text": "The book is on the table.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-mum-is-cooking-in-the-kitchen",
+      "text": "Mum is cooking in the kitchen.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-where-is-the-dog-its-in-the-garden",
+      "text": "Where is the dog? It's in the garden.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-it-is-sunny-lets-go-to-the-beach",
+      "text": "It is sunny. Let's go to the beach.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-can-see-the-moon-at-night",
+      "text": "I can see the moon at night.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-can-you-swim-yes-i-can",
+      "text": "Can you swim? Yes, I can.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-a-bird-can-fly",
+      "text": "A bird can fly.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-im-hungry-i-want-some-bread",
+      "text": "I'm hungry. I want some bread.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-what-is-your-name",
+      "text": "What is your name?",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-how-old-are-you",
+      "text": "How old are you?",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-what-colour-is-it",
+      "text": "What colour is it?",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-have-two-pens",
+      "text": "I have two pens.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-how-many-birds-are-there",
+      "text": "How many birds are there?",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-she-is-my-sister",
+      "text": "She is my sister.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-this-is-my-grandpa",
+      "text": "This is my grandpa.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-look-at-the-zebra",
+      "text": "Look at the zebra.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-it-is-a-big-elephant",
+      "text": "It is a big elephant.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-have-two-hands",
+      "text": "I have two hands.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-like-my-red-hat",
+      "text": "I like my red hat.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-mum-is-in-the-kitchen",
+      "text": "Mum is in the kitchen.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-can-you-swim",
+      "text": "Can you swim?",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-i-can-sing-a-song",
+      "text": "I can sing a song.",
+      "kind": "sentence"
+    },
+    {
+      "key": "ioe-are-you-hungry",
+      "text": "Are you hungry?",
+      "kind": "sentence"
+    }
+  ]
+}

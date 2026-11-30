@@ -76,12 +76,22 @@ export interface AppSettings {
   speechRate: number
 }
 
+export interface IoeAttempt {
+  id: string
+  date: string
+  topicId: string | null
+  score: number
+  total: number
+  seconds: number
+}
+
 export interface LearningState {
   selectedWeek: number
   selectedLessonId?: string
   wordProgress: Record<string, WordProgress>
   sessions: SessionRecord[]
   settings: AppSettings
+  ioeAttempts: IoeAttempt[]
 }
 
-export type AppPage = 'home' | 'library' | 'roadmap' | 'parents'
+export type AppPage = 'home' | 'library' | 'ioe' | 'roadmap' | 'parents'

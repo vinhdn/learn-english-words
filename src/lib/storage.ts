@@ -1,4 +1,5 @@
 import type { LearningState, SessionRecord, WordProgress } from '../types'
+import { clearLegacyIoeAttempts, loadLegacyIoeAttempts, mergeIoeAttempts } from './ioeStorage'
 
 const STORAGE_KEY = 'vuon-tu-vung-state-v1'
 
@@ -12,12 +13,14 @@ export const defaultState: LearningState = {
     showVietnamese: true,
     speechRate: 0.78,
   },
+  ioeAttempts: [],
 }
 
 export function loadState(): LearningState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return defaultState
+    const legacyIoe = loadLegacyIoeAttempts()
+    if (!raw) return { ...defaultState, ioeAttempts: mergeIoeAttempts(legacyIoe) }
     const saved = JSON.parse(raw) as Partial<LearningState>
     return {
       ...defaultState,
@@ -25,6 +28,7 @@ export function loadState(): LearningState {
       settings: { ...defaultState.settings, ...saved.settings },
       wordProgress: saved.wordProgress ?? {},
       sessions: Array.isArray(saved.sessions) ? saved.sessions.slice(-90) : [],
+      ioeAttempts: mergeIoeAttempts(Array.isArray(saved.ioeAttempts) ? saved.ioeAttempts : [], legacyIoe),
     }
   } catch {
     return defaultState
@@ -34,6 +38,7 @@ export function loadState(): LearningState {
 export function saveState(state: LearningState): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    clearLegacyIoeAttempts()
   } catch {
     // The app remains usable if private browsing blocks storage.
   }
@@ -104,11 +109,12 @@ export function mergeLearningStates(local: LearningState, cloud: LearningState):
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
     .slice(-90)
 
-  const localHasActivity = local.sessions.length > 0 || Object.keys(local.wordProgress).length > 0
+  const localHasActivity = local.sessions.length > 0 || Object.keys(local.wordProgress).length > 0 || local.ioeAttempts.length > 0
   return {
     ...cloud,
     ...(localHasActivity ? { selectedWeek: local.selectedWeek, selectedLessonId: local.selectedLessonId, settings: local.settings } : {}),
     wordProgress,
     sessions,
+    ioeAttempts: mergeIoeAttempts(cloud.ioeAttempts, local.ioeAttempts),
   }
 }
