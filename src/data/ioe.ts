@@ -218,9 +218,9 @@ export const IOE_EXAMS: IoeExamPreset[] = [
     },
   },
   {
-    id: 'school', attemptId: 'exam:school', title: 'Đề cấp trường', subtitle: '100 câu · 15 phút',
+    id: 'school', attemptId: 'exam:school', title: 'Đề cấp trường', subtitle: '100 câu · 30 phút',
     description: '4 lựa chọn A/B/C/D, các dạng trộn lẫn như đề luyện TEST 3. Chọn xong tự sang câu mới, xem đáp án cuối bài.',
-    questions: 100, seconds: 15 * 60, difficulty: 1, exam: true,
+    questions: 100, seconds: 30 * 60, difficulty: 1, exam: true,
     plan: {
       'picture-word': 10, 'word-picture': 8, 'listen-word': 6, 'complete-word': 10, 'listen-complete': 4,
       'listen-sentence': 6, count: 6, 'extra-letter': 7, 'extra-word': 6, rearrange: 6, 'picture-sentence': 5,
@@ -228,9 +228,9 @@ export const IOE_EXAMS: IoeExamPreset[] = [
     },
   },
   {
-    id: 'commune', attemptId: 'exam:commune', title: 'Đề cấp xã', subtitle: '100 câu · 15 phút · khó hơn',
+    id: 'commune', attemptId: 'exam:commune', title: 'Đề cấp xã', subtitle: '100 câu · 30 phút · khó hơn',
     description: 'Nhiều câu ngữ pháp và câu hoàn chỉnh hơn, đáp án nhiễu gần giống nhau, từ dài hơn, đếm tới 20.',
-    questions: 100, seconds: 15 * 60, difficulty: 2, exam: true,
+    questions: 100, seconds: 30 * 60, difficulty: 2, exam: true,
     plan: {
       'picture-word': 6, 'word-picture': 5, 'listen-word': 5, 'complete-word': 9, 'listen-complete': 4,
       'listen-sentence': 7, count: 6, 'extra-letter': 7, 'extra-word': 7, rearrange: 8, 'picture-sentence': 4,

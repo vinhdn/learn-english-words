@@ -162,7 +162,7 @@ export function IoePage({ settings, attempts, onRecordAttempt }: { settings: App
       <header className="page-header">
         <span className="eyebrow"><Trophy aria-hidden="true" /> Ôn luyện IOE · Lớp 2</span>
         <h1>Luyện IOE đúng dạng đề</h1>
-        <p>{IOE_TOPICS.length} chủ đề, {IOE_TOTAL_WORDS} từ vựng và các dạng bài theo đề luyện IOE lớp 2 (Global Success). Mọi câu đều trắc nghiệm A/B/C/D; đề cấp trường và cấp xã có 100 câu trong 15 phút.</p>
+        <p>{IOE_TOPICS.length} chủ đề, {IOE_TOTAL_WORDS} từ vựng và các dạng bài theo đề luyện IOE lớp 2 (Global Success). Mọi câu đều trắc nghiệm A/B/C/D; đề cấp trường và cấp xã có 100 câu trong 30 phút.</p>
       </header>
 
       <section className="ioe-exam-section" aria-labelledby="ioe-mock-title">
@@ -281,7 +281,7 @@ export function IoePage({ settings, attempts, onRecordAttempt }: { settings: App
         <Info aria-hidden="true" />
         <div>
           <strong>Gợi ý cho bố mẹ</strong>
-          <p>Đề 100 câu chỉ có khoảng 9 giây mỗi câu. Trước khi làm đề, cho con luyện từng chủ đề và các dạng bài con hay sai (xem phần “Kết quả theo dạng bài” sau mỗi đề). Câu khó thì bấm “Bỏ qua” để giữ thời gian. Thể lệ và lịch thi IOE có thể thay đổi theo năm học; bố mẹ xem thông báo trên ioe.vn hoặc hỏi giáo viên.</p>
+          <p>Đề 100 câu có khoảng 18 giây mỗi câu. Trước khi làm đề, cho con luyện từng chủ đề và các dạng bài con hay sai (xem phần “Kết quả theo dạng bài” sau mỗi đề). Câu khó thì bấm “Bỏ qua” để giữ thời gian. Thể lệ và lịch thi IOE có thể thay đổi theo năm học; bố mẹ xem thông báo trên ioe.vn hoặc hỏi giáo viên.</p>
         </div>
       </aside>
     </div>
