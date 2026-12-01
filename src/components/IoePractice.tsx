@@ -1,25 +1,31 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import {
-  ArrowLeft, Check, ChevronRight, Clock3, Delete, FastForward, Info, ListChecks, Play, RotateCcw, Star, Timer, Trophy, Volume2, X,
+  ArrowLeft, Check, ChevronRight, Clock3, FastForward, Info, Layers, ListChecks, Play, RotateCcw, Star, Timer, Trophy, Volume2, X,
 } from 'lucide-react'
 import {
-  IOE_EXAMS, IOE_FORMATS, IOE_TOPICS, IOE_TOTAL_WORDS, buildExamQuestions, buildTopicQuestions, examById, ioeAudioKey,
-  ioeSpeechForm, questionSpeechText, topicById,
-  type IoeExamPreset, type IoeQuestion, type IoeWord,
+  IOE_EXAMS, IOE_FORMATS, IOE_TOPICS, IOE_TOTAL_WORDS, IOE_BANK, buildExamQuestions, buildFormatQuestions, buildTopicQuestions,
+  examById, formatByKind, ioeAudioKey, ioeSpeechForm, topicById,
+  type IoeExamPreset, type IoeQuestion, type IoeQuestionKind, type IoeWord,
 } from '../data/ioe'
 import { bestPercent, makeIoeAttempt } from '../lib/ioeStorage'
 import { speakEnglish } from '../lib/speech'
 import type { AppSettings, IoeAttempt } from '../types'
 
 const speakIoe = (text: string, rate: number) => speakEnglish(ioeSpeechForm(text), rate, ioeAudioKey(text))
+const LETTERS = ['A', 'B', 'C', 'D']
 
 interface AnswerRecord {
   question: IoeQuestion
-  given: string
+  /** Index of the chosen option, -1 when skipped; typed answers use `typed`. */
+  choice: number
+  typed?: string
   correct: boolean
 }
 
-type QuizSource = { type: 'topic'; topicId: string } | { type: 'exam'; examId: IoeExamPreset['id'] }
+type QuizSource =
+  | { type: 'topic'; topicId: string }
+  | { type: 'exam'; examId: IoeExamPreset['id'] }
+  | { type: 'format'; kind: IoeQuestionKind }
 
 interface QuizSetup {
   source: QuizSource
@@ -34,8 +40,6 @@ type View =
   | ({ name: 'quiz' } & QuizSetup)
   | ({ name: 'result' } & QuizSetup & { answers: AnswerRecord[]; seconds: number; timedOut: boolean })
 
-const normalize = (value: string) => value.trim().toLowerCase().replace(/[’']/g, "'")
-
 function formatTime(totalSeconds: number) {
   const safe = Math.max(0, Math.round(totalSeconds))
   return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, '0')}`
@@ -49,25 +53,43 @@ function starsFor(percent: number) {
 }
 
 function sourceTitle(source: QuizSource) {
-  return source.type === 'topic' ? topicById(source.topicId).title : examById(source.examId).title
+  if (source.type === 'topic') return topicById(source.topicId).title
+  if (source.type === 'format') return formatByKind(source.kind).title
+  return examById(source.examId).title
 }
 
 function sourceAttemptId(source: QuizSource): string | null {
-  return source.type === 'topic' ? source.topicId : examById(source.examId).attemptId
+  if (source.type === 'topic') return source.topicId
+  if (source.type === 'format') return `format:${source.kind}`
+  return examById(source.examId).attemptId
 }
 
 function buildFor(source: QuizSource) {
-  return source.type === 'topic' ? buildTopicQuestions(source.topicId) : buildExamQuestions(source.examId)
+  if (source.type === 'topic') return buildTopicQuestions(source.topicId)
+  if (source.type === 'format') return buildFormatQuestions(source.kind)
+  return buildExamQuestions(source.examId)
 }
 
-/** Seconds allowed, or null when the round is untimed. */
 function timeLimit(setup: QuizSetup): number | null {
-  if (setup.retry || setup.source.type === 'topic') return null
+  if (setup.retry || setup.source.type !== 'exam') return null
   return examById(setup.source.examId).seconds
 }
 
 function isExamMode(setup: QuizSetup): boolean {
   return !setup.retry && setup.source.type === 'exam' && examById(setup.source.examId).exam
+}
+
+function answerLabel(question: IoeQuestion) {
+  if (question.typed) return question.typed
+  const choice = question.choices[question.answer]
+  return choice?.text ?? choice?.word?.english ?? ''
+}
+
+function choiceLabel(question: IoeQuestion, record: AnswerRecord) {
+  if (question.typed) return record.typed || '—'
+  if (record.choice < 0) return ''
+  const choice = question.choices[record.choice]
+  return choice?.text ?? choice?.word?.english ?? ''
 }
 
 export function IoePage({ settings, attempts, onRecordAttempt }: { settings: AppSettings; attempts: IoeAttempt[]; onRecordAttempt: (attempt: IoeAttempt) => void }) {
@@ -129,13 +151,18 @@ export function IoePage({ settings, attempts, onRecordAttempt }: { settings: App
   }
 
   const openTopic = topicById(openTopicId)
+  const formatGroups: { id: string; title: string }[] = [
+    { id: 'word', title: 'Dạng bài với từ' },
+    { id: 'sentence', title: 'Dạng bài với câu' },
+    { id: 'workbook', title: `Bài tập từ sách luyện thi (${IOE_BANK.length} câu)` },
+  ]
 
   return (
     <div className="page ioe-page">
       <header className="page-header">
         <span className="eyebrow"><Trophy aria-hidden="true" /> Ôn luyện IOE · Lớp 2</span>
-        <h1>Luyện IOE từng chút một</h1>
-        <p>IOE là sân chơi Olympic tiếng Anh trên mạng cho học sinh phổ thông. Tab này gom {IOE_TOPICS.length} chủ đề với {IOE_TOTAL_WORDS} từ quen thuộc của lớp 2 và 7 dạng bài hay gặp. Đề cấp trường và cấp xã mô phỏng 100 câu trong 15 phút.</p>
+        <h1>Luyện IOE đúng dạng đề</h1>
+        <p>{IOE_TOPICS.length} chủ đề, {IOE_TOTAL_WORDS} từ vựng và các dạng bài theo đề luyện IOE lớp 2 (Global Success). Mọi câu đều trắc nghiệm A/B/C/D; đề cấp trường và cấp xã có 100 câu trong 15 phút.</p>
       </header>
 
       <section className="ioe-exam-section" aria-labelledby="ioe-mock-title">
@@ -159,22 +186,35 @@ export function IoePage({ settings, attempts, onRecordAttempt }: { settings: App
             )
           })}
         </div>
-        <ul className="ioe-format-list" aria-label="Các dạng bài">
-          {IOE_FORMATS.map((format) => {
-            const Icon = format.icon
-            return (
-              <li key={format.kind}>
-                <span className="ioe-format-icon"><Icon aria-hidden="true" /></span>
-                <span><strong>{format.title}</strong><small>{format.text}</small></span>
-              </li>
-            )
-          })}
-        </ul>
+      </section>
+
+      <section aria-labelledby="ioe-formats-title">
+        <div className="section-heading">
+          <div><span className="eyebrow"><Layers aria-hidden="true" /> Luyện theo dạng bài</span><h2 id="ioe-formats-title">Mỗi dạng 10 câu, có giải thích</h2></div>
+        </div>
+        {formatGroups.map((group) => (
+          <div key={group.id} className="ioe-format-group">
+            <h3>{group.title}</h3>
+            <div className="ioe-format-grid">
+              {IOE_FORMATS.filter((format) => format.group === group.id).map((format) => {
+                const Icon = format.icon
+                const best = bestPercent(attempts, `format:${format.kind}`)
+                return (
+                  <button key={format.kind} className="ioe-format-card" onClick={() => start({ type: 'format', kind: format.kind })} type="button">
+                    <span className="ioe-format-icon"><Icon aria-hidden="true" /></span>
+                    <span className="ioe-format-copy"><strong>{format.title}</strong><small lang="en">{format.text}</small></span>
+                    <span className="ioe-topic-best">{best === null ? <ChevronRight aria-hidden="true" /> : <><Star aria-hidden="true" /> {best}%</>}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        ))}
       </section>
 
       <section aria-labelledby="ioe-topics-title">
         <div className="section-heading">
-          <div><span className="eyebrow"><ListChecks aria-hidden="true" /> Luyện theo chủ đề</span><h2 id="ioe-topics-title">Chọn chủ đề, xem từ rồi làm 10 câu</h2></div>
+          <div><span className="eyebrow"><ListChecks aria-hidden="true" /> Luyện theo chủ đề</span><h2 id="ioe-topics-title">Xem từ của chủ đề rồi làm 10 câu</h2></div>
         </div>
         <div className="ioe-topic-grid">
           {IOE_TOPICS.map((topic) => {
@@ -204,28 +244,44 @@ export function IoePage({ settings, attempts, onRecordAttempt }: { settings: App
         </div>
         <div className="ioe-word-grid">
           {openTopic.words.map((item) => (
-            <button key={item.english} className="ioe-word-chip" onClick={() => void speakIoe(item.english, settings.speechRate)} type="button" aria-label={`Nghe từ ${item.english}, nghĩa ${item.vietnamese}`}>
-              <IoeVisualView word={item} small />
-              <span><strong lang="en">{item.english}</strong>{settings.showVietnamese && <small>{item.vietnamese}</small>}</span>
-              <Volume2 aria-hidden="true" />
-            </button>
+            <article key={item.english} className="ioe-word-chip">
+              <button className="ioe-word-main" onClick={() => void speakIoe(item.english, settings.speechRate)} type="button" aria-label={`Nghe từ ${item.english}, nghĩa ${item.vietnamese}`}>
+                <IoeVisualView word={item} small />
+                <span>
+                  <strong lang="en">{item.english}</strong>
+                  {item.ipa && <small className="ioe-ipa" lang="en">{item.ipa}</small>}
+                  {settings.showVietnamese && <small>{item.vietnamese}</small>}
+                </span>
+                <Volume2 aria-hidden="true" />
+              </button>
+              {item.example && (
+                <button className="ioe-example" onClick={() => void speakIoe(item.example!, settings.speechRate)} type="button" aria-label={`Nghe câu ví dụ: ${item.example}`}>
+                  <span lang="en">{item.example}</span>
+                  {settings.showVietnamese && item.exampleVi && <small>{item.exampleVi}</small>}
+                </button>
+              )}
+            </article>
           ))}
         </div>
-        <h3 className="ioe-pattern-title">Mẫu câu hay gặp</h3>
-        <div className="ioe-pattern-list">
-          {openTopic.patterns.map((pattern) => (
-            <button key={pattern} onClick={() => void speakIoe(pattern, settings.speechRate)} type="button">
-              <Volume2 aria-hidden="true" /><span lang="en">{pattern}</span>
-            </button>
-          ))}
-        </div>
+        {openTopic.patterns.length > 0 && (
+          <>
+            <h3 className="ioe-pattern-title">Mẫu câu hay gặp</h3>
+            <div className="ioe-pattern-list">
+              {openTopic.patterns.map((pattern) => (
+                <button key={pattern} onClick={() => void speakIoe(pattern, settings.speechRate)} type="button">
+                  <Volume2 aria-hidden="true" /><span lang="en">{pattern}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </section>
 
       <aside className="ioe-parent-note">
         <Info aria-hidden="true" />
         <div>
           <strong>Gợi ý cho bố mẹ</strong>
-          <p>Đề 100 câu chỉ có khoảng 9 giây mỗi câu, nên trước khi làm đề thật hãy cho con luyện từng chủ đề cho quen từ. Khi làm đề thi thử, con chọn đáp án là sang câu mới, câu khó thì bấm “Bỏ qua” để giữ thời gian. Thể lệ và lịch thi IOE có thể thay đổi theo năm học; bố mẹ xem thông báo trên ioe.vn hoặc hỏi giáo viên.</p>
+          <p>Đề 100 câu chỉ có khoảng 9 giây mỗi câu. Trước khi làm đề, cho con luyện từng chủ đề và các dạng bài con hay sai (xem phần “Kết quả theo dạng bài” sau mỗi đề). Câu khó thì bấm “Bỏ qua” để giữ thời gian. Thể lệ và lịch thi IOE có thể thay đổi theo năm học; bố mẹ xem thông báo trên ioe.vn hoặc hỏi giáo viên.</p>
         </div>
       </aside>
     </div>
@@ -233,13 +289,11 @@ export function IoePage({ settings, attempts, onRecordAttempt }: { settings: App
 }
 
 function IoeVisualView({ word, small = false }: { word: IoeWord; small?: boolean }) {
-  const visual = word.visual
   const className = `ioe-visual${small ? ' small' : ''}`
-  if (!visual) return <span className={`${className} text-only`} aria-hidden="true"><strong>{word.english.slice(0, 2)}</strong></span>
-  if (visual.swatch) return <span className={`${className} swatch`} style={{ '--swatch': visual.swatch } as CSSProperties} aria-hidden="true"><i /></span>
-  if (visual.glyph) return <span className={`${className} glyph`} aria-hidden="true"><strong>{visual.glyph}</strong></span>
-  const Icon = visual.icon!
-  return <span className={className} aria-hidden="true"><Icon strokeWidth={1.8} /></span>
+  if (word.swatch) return <span className={`${className} swatch`} style={{ '--swatch': word.swatch } as CSSProperties} aria-hidden="true"><i /></span>
+  if (word.glyph) return <span className={`${className} glyph`} aria-hidden="true"><strong>{word.glyph}</strong></span>
+  if (word.emoji) return <span className={`${className} emoji`} aria-hidden="true">{word.emoji}</span>
+  return <span className={`${className} text-only`} aria-hidden="true"><strong>{word.english.slice(0, 2)}</strong></span>
 }
 
 interface IoeQuizProps {
@@ -272,9 +326,12 @@ function IoeQuiz({ setup, settings, onExit, onFinish }: IoeQuizProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [limit, remaining <= 0])
 
-  const record = (given: string) => {
+  const record = (choice: number, typed?: string) => {
     if (answers.length > index) return
-    const next = [...answers, { question, given, correct: given !== '' && normalize(given) === normalize(question.answer) }]
+    const correct = question.typed
+      ? (typed ?? '').trim().toUpperCase() === question.typed
+      : choice === question.answer
+    const next = [...answers, { question, choice, typed, correct }]
     setAnswers(next)
     if (examMode) {
       if (index + 1 >= questions.length) onFinish(next, false)
@@ -314,11 +371,11 @@ function IoeQuiz({ setup, settings, onExit, onFinish }: IoeQuizProps) {
         </span>
       </div>
 
-      <QuestionCard key={question.id} question={question} settings={settings} result={current} onAnswer={record} />
+      <QuestionCard key={question.id} number={index + 1} question={question} settings={settings} result={current} onAnswer={record} />
 
       {examMode && (
         <div className="ioe-exam-actions">
-          <button className="secondary-button" onClick={() => record('')} type="button"><FastForward aria-hidden="true" /> Bỏ qua</button>
+          <button className="secondary-button" onClick={() => record(-1)} type="button"><FastForward aria-hidden="true" /> Bỏ qua</button>
           <button className="text-button" onClick={submitEarly} type="button"><Check aria-hidden="true" /> Nộp bài</button>
         </div>
       )}
@@ -334,98 +391,90 @@ function IoeQuiz({ setup, settings, onExit, onFinish }: IoeQuizProps) {
   )
 }
 
-const KIND_PROMPTS: Record<IoeQuestion['kind'], string> = {
-  picture: 'Nhìn tranh, chọn từ đúng',
-  listen: 'Nghe và chọn từ con nghe được',
-  'missing-letter': 'Chọn chữ cái còn thiếu',
-  unscramble: 'Sắp xếp chữ cái thành từ đúng',
-  'odd-one-out': 'Chọn từ khác loại',
-  'fill-blank': 'Chọn từ điền vào chỗ trống',
-  reorder: 'Sắp xếp các từ thành câu đúng',
-}
-
 interface QuestionCardProps {
+  number: number
   question: IoeQuestion
   settings: AppSettings
   result?: AnswerRecord
-  onAnswer: (given: string) => void
+  onAnswer: (choice: number, typed?: string) => void
 }
 
-function QuestionCard({ question, settings, result, onAnswer }: QuestionCardProps) {
-  const speech = questionSpeechText(question)
-  const play = (text = speech) => void speakIoe(text, settings.speechRate)
+function QuestionCard({ number, question, settings, result, onAnswer }: QuestionCardProps) {
+  const play = () => { if (question.audio) void speakIoe(question.audio, settings.speechRate) }
+  const listening = Boolean(question.autoplay)
 
   useEffect(() => {
-    if (question.kind === 'listen') play()
+    if (question.autoplay) play()
     // Play once when a listening question appears.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [question.id])
 
+  const promptIsStem = question.stemStyle === 'sentence' && question.prompt === question.stem
+
   return (
     <section className="ioe-question-card" aria-labelledby={`${question.id}-prompt`}>
-      <span className="ioe-kind-tag">{IOE_FORMATS.find((format) => format.kind === question.kind)?.title}</span>
-      <h1 id={`${question.id}-prompt`}>{KIND_PROMPTS[question.kind]}</h1>
-      <QuestionBody question={question} result={result} onAnswer={onAnswer} onPlay={play} />
-      {result && <AnswerFeedback question={question} result={result} showVietnamese={settings.showVietnamese} onPlay={() => play()} />}
+      <span className="ioe-kind-tag">{formatByKind(question.kind).title}</span>
+      <h1 id={`${question.id}-prompt`} className={promptIsStem ? 'ioe-prompt sentence' : 'ioe-prompt'} lang="en">
+        <span className="ioe-number">{number}.</span> {promptIsStem ? <SentenceWithBlank text={question.prompt} result={result} answer={answerLabel(question)} /> : question.prompt}
+      </h1>
+      {question.promptVi && <p className="ioe-prompt-vi">{question.promptVi}</p>}
+      {question.stem && question.stemStyle === 'tokens' && !question.prompt.includes(question.stem) && <p className="ioe-tokens" lang="en">{question.stem}</p>}
+
+      {question.passage && <div className="ioe-passage" lang="en">{question.passage}</div>}
+
+      {(question.picture || listening) && (
+        <div className="ioe-stage ioe-stage-row">
+          {question.picture && (question.pictureCount
+            ? <CountGrid word={question.picture} count={question.pictureCount} />
+            : <IoeVisualView word={question.picture} />)}
+          {listening && <button className="listen-hero" onClick={play} type="button"><Volume2 aria-hidden="true" /> Nghe lại</button>}
+        </div>
+      )}
+
+      {question.typed
+        ? <TypedAnswer question={question} result={result} onAnswer={(value) => onAnswer(-1, value)} />
+        : <ChoiceGrid question={question} result={result} onAnswer={onAnswer} />}
+
+      {result && <AnswerFeedback question={question} result={result} onPlay={question.audio ? play : undefined} />}
     </section>
   )
 }
 
-function QuestionBody({ question, result, onAnswer, onPlay }: { question: IoeQuestion; result?: AnswerRecord; onAnswer: (given: string) => void; onPlay: (text?: string) => void }) {
-  switch (question.kind) {
-    case 'picture':
-      return (
-        <>
-          <div className="ioe-stage"><IoeVisualView word={question.word} /></div>
-          <ChoiceGrid options={question.options} answer={question.answer} result={result} onAnswer={onAnswer} english />
-        </>
-      )
-    case 'listen':
-      return (
-        <>
-          <button className="listen-hero" onClick={() => onPlay()} type="button"><Volume2 aria-hidden="true" /> Nghe lại</button>
-          <ChoiceGrid options={question.options} answer={question.answer} result={result} onAnswer={onAnswer} english />
-        </>
-      )
-    case 'missing-letter':
-      return (
-        <>
-          <div className="ioe-stage ioe-stage-row">
-            <IoeVisualView word={question.word} small />
-            <strong className="ioe-masked" lang="en" aria-label={`Từ còn thiếu một chữ: ${question.masked.replace('_', 'chỗ trống')}`}>{question.masked}</strong>
-            <button className="sound-button icon-only" onClick={() => onPlay()} type="button" aria-label="Nghe từ"><Volume2 aria-hidden="true" /></button>
-          </div>
-          <ChoiceGrid options={question.options} answer={question.answer} result={result} onAnswer={onAnswer} letters english />
-        </>
-      )
-    case 'unscramble':
-      return <TileBuilder key={question.id} tokens={question.letters} joiner="" result={result} onAnswer={onAnswer} lead={<IoeVisualView word={question.word} small />} onPlay={() => onPlay()} />
-    case 'odd-one-out':
-      return <ChoiceGrid options={question.options} answer={question.answer} result={result} onAnswer={onAnswer} english />
-    case 'fill-blank':
-      return (
-        <>
-          <p className="ioe-sentence" lang="en">{question.sentence.text.split('___').map((part, partIndex, parts) => (
-            <span key={partIndex}>{part}{partIndex < parts.length - 1 && <span className={`ioe-blank${result ? (result.correct ? ' correct' : ' incorrect') : ''}`}>{result ? question.answer : '\u00a0'}</span>}</span>
-          ))}</p>
-          <ChoiceGrid options={question.options} answer={question.answer} result={result} onAnswer={onAnswer} english />
-        </>
-      )
-    case 'reorder':
-      return <TileBuilder key={question.id} tokens={question.tokens} joiner=" " ending={question.ending} result={result} onAnswer={onAnswer} />
-  }
+function SentenceWithBlank({ text, result, answer }: { text: string; result?: AnswerRecord; answer: string }) {
+  const parts = text.split('___')
+  if (parts.length < 2) return <>{text}</>
+  return (
+    <>
+      {parts.map((part, index) => (
+        <span key={index}>{part}{index < parts.length - 1 && <span className={`ioe-blank${result ? (result.correct ? ' correct' : ' incorrect') : ''}`}>{result ? answer : '\u00a0'}</span>}</span>
+      ))}
+    </>
+  )
 }
 
-function ChoiceGrid({ options, answer, result, onAnswer, letters = false, english = false }: { options: string[]; answer: string; result?: AnswerRecord; onAnswer: (given: string) => void; letters?: boolean; english?: boolean }) {
+function CountGrid({ word, count }: { word: IoeWord; count: number }) {
   return (
-    <div className={`ioe-choice-grid${letters ? ' letters' : ''}`}>
-      {options.map((option) => {
-        const isAnswer = normalize(option) === normalize(answer)
-        const isPicked = result && normalize(result.given) === normalize(option)
+    <span className="ioe-count-grid" role="img" aria-label={`Một nhóm ${word.english}`}>
+      {Array.from({ length: count }, (_, index) => <span key={index}>{word.emoji}</span>)}
+    </span>
+  )
+}
+
+function ChoiceGrid({ question, result, onAnswer }: { question: IoeQuestion; result?: AnswerRecord; onAnswer: (choice: number) => void }) {
+  const pictures = question.choices.every((choice) => choice.word)
+  const long = question.choices.some((choice) => (choice.text?.length ?? 0) > 16)
+  const short = !pictures && question.choices.every((choice) => (choice.text?.length ?? 99) <= 9)
+  return (
+    <div className={`ioe-choice-grid${pictures ? ' pictures' : ''}${long ? ' long' : ''}${short ? ' short' : ''}`}>
+      {question.choices.map((choice, index) => {
+        const isAnswer = index === question.answer
+        const isPicked = result?.choice === index
         const state = result ? (isAnswer ? ' correct' : isPicked ? ' incorrect' : ' dimmed') : ''
         return (
-          <button key={option} className={`ioe-choice${state}`} onClick={() => onAnswer(option)} disabled={Boolean(result)} type="button" lang={english ? 'en' : undefined}>
-            <span>{option}</span>
+          <button key={index} className={`ioe-choice${state}`} onClick={() => onAnswer(index)} disabled={Boolean(result)} type="button" lang="en"
+            aria-label={choice.word ? `${LETTERS[index]}. hình ${choice.word.english}` : undefined}>
+            <span className="ioe-choice-letter">{LETTERS[index]}</span>
+            {choice.word ? <IoeVisualView word={choice.word} /> : <span className="ioe-choice-text">{choice.text}</span>}
             {result && isAnswer && <Check aria-hidden="true" />}
             {result && isPicked && !isAnswer && <X aria-hidden="true" />}
           </button>
@@ -435,92 +484,29 @@ function ChoiceGrid({ options, answer, result, onAnswer, letters = false, englis
   )
 }
 
-interface TileBuilderProps {
-  tokens: string[]
-  joiner: string
-  ending?: string
-  result?: AnswerRecord
-  onAnswer: (given: string) => void
-  lead?: ReactNode
-  onPlay?: () => void
-}
-
-function TileBuilder({ tokens, joiner, ending = '', result, onAnswer, lead, onPlay }: TileBuilderProps) {
-  const [picked, setPicked] = useState<number[]>([])
-  const built = picked.map((tokenIndex) => tokens[tokenIndex]).join(joiner)
-  const complete = picked.length === tokens.length
-
+function TypedAnswer({ question, result, onAnswer }: { question: IoeQuestion; result?: AnswerRecord; onAnswer: (value: string) => void }) {
+  const [value, setValue] = useState('')
+  const size = question.typed?.length ?? 1
   return (
-    <div className="ioe-builder">
-      <div className="ioe-stage ioe-stage-row">
-        {lead}
-        <div className={`ioe-build-line${result ? (result.correct ? ' correct' : ' incorrect') : ''}`} aria-live="polite" lang="en">
-          {picked.length ? picked.map((tokenIndex, position) => (
-            <button key={`${tokenIndex}-${position}`} className="ioe-built-tile" onClick={() => setPicked(picked.filter((_, itemIndex) => itemIndex !== position))} disabled={Boolean(result)} type="button" aria-label={`Bỏ ${tokens[tokenIndex]}`}>{tokens[tokenIndex]}</button>
-          )) : <span className="ioe-build-placeholder">Bấm các ô bên dưới</span>}
-          {ending && picked.length > 0 && <span className="ioe-ending">{ending}</span>}
-        </div>
-        {onPlay && <button className="sound-button icon-only" onClick={onPlay} type="button" aria-label="Nghe từ"><Volume2 aria-hidden="true" /></button>}
-      </div>
-      <div className="ioe-tile-bank">
-        {tokens.map((token, tokenIndex) => (
-          <button key={`${token}-${tokenIndex}`} className="ioe-tile" onClick={() => setPicked([...picked, tokenIndex])} disabled={Boolean(result) || picked.includes(tokenIndex)} type="button" lang="en">{token}</button>
-        ))}
-      </div>
-      {!result && (
-        <div className="ioe-builder-actions">
-          <button className="secondary-button" onClick={() => setPicked(picked.slice(0, -1))} disabled={!picked.length} type="button"><Delete aria-hidden="true" /> Xóa</button>
-          <button className="primary-button" onClick={() => onAnswer(built)} disabled={!complete} type="button"><Check aria-hidden="true" /> Xong</button>
-        </div>
-      )}
-    </div>
+    <form className="ioe-typed" onSubmit={(event) => { event.preventDefault(); if (value.trim()) onAnswer(value) }}>
+      <strong className="ioe-masked" lang="en">{question.stem}</strong>
+      <label className="sr-only" htmlFor={`${question.id}-typed`}>Gõ {size} chữ cái còn thiếu</label>
+      <input id={`${question.id}-typed`} value={result ? (result.typed ?? '') : value} onChange={(event) => setValue(event.target.value.replace(/[^a-z]/gi, '').slice(0, size).toUpperCase())}
+        maxLength={size} autoComplete="off" autoCapitalize="characters" spellCheck={false} disabled={Boolean(result)} inputMode="text" lang="en" />
+      {!result && <button className="primary-button" type="submit" disabled={!value.trim()}><Check aria-hidden="true" /> Kiểm tra</button>}
+    </form>
   )
 }
 
-function answerText(question: IoeQuestion) {
-  return question.kind === 'reorder' ? `${question.answer}${question.ending}` : question.answer
-}
-
-function reviewContext(question: IoeQuestion) {
-  switch (question.kind) {
-    case 'fill-blank':
-      return question.sentence.text
-    case 'missing-letter':
-      return `${KIND_PROMPTS[question.kind]}: ${question.masked}`
-    case 'odd-one-out':
-      return `${KIND_PROMPTS[question.kind]}: ${question.options.join(', ')}`
-    case 'reorder':
-      return `${KIND_PROMPTS[question.kind]}: ${question.tokens.join(' / ')}`
-    default:
-      return KIND_PROMPTS[question.kind]
-  }
-}
-
-function AnswerFeedback({ question, result, showVietnamese, onPlay }: { question: IoeQuestion; result: AnswerRecord; showVietnamese: boolean; onPlay: () => void }) {
-  const explanation = useMemo(() => {
-    switch (question.kind) {
-      case 'picture':
-      case 'listen':
-      case 'missing-letter':
-      case 'unscramble':
-        return `${question.word.english}${showVietnamese ? ` = ${question.word.vietnamese}` : ''}`
-      case 'odd-one-out':
-        return question.reason
-      case 'fill-blank':
-        return question.sentence.hint
-      case 'reorder':
-        return `${question.answer}${question.ending}`
-    }
-  }, [question, showVietnamese])
-
+function AnswerFeedback({ question, result, onPlay }: { question: IoeQuestion; result: AnswerRecord; onPlay?: () => void }) {
   return (
     <div className={`feedback ${result.correct ? 'correct' : 'retry'}`} role="status" aria-live="polite">
       {result.correct ? <Check aria-hidden="true" /> : <RotateCcw aria-hidden="true" />}
       <span>
-        <strong>{result.correct ? 'Đúng rồi, giỏi quá!' : `Đáp án đúng: ${answerText(question)}`}</strong>
-        <small lang={question.kind === 'reorder' ? 'en' : undefined}>{explanation}</small>
+        <strong>{result.correct ? 'Đúng rồi, giỏi quá!' : `Đáp án đúng: ${answerLabel(question)}`}</strong>
+        {question.explain && <small>{question.explain}</small>}
       </span>
-      <button className="sound-button icon-only" onClick={onPlay} type="button" aria-label="Nghe đáp án"><Volume2 aria-hidden="true" /></button>
+      {onPlay && <button className="sound-button icon-only" onClick={onPlay} type="button" aria-label="Nghe lại"><Volume2 aria-hidden="true" /></button>}
     </div>
   )
 }
@@ -540,17 +526,17 @@ function IoeResult({ setup, answers, seconds, timedOut, settings, onRetryWrong, 
   const total = setup.questions.length
   const score = answers.filter((item) => item.correct).length
   const unanswered = total - answers.length
-  const skipped = answers.filter((item) => item.given === '').length
+  const skipped = answers.filter((item) => item.choice < 0 && !item.typed).length
   const percent = total ? Math.round((score / total) * 100) : 0
   const stars = starsFor(percent)
   const wrong = answers.filter((item) => !item.correct)
   const title = `${sourceTitle(setup.source)}${setup.retry ? ' · Luyện lại câu sai' : ''}`
   const message = percent >= 90 ? 'Xuất sắc! Con nắm rất chắc.' : percent >= 70 ? 'Rất tốt! Ôn thêm vài từ nữa là vững.' : percent >= 50 ? 'Con đang tiến bộ. Mình xem lại câu sai nhé.' : 'Không sao cả. Mình xem lại từ rồi luyện tiếp nhé.'
-  const breakdown = IOE_FORMATS.map((format) => {
+  const breakdown = useMemo(() => IOE_FORMATS.map((format) => {
     const asked = setup.questions.filter((question) => question.kind === format.kind).length
     const right = answers.filter((item) => item.question.kind === format.kind && item.correct).length
     return { ...format, asked, right }
-  }).filter((row) => row.asked > 0)
+  }).filter((row) => row.asked > 0), [answers, setup.questions])
   const notes = [
     timedOut ? 'Hết giờ' : null,
     unanswered > 0 ? `${unanswered} câu chưa làm` : null,
@@ -599,12 +585,17 @@ function IoeResult({ setup, answers, seconds, timedOut, settings, onRetryWrong, 
           <h2 id="ioe-review-title">Xem lại câu chưa đúng</h2>
           <ul>
             {wrong.map((item) => {
-              const correctText = answerText(item.question)
+              const picked = choiceLabel(item.question, item)
+              const correctText = answerLabel(item.question)
+              const context = item.question.stem && item.question.stemStyle === 'tokens' ? `${item.question.prompt.replace(/:$/, '')}: ${item.question.stem}` : item.question.prompt
               return (
                 <li key={item.question.id}>
-                  <span className="ioe-review-context" lang="en">{reviewContext(item.question)}</span>
-                  <span className="ioe-review-answers"><span className="wrong" lang="en">{item.given ? `Con chọn: ${item.given}` : 'Bỏ qua'}</span><span className="right" lang="en">Đúng: {correctText}</span></span>
-                  <button className="sound-button icon-only" onClick={() => void speakIoe(questionSpeechText(item.question), settings.speechRate)} type="button" aria-label={`Nghe ${correctText}`}><Volume2 aria-hidden="true" /></button>
+                  <span className="ioe-review-context" lang="en">{context}</span>
+                  <span className="ioe-review-answers">
+                    <span className="wrong" lang="en">{picked ? `Con chọn: ${picked}` : 'Bỏ qua'}</span>
+                    <span className="right" lang="en">Đúng: {correctText}</span>
+                  </span>
+                  {item.question.audio && <button className="sound-button icon-only" onClick={() => void speakIoe(item.question.audio!, settings.speechRate)} type="button" aria-label={`Nghe ${correctText}`}><Volume2 aria-hidden="true" /></button>}
                 </li>
               )
             })}

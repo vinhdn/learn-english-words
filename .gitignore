@@ -16,3 +16,5 @@ coverage/
 .claude/
 .kiro/skills/
 skills-lock.json
+# Source PDFs for the IOE data (large, third-party). Rebuild data with scripts/ioe/build_ioe_data.py.
+docs/*.pdf

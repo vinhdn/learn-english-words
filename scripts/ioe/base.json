@@ -1,0 +1,3011 @@
+{
+ "topics": [
+  {
+   "id": "greetings",
+   "words": [
+    {
+     "english": "hello",
+     "vietnamese": "xin chào",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "goodbye",
+     "vietnamese": "tạm biệt",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "name",
+     "vietnamese": "tên",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "friend",
+     "vietnamese": "bạn",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "teacher",
+     "vietnamese": "giáo viên",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "boy",
+     "vietnamese": "bạn trai",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "girl",
+     "vietnamese": "bạn gái",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "morning",
+     "vietnamese": "buổi sáng",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "night",
+     "vietnamese": "buổi tối",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "please",
+     "vietnamese": "làm ơn",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "sorry",
+     "vietnamese": "xin lỗi",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "thanks",
+     "vietnamese": "cảm ơn",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "Hello, I’m Mai.",
+    "What’s your name? – My name is Nam.",
+    "How old are you? – I’m seven.",
+    "Nice to meet you.",
+    "Goodbye. See you later."
+   ]
+  },
+  {
+   "id": "colors",
+   "words": [
+    {
+     "english": "red",
+     "vietnamese": "màu đỏ",
+     "swatch": "#DC2626",
+     "glyph": null
+    },
+    {
+     "english": "blue",
+     "vietnamese": "xanh dương",
+     "swatch": "#2563EB",
+     "glyph": null
+    },
+    {
+     "english": "yellow",
+     "vietnamese": "màu vàng",
+     "swatch": "#FACC15",
+     "glyph": null
+    },
+    {
+     "english": "green",
+     "vietnamese": "xanh lá",
+     "swatch": "#16A34A",
+     "glyph": null
+    },
+    {
+     "english": "pink",
+     "vietnamese": "màu hồng",
+     "swatch": "#EC4899",
+     "glyph": null
+    },
+    {
+     "english": "orange",
+     "vietnamese": "màu cam",
+     "swatch": "#F97316",
+     "glyph": null
+    },
+    {
+     "english": "purple",
+     "vietnamese": "màu tím",
+     "swatch": "#7C3AED",
+     "glyph": null
+    },
+    {
+     "english": "brown",
+     "vietnamese": "màu nâu",
+     "swatch": "#92400E",
+     "glyph": null
+    },
+    {
+     "english": "black",
+     "vietnamese": "màu đen",
+     "swatch": "#111827",
+     "glyph": null
+    },
+    {
+     "english": "white",
+     "vietnamese": "màu trắng",
+     "swatch": "#F8FAFC",
+     "glyph": null
+    },
+    {
+     "english": "circle",
+     "vietnamese": "hình tròn",
+     "swatch": null,
+     "glyph": "●"
+    },
+    {
+     "english": "square",
+     "vietnamese": "hình vuông",
+     "swatch": null,
+     "glyph": "■"
+    },
+    {
+     "english": "triangle",
+     "vietnamese": "hình tam giác",
+     "swatch": null,
+     "glyph": "▲"
+    }
+   ],
+   "patterns": [
+    "What colour is it? – It’s red.",
+    "My bag is blue.",
+    "I like green.",
+    "It is a big circle."
+   ]
+  },
+  {
+   "id": "numbers",
+   "words": [
+    {
+     "english": "one",
+     "vietnamese": "một",
+     "swatch": null,
+     "glyph": "1"
+    },
+    {
+     "english": "two",
+     "vietnamese": "hai",
+     "swatch": null,
+     "glyph": "2"
+    },
+    {
+     "english": "three",
+     "vietnamese": "ba",
+     "swatch": null,
+     "glyph": "3"
+    },
+    {
+     "english": "four",
+     "vietnamese": "bốn",
+     "swatch": null,
+     "glyph": "4"
+    },
+    {
+     "english": "five",
+     "vietnamese": "năm",
+     "swatch": null,
+     "glyph": "5"
+    },
+    {
+     "english": "six",
+     "vietnamese": "sáu",
+     "swatch": null,
+     "glyph": "6"
+    },
+    {
+     "english": "seven",
+     "vietnamese": "bảy",
+     "swatch": null,
+     "glyph": "7"
+    },
+    {
+     "english": "eight",
+     "vietnamese": "tám",
+     "swatch": null,
+     "glyph": "8"
+    },
+    {
+     "english": "nine",
+     "vietnamese": "chín",
+     "swatch": null,
+     "glyph": "9"
+    },
+    {
+     "english": "ten",
+     "vietnamese": "mười",
+     "swatch": null,
+     "glyph": "10"
+    },
+    {
+     "english": "eleven",
+     "vietnamese": "mười một",
+     "swatch": null,
+     "glyph": "11"
+    },
+    {
+     "english": "twelve",
+     "vietnamese": "mười hai",
+     "swatch": null,
+     "glyph": "12"
+    },
+    {
+     "english": "thirteen",
+     "vietnamese": "mười ba",
+     "swatch": null,
+     "glyph": "13"
+    },
+    {
+     "english": "fifteen",
+     "vietnamese": "mười lăm",
+     "swatch": null,
+     "glyph": "15"
+    },
+    {
+     "english": "eighteen",
+     "vietnamese": "mười tám",
+     "swatch": null,
+     "glyph": "18"
+    },
+    {
+     "english": "twenty",
+     "vietnamese": "hai mươi",
+     "swatch": null,
+     "glyph": "20"
+    }
+   ],
+   "patterns": [
+    "How many apples? – Five apples.",
+    "How old are you? – I’m eight.",
+    "I can count to twenty."
+   ]
+  },
+  {
+   "id": "family",
+   "words": [
+    {
+     "english": "mother",
+     "vietnamese": "mẹ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "father",
+     "vietnamese": "bố",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "mum",
+     "vietnamese": "mẹ (thân mật)",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "dad",
+     "vietnamese": "bố (thân mật)",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "sister",
+     "vietnamese": "chị/em gái",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "brother",
+     "vietnamese": "anh/em trai",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "grandma",
+     "vietnamese": "bà",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "grandpa",
+     "vietnamese": "ông",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "baby",
+     "vietnamese": "em bé",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "family",
+     "vietnamese": "gia đình",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "uncle",
+     "vietnamese": "chú/bác",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "aunt",
+     "vietnamese": "cô/dì",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "Who is she? – She is my mother.",
+    "Who is he? – He is my brother.",
+    "This is my family.",
+    "I love my grandma."
+   ]
+  },
+  {
+   "id": "school",
+   "words": [
+    {
+     "english": "pen",
+     "vietnamese": "bút mực",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "pencil",
+     "vietnamese": "bút chì",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "ruler",
+     "vietnamese": "thước kẻ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "eraser",
+     "vietnamese": "cục tẩy",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "book",
+     "vietnamese": "quyển sách",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "bag",
+     "vietnamese": "cặp sách",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "notebook",
+     "vietnamese": "quyển vở",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "board",
+     "vietnamese": "bảng",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "scissors",
+     "vietnamese": "cái kéo",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "crayon",
+     "vietnamese": "bút sáp màu",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "desk",
+     "vietnamese": "bàn học",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "classroom",
+     "vietnamese": "lớp học",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "school",
+     "vietnamese": "trường học",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "This is my pencil.",
+    "Open your book, please.",
+    "Close your book, please.",
+    "May I come in?",
+    "Look at the board."
+   ]
+  },
+  {
+   "id": "toys",
+   "words": [
+    {
+     "english": "ball",
+     "vietnamese": "quả bóng",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "bike",
+     "vietnamese": "xe đạp",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "car",
+     "vietnamese": "ô tô",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "robot",
+     "vietnamese": "người máy",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "puzzle",
+     "vietnamese": "trò xếp hình",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "train",
+     "vietnamese": "tàu hỏa",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "plane",
+     "vietnamese": "máy bay",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "boat",
+     "vietnamese": "con thuyền",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "gift",
+     "vietnamese": "món quà",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "doll",
+     "vietnamese": "búp bê",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "kite",
+     "vietnamese": "cái diều",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "yo-yo",
+     "vietnamese": "con quay yo-yo",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "slide",
+     "vietnamese": "cầu trượt",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "swing",
+     "vietnamese": "xích đu",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "I have a kite.",
+    "Let’s play with the ball.",
+    "This is my robot.",
+    "I can ride a bike."
+   ]
+  },
+  {
+   "id": "animals",
+   "words": [
+    {
+     "english": "cat",
+     "vietnamese": "con mèo",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "dog",
+     "vietnamese": "con chó",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "bird",
+     "vietnamese": "con chim",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "fish",
+     "vietnamese": "con cá",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "rabbit",
+     "vietnamese": "con thỏ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "turtle",
+     "vietnamese": "con rùa",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "snail",
+     "vietnamese": "con ốc sên",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "squirrel",
+     "vietnamese": "con sóc",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "mouse",
+     "vietnamese": "con chuột",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "bee",
+     "vietnamese": "con ong",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "duck",
+     "vietnamese": "con vịt",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "hen",
+     "vietnamese": "con gà mái",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "cow",
+     "vietnamese": "con bò",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "pig",
+     "vietnamese": "con lợn",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "monkey",
+     "vietnamese": "con khỉ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "elephant",
+     "vietnamese": "con voi",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "tiger",
+     "vietnamese": "con hổ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "zebra",
+     "vietnamese": "ngựa vằn",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "lion",
+     "vietnamese": "sư tử",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "It is a monkey.",
+    "I can see a zebra.",
+    "The duck is in the river.",
+    "Look at the elephant. It is big."
+   ]
+  },
+  {
+   "id": "food",
+   "words": [
+    {
+     "english": "apple",
+     "vietnamese": "quả táo",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "banana",
+     "vietnamese": "quả chuối",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "grapes",
+     "vietnamese": "quả nho",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "cherry",
+     "vietnamese": "quả anh đào",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "carrot",
+     "vietnamese": "củ cà rốt",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "cake",
+     "vietnamese": "bánh ngọt",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "cookie",
+     "vietnamese": "bánh quy",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "candy",
+     "vietnamese": "kẹo",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "egg",
+     "vietnamese": "quả trứng",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "pizza",
+     "vietnamese": "bánh pizza",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "popcorn",
+     "vietnamese": "bỏng ngô",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "ice cream",
+     "vietnamese": "kem",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "milk",
+     "vietnamese": "sữa",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "water",
+     "vietnamese": "nước",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "juice",
+     "vietnamese": "nước ép",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "bread",
+     "vietnamese": "bánh mì",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "rice",
+     "vietnamese": "cơm",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "noodles",
+     "vietnamese": "mì",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "jam",
+     "vietnamese": "mứt",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "I like apples.",
+    "I want some milk.",
+    "Do you like pizza? – Yes, I do.",
+    "Have some cake!"
+   ]
+  },
+  {
+   "id": "body",
+   "words": [
+    {
+     "english": "eye",
+     "vietnamese": "mắt",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "ear",
+     "vietnamese": "tai",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "hand",
+     "vietnamese": "bàn tay",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "foot",
+     "vietnamese": "bàn chân",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "head",
+     "vietnamese": "cái đầu",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "nose",
+     "vietnamese": "cái mũi",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "mouth",
+     "vietnamese": "cái miệng",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "hair",
+     "vietnamese": "tóc",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "face",
+     "vietnamese": "khuôn mặt",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "leg",
+     "vietnamese": "chân",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "arm",
+     "vietnamese": "cánh tay",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "teeth",
+     "vietnamese": "răng",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "Touch your nose.",
+    "This is my mouth.",
+    "I have two eyes.",
+    "Clap your hands."
+   ]
+  },
+  {
+   "id": "clothes",
+   "words": [
+    {
+     "english": "shirt",
+     "vietnamese": "áo sơ mi",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "glasses",
+     "vietnamese": "kính",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "umbrella",
+     "vietnamese": "cái ô",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "shorts",
+     "vietnamese": "quần soóc",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "shoes",
+     "vietnamese": "đôi giày",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "hat",
+     "vietnamese": "cái mũ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "dress",
+     "vietnamese": "váy liền",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "skirt",
+     "vietnamese": "chân váy",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "socks",
+     "vietnamese": "tất",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "jacket",
+     "vietnamese": "áo khoác",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "T-shirt",
+     "vietnamese": "áo phông",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "jeans",
+     "vietnamese": "quần bò",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "I like my shirt.",
+    "These are my shoes.",
+    "She has a red dress.",
+    "Put on your hat."
+   ]
+  },
+  {
+   "id": "home",
+   "words": [
+    {
+     "english": "house",
+     "vietnamese": "ngôi nhà",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "bed",
+     "vietnamese": "cái giường",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "chair",
+     "vietnamese": "cái ghế",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "door",
+     "vietnamese": "cửa ra vào",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "lamp",
+     "vietnamese": "đèn bàn",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "sofa",
+     "vietnamese": "ghế sô-pha",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "bath",
+     "vietnamese": "bồn tắm",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "TV",
+     "vietnamese": "ti vi",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "clock",
+     "vietnamese": "đồng hồ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "key",
+     "vietnamese": "chìa khóa",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "kitchen",
+     "vietnamese": "nhà bếp",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "table",
+     "vietnamese": "cái bàn",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "window",
+     "vietnamese": "cửa sổ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "bedroom",
+     "vietnamese": "phòng ngủ",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "This is my house.",
+    "The cat is on the bed.",
+    "Where is Mum? – She is in the kitchen.",
+    "Open the window, please."
+   ]
+  },
+  {
+   "id": "nature",
+   "words": [
+    {
+     "english": "sun",
+     "vietnamese": "mặt trời",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "moon",
+     "vietnamese": "mặt trăng",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "star",
+     "vietnamese": "ngôi sao",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "cloud",
+     "vietnamese": "đám mây",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "rain",
+     "vietnamese": "mưa",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "snow",
+     "vietnamese": "tuyết",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "wind",
+     "vietnamese": "gió",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "tree",
+     "vietnamese": "cái cây",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "flower",
+     "vietnamese": "bông hoa",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "rainbow",
+     "vietnamese": "cầu vồng",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "leaf",
+     "vietnamese": "chiếc lá",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "mountain",
+     "vietnamese": "ngọn núi",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "sea",
+     "vietnamese": "biển",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "sand",
+     "vietnamese": "cát",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "river",
+     "vietnamese": "dòng sông",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "sunny",
+     "vietnamese": "trời nắng",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "rainy",
+     "vietnamese": "trời mưa",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "It is sunny today.",
+    "I can see a rainbow.",
+    "Look at the sea.",
+    "The flower is red."
+   ]
+  },
+  {
+   "id": "actions",
+   "words": [
+    {
+     "english": "read",
+     "vietnamese": "đọc",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "write",
+     "vietnamese": "viết",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "draw",
+     "vietnamese": "vẽ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "sing",
+     "vietnamese": "hát",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "sleep",
+     "vietnamese": "ngủ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "swim",
+     "vietnamese": "bơi",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "eat",
+     "vietnamese": "ăn",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "drink",
+     "vietnamese": "uống",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "climb",
+     "vietnamese": "leo, trèo",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "ride",
+     "vietnamese": "đạp xe/cưỡi",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "run",
+     "vietnamese": "chạy",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "jump",
+     "vietnamese": "nhảy",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "walk",
+     "vietnamese": "đi bộ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "dance",
+     "vietnamese": "nhảy múa",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "fly",
+     "vietnamese": "bay",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "sit",
+     "vietnamese": "ngồi",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "stand",
+     "vietnamese": "đứng",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "play",
+     "vietnamese": "chơi",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "I can swim.",
+    "Can you dance? – Yes, I can.",
+    "Stand up, please.",
+    "Sit down, please.",
+    "Let’s sing a song."
+   ]
+  },
+  {
+   "id": "feelings",
+   "words": [
+    {
+     "english": "happy",
+     "vietnamese": "vui vẻ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "sad",
+     "vietnamese": "buồn",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "angry",
+     "vietnamese": "tức giận",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "tired",
+     "vietnamese": "mệt",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "hungry",
+     "vietnamese": "đói",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "thirsty",
+     "vietnamese": "khát",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "fine",
+     "vietnamese": "khỏe",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "scared",
+     "vietnamese": "sợ hãi",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "sleepy",
+     "vietnamese": "buồn ngủ",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "I am happy.",
+    "How are you? – I’m fine, thank you.",
+    "I am hungry. I want some rice.",
+    "Are you tired? – Yes, I am."
+   ]
+  },
+  {
+   "id": "places",
+   "words": [
+    {
+     "english": "zoo",
+     "vietnamese": "sở thú",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "park",
+     "vietnamese": "công viên",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "farm",
+     "vietnamese": "nông trại",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "shop",
+     "vietnamese": "cửa hàng",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "supermarket",
+     "vietnamese": "siêu thị",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "hospital",
+     "vietnamese": "bệnh viện",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "library",
+     "vietnamese": "thư viện",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "cinema",
+     "vietnamese": "rạp chiếu phim",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "playground",
+     "vietnamese": "sân chơi",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "village",
+     "vietnamese": "làng quê",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "city",
+     "vietnamese": "thành phố",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "bus stop",
+     "vietnamese": "trạm xe buýt",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "market",
+     "vietnamese": "chợ",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "Let’s go to the zoo.",
+    "Where are you? – I’m at the park.",
+    "I can see a cow on the farm.",
+    "We buy food at the supermarket."
+   ]
+  },
+  {
+   "id": "jobs",
+   "words": [
+    {
+     "english": "doctor",
+     "vietnamese": "bác sĩ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "nurse",
+     "vietnamese": "y tá",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "farmer",
+     "vietnamese": "nông dân",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "driver",
+     "vietnamese": "tài xế",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "chef",
+     "vietnamese": "đầu bếp",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "singer",
+     "vietnamese": "ca sĩ",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "dancer",
+     "vietnamese": "vũ công",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "pilot",
+     "vietnamese": "phi công",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "baker",
+     "vietnamese": "thợ làm bánh",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "police officer",
+     "vietnamese": "cảnh sát",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "worker",
+     "vietnamese": "công nhân",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "firefighter",
+     "vietnamese": "lính cứu hỏa",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "What does your father do? – He is a doctor.",
+    "My mother is a nurse.",
+    "I want to be a pilot.",
+    "A farmer works on a farm."
+   ]
+  },
+  {
+   "id": "time",
+   "words": [
+    {
+     "english": "Monday",
+     "vietnamese": "thứ Hai",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "Tuesday",
+     "vietnamese": "thứ Ba",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "Wednesday",
+     "vietnamese": "thứ Tư",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "Thursday",
+     "vietnamese": "thứ Năm",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "Friday",
+     "vietnamese": "thứ Sáu",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "Saturday",
+     "vietnamese": "thứ Bảy",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "Sunday",
+     "vietnamese": "Chủ nhật",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "today",
+     "vietnamese": "hôm nay",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "week",
+     "vietnamese": "tuần",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "birthday",
+     "vietnamese": "sinh nhật",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "afternoon",
+     "vietnamese": "buổi chiều",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "evening",
+     "vietnamese": "buổi tối (chiều tối)",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "time",
+     "vietnamese": "thời gian",
+     "swatch": null,
+     "glyph": null
+    },
+    {
+     "english": "month",
+     "vietnamese": "tháng",
+     "swatch": null,
+     "glyph": null
+    }
+   ],
+   "patterns": [
+    "What day is it today? – It’s Monday.",
+    "What time is it? – It’s seven o’clock.",
+    "I go to school on Monday.",
+    "Happy birthday to you!"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "topicId": "greetings",
+   "text": "What’s your ___? – My name is Mai.",
+   "answer": "name",
+   "options": [
+    "name",
+    "pen",
+    "age"
+   ],
+   "hint": "Hỏi tên dùng “name”.",
+   "level": 1
+  },
+  {
+   "topicId": "greetings",
+   "text": "How ___ are you? – I’m seven.",
+   "answer": "old",
+   "options": [
+    "old",
+    "many",
+    "are"
+   ],
+   "hint": "“How old” hỏi tuổi.",
+   "level": 1
+  },
+  {
+   "topicId": "greetings",
+   "text": "Nice to ___ you.",
+   "answer": "meet",
+   "options": [
+    "meet",
+    "see",
+    "look"
+   ],
+   "hint": "Câu quen thuộc: Nice to meet you.",
+   "level": 1
+  },
+  {
+   "topicId": "greetings",
+   "text": "Goodbye. See you ___.",
+   "answer": "later",
+   "options": [
+    "later",
+    "hello",
+    "good"
+   ],
+   "hint": "See you later = hẹn gặp lại.",
+   "level": 1
+  },
+  {
+   "topicId": "greetings",
+   "text": "Thank ___ very much.",
+   "answer": "you",
+   "options": [
+    "you",
+    "I",
+    "me"
+   ],
+   "hint": "Thank you = cảm ơn bạn.",
+   "level": 1
+  },
+  {
+   "topicId": "colors",
+   "text": "What ___ is it? – It’s yellow.",
+   "answer": "colour",
+   "options": [
+    "colour",
+    "name",
+    "old"
+   ],
+   "hint": "Hỏi màu dùng “What colour”.",
+   "level": 1
+  },
+  {
+   "topicId": "colors",
+   "text": "The sky is ___.",
+   "answer": "blue",
+   "options": [
+    "blue",
+    "pink",
+    "black"
+   ],
+   "hint": "Bầu trời màu xanh dương.",
+   "level": 1
+  },
+  {
+   "topicId": "colors",
+   "text": "The banana is ___.",
+   "answer": "yellow",
+   "options": [
+    "yellow",
+    "purple",
+    "blue"
+   ],
+   "hint": "Quả chuối chín màu vàng.",
+   "level": 1
+  },
+  {
+   "topicId": "numbers",
+   "text": "How ___ cats? – Three cats.",
+   "answer": "many",
+   "options": [
+    "many",
+    "old",
+    "much"
+   ],
+   "hint": "“How many” hỏi số lượng.",
+   "level": 1
+  },
+  {
+   "topicId": "numbers",
+   "text": "Two and three is ___.",
+   "answer": "five",
+   "options": [
+    "five",
+    "four",
+    "six"
+   ],
+   "hint": "2 + 3 = 5.",
+   "level": 1
+  },
+  {
+   "topicId": "numbers",
+   "text": "I have ten ___.",
+   "answer": "fingers",
+   "options": [
+    "fingers",
+    "finger",
+    "nose"
+   ],
+   "hint": "Nhiều hơn một thì thêm “s”.",
+   "level": 1
+  },
+  {
+   "topicId": "family",
+   "text": "Who is she? – She is my ___.",
+   "answer": "sister",
+   "options": [
+    "sister",
+    "brother",
+    "father"
+   ],
+   "hint": "“She” dùng cho nữ.",
+   "level": 1
+  },
+  {
+   "topicId": "family",
+   "text": "Who is he? – He is my ___.",
+   "answer": "father",
+   "options": [
+    "father",
+    "mother",
+    "grandma"
+   ],
+   "hint": "“He” dùng cho nam.",
+   "level": 1
+  },
+  {
+   "topicId": "family",
+   "text": "This ___ my family.",
+   "answer": "is",
+   "options": [
+    "is",
+    "are",
+    "am"
+   ],
+   "hint": "“This” đi với “is”.",
+   "level": 1
+  },
+  {
+   "topicId": "school",
+   "text": "Open your ___, please.",
+   "answer": "book",
+   "options": [
+    "book",
+    "cat",
+    "milk"
+   ],
+   "hint": "Mở sách ra nào.",
+   "level": 1
+  },
+  {
+   "topicId": "school",
+   "text": "Look ___ the board.",
+   "answer": "at",
+   "options": [
+    "at",
+    "in",
+    "on"
+   ],
+   "hint": "Look at = nhìn vào.",
+   "level": 1
+  },
+  {
+   "topicId": "school",
+   "text": "It is ___ eraser.",
+   "answer": "an",
+   "options": [
+    "an",
+    "a",
+    "two"
+   ],
+   "hint": "Trước nguyên âm a, e, i, o, u dùng “an”.",
+   "level": 1
+  },
+  {
+   "topicId": "school",
+   "text": "It is ___ ruler.",
+   "answer": "a",
+   "options": [
+    "a",
+    "an",
+    "is"
+   ],
+   "hint": "“ruler” bắt đầu bằng phụ âm nên dùng “a”.",
+   "level": 1
+  },
+  {
+   "topicId": "toys",
+   "text": "I ___ a new kite.",
+   "answer": "have",
+   "options": [
+    "have",
+    "has",
+    "is"
+   ],
+   "hint": "“I” đi với “have”.",
+   "level": 1
+  },
+  {
+   "topicId": "toys",
+   "text": "Let’s ___ football.",
+   "answer": "play",
+   "options": [
+    "play",
+    "eat",
+    "sleep"
+   ],
+   "hint": "Chơi bóng đá: play football.",
+   "level": 1
+  },
+  {
+   "topicId": "toys",
+   "text": "I can ___ a bike.",
+   "answer": "ride",
+   "options": [
+    "ride",
+    "drink",
+    "read"
+   ],
+   "hint": "Đạp xe: ride a bike.",
+   "level": 1
+  },
+  {
+   "topicId": "animals",
+   "text": "Is it a dog? – No, it ___.",
+   "answer": "isn’t",
+   "options": [
+    "isn’t",
+    "is",
+    "can"
+   ],
+   "hint": "Trả lời “Không” dùng isn’t.",
+   "level": 1
+  },
+  {
+   "topicId": "animals",
+   "text": "Is it a bird? – Yes, it ___.",
+   "answer": "is",
+   "options": [
+    "is",
+    "isn’t",
+    "are"
+   ],
+   "hint": "Trả lời “Có” dùng is.",
+   "level": 1
+  },
+  {
+   "topicId": "animals",
+   "text": "A fish can ___.",
+   "answer": "swim",
+   "options": [
+    "swim",
+    "fly",
+    "run"
+   ],
+   "hint": "Cá biết bơi.",
+   "level": 1
+  },
+  {
+   "topicId": "animals",
+   "text": "It is ___ elephant.",
+   "answer": "an",
+   "options": [
+    "an",
+    "a",
+    "the"
+   ],
+   "hint": "“elephant” bắt đầu bằng “e” nên dùng “an”.",
+   "level": 1
+  },
+  {
+   "topicId": "food",
+   "text": "I like ___.",
+   "answer": "apples",
+   "options": [
+    "apples",
+    "apple",
+    "a apple"
+   ],
+   "hint": "Nói thích chung chung dùng số nhiều.",
+   "level": 1
+  },
+  {
+   "topicId": "food",
+   "text": "I want some ___. I’m thirsty.",
+   "answer": "water",
+   "options": [
+    "water",
+    "bread",
+    "rice"
+   ],
+   "hint": "Khát thì uống nước.",
+   "level": 1
+  },
+  {
+   "topicId": "food",
+   "text": "Do you like cake? – Yes, I ___.",
+   "answer": "do",
+   "options": [
+    "do",
+    "am",
+    "is"
+   ],
+   "hint": "Câu hỏi “Do you…?” trả lời “Yes, I do.”",
+   "level": 1
+  },
+  {
+   "topicId": "body",
+   "text": "I can see with my ___.",
+   "answer": "eyes",
+   "options": [
+    "eyes",
+    "ears",
+    "legs"
+   ],
+   "hint": "Nhìn bằng mắt.",
+   "level": 1
+  },
+  {
+   "topicId": "body",
+   "text": "I can hear with my ___.",
+   "answer": "ears",
+   "options": [
+    "ears",
+    "nose",
+    "hands"
+   ],
+   "hint": "Nghe bằng tai.",
+   "level": 1
+  },
+  {
+   "topicId": "body",
+   "text": "Touch your ___. (cái mũi)",
+   "answer": "nose",
+   "options": [
+    "nose",
+    "hair",
+    "foot"
+   ],
+   "hint": "nose = cái mũi.",
+   "level": 1
+  },
+  {
+   "topicId": "clothes",
+   "text": "These ___ my shoes.",
+   "answer": "are",
+   "options": [
+    "are",
+    "is",
+    "am"
+   ],
+   "hint": "“These” đi với “are”.",
+   "level": 1
+  },
+  {
+   "topicId": "clothes",
+   "text": "She ___ a pink dress.",
+   "answer": "has",
+   "options": [
+    "has",
+    "have",
+    "is"
+   ],
+   "hint": "“She” đi với “has”.",
+   "level": 1
+  },
+  {
+   "topicId": "clothes",
+   "text": "It is raining. Take your ___.",
+   "answer": "umbrella",
+   "options": [
+    "umbrella",
+    "ball",
+    "socks"
+   ],
+   "hint": "Trời mưa mang ô.",
+   "level": 1
+  },
+  {
+   "topicId": "home",
+   "text": "The cat is ___ the box. (bên trong)",
+   "answer": "in",
+   "options": [
+    "in",
+    "on",
+    "at"
+   ],
+   "hint": "in = bên trong.",
+   "level": 1
+  },
+  {
+   "topicId": "home",
+   "text": "The book is ___ the table. (bên trên)",
+   "answer": "on",
+   "options": [
+    "on",
+    "in",
+    "at"
+   ],
+   "hint": "on = ở trên.",
+   "level": 1
+  },
+  {
+   "topicId": "home",
+   "text": "Mum is cooking in the ___.",
+   "answer": "kitchen",
+   "options": [
+    "kitchen",
+    "bedroom",
+    "garden"
+   ],
+   "hint": "Nấu ăn trong bếp.",
+   "level": 1
+  },
+  {
+   "topicId": "home",
+   "text": "___ is the dog? – It’s in the garden.",
+   "answer": "Where",
+   "options": [
+    "Where",
+    "What",
+    "Who"
+   ],
+   "hint": "“Where” hỏi ở đâu.",
+   "level": 1
+  },
+  {
+   "topicId": "nature",
+   "text": "It is ___. Let’s go to the beach.",
+   "answer": "sunny",
+   "options": [
+    "sunny",
+    "rainy",
+    "cold"
+   ],
+   "hint": "Đi biển khi trời nắng.",
+   "level": 1
+  },
+  {
+   "topicId": "nature",
+   "text": "I can see the ___ at night.",
+   "answer": "moon",
+   "options": [
+    "moon",
+    "sun",
+    "rainbow"
+   ],
+   "hint": "Ban đêm thấy mặt trăng.",
+   "level": 1
+  },
+  {
+   "topicId": "actions",
+   "text": "Can you swim? – Yes, I ___.",
+   "answer": "can",
+   "options": [
+    "can",
+    "do",
+    "am"
+   ],
+   "hint": "Câu hỏi “Can you…?” trả lời “Yes, I can.”",
+   "level": 1
+  },
+  {
+   "topicId": "actions",
+   "text": "Stand ___, please.",
+   "answer": "up",
+   "options": [
+    "up",
+    "down",
+    "on"
+   ],
+   "hint": "Stand up = đứng lên.",
+   "level": 1
+  },
+  {
+   "topicId": "actions",
+   "text": "Sit ___, please.",
+   "answer": "down",
+   "options": [
+    "down",
+    "up",
+    "in"
+   ],
+   "hint": "Sit down = ngồi xuống.",
+   "level": 1
+  },
+  {
+   "topicId": "actions",
+   "text": "A bird can ___.",
+   "answer": "fly",
+   "options": [
+    "fly",
+    "swim",
+    "read"
+   ],
+   "hint": "Chim biết bay.",
+   "level": 1
+  },
+  {
+   "topicId": "feelings",
+   "text": "How are you? – I’m ___, thank you.",
+   "answer": "fine",
+   "options": [
+    "fine",
+    "seven",
+    "Nam"
+   ],
+   "hint": "Đáp lời hỏi thăm sức khỏe.",
+   "level": 1
+  },
+  {
+   "topicId": "feelings",
+   "text": "I’m ___. I want some bread.",
+   "answer": "hungry",
+   "options": [
+    "hungry",
+    "thirsty",
+    "happy"
+   ],
+   "hint": "Đói thì muốn ăn.",
+   "level": 1
+  },
+  {
+   "topicId": "feelings",
+   "text": "I ___ happy.",
+   "answer": "am",
+   "options": [
+    "am",
+    "is",
+    "are"
+   ],
+   "hint": "“I” đi với “am”.",
+   "level": 1
+  },
+  {
+   "topicId": "numbers",
+   "text": "There ___ three books on the desk.",
+   "answer": "are",
+   "options": [
+    "are",
+    "is",
+    "am"
+   ],
+   "hint": "Nhiều đồ vật dùng “There are”.",
+   "level": 2
+  },
+  {
+   "topicId": "animals",
+   "text": "There ___ a cat under the table.",
+   "answer": "is",
+   "options": [
+    "is",
+    "are",
+    "am"
+   ],
+   "hint": "Một con vật dùng “There is”.",
+   "level": 2
+  },
+  {
+   "topicId": "home",
+   "text": "The ball is ___ the chair. (bên dưới)",
+   "answer": "under",
+   "options": [
+    "under",
+    "on",
+    "in"
+   ],
+   "hint": "under = bên dưới.",
+   "level": 2
+  },
+  {
+   "topicId": "home",
+   "text": "The dog is ___ the door. (phía sau)",
+   "answer": "behind",
+   "options": [
+    "behind",
+    "under",
+    "on"
+   ],
+   "hint": "behind = phía sau.",
+   "level": 2
+  },
+  {
+   "topicId": "home",
+   "text": "The lamp is ___ the bed. (bên cạnh)",
+   "answer": "next to",
+   "options": [
+    "next to",
+    "in",
+    "under"
+   ],
+   "hint": "next to = bên cạnh.",
+   "level": 2
+  },
+  {
+   "topicId": "home",
+   "text": "Where ___ my shoes? – They are under the bed.",
+   "answer": "are",
+   "options": [
+    "are",
+    "is",
+    "am"
+   ],
+   "hint": "“shoes” số nhiều nên dùng “are”.",
+   "level": 2
+  },
+  {
+   "topicId": "school",
+   "text": "What are these? – They ___ rulers.",
+   "answer": "are",
+   "options": [
+    "are",
+    "is",
+    "am"
+   ],
+   "hint": "“They” đi với “are”.",
+   "level": 2
+  },
+  {
+   "topicId": "school",
+   "text": "What’s this? – It’s ___ orange pencil.",
+   "answer": "an",
+   "options": [
+    "an",
+    "a",
+    "two"
+   ],
+   "hint": "Trước “orange” (nguyên âm o) dùng “an”.",
+   "level": 2
+  },
+  {
+   "topicId": "clothes",
+   "text": "What’s that? – It’s ___ umbrella.",
+   "answer": "an",
+   "options": [
+    "an",
+    "a",
+    "the"
+   ],
+   "hint": "Trước “umbrella” (nguyên âm u) dùng “an”.",
+   "level": 2
+  },
+  {
+   "topicId": "family",
+   "text": "This is my sister. ___ name is Lan.",
+   "answer": "Her",
+   "options": [
+    "Her",
+    "His",
+    "My"
+   ],
+   "hint": "Tên của bạn nữ: “Her name”.",
+   "level": 2
+  },
+  {
+   "topicId": "family",
+   "text": "This is my brother. ___ name is Minh.",
+   "answer": "His",
+   "options": [
+    "His",
+    "Her",
+    "Your"
+   ],
+   "hint": "Tên của bạn nam: “His name”.",
+   "level": 2
+  },
+  {
+   "topicId": "family",
+   "text": "He ___ a big dog.",
+   "answer": "has",
+   "options": [
+    "has",
+    "have",
+    "is"
+   ],
+   "hint": "“He/She” đi với “has”.",
+   "level": 2
+  },
+  {
+   "topicId": "body",
+   "text": "My sister ___ long hair.",
+   "answer": "has",
+   "options": [
+    "has",
+    "have",
+    "are"
+   ],
+   "hint": "“My sister” = she, dùng “has”.",
+   "level": 2
+  },
+  {
+   "topicId": "body",
+   "text": "I brush my ___ every morning.",
+   "answer": "teeth",
+   "options": [
+    "teeth",
+    "hair",
+    "ears"
+   ],
+   "hint": "Đánh răng: brush my teeth.",
+   "level": 2
+  },
+  {
+   "topicId": "body",
+   "text": "Wash your ___ before you eat.",
+   "answer": "hands",
+   "options": [
+    "hands",
+    "legs",
+    "eyes"
+   ],
+   "hint": "Rửa tay trước khi ăn.",
+   "level": 2
+  },
+  {
+   "topicId": "actions",
+   "text": "Can he swim? – No, he ___.",
+   "answer": "can’t",
+   "options": [
+    "can’t",
+    "can",
+    "isn’t"
+   ],
+   "hint": "Trả lời “Không” với “Can” dùng can’t.",
+   "level": 2
+  },
+  {
+   "topicId": "actions",
+   "text": "I can run, but I ___ swim.",
+   "answer": "can’t",
+   "options": [
+    "can’t",
+    "can",
+    "don’t"
+   ],
+   "hint": "“but” (nhưng) báo ý ngược lại.",
+   "level": 2
+  },
+  {
+   "topicId": "actions",
+   "text": "___ you dance? – Yes, I can.",
+   "answer": "Can",
+   "options": [
+    "Can",
+    "Do",
+    "Are"
+   ],
+   "hint": "Câu trả lời “I can” nên hỏi bằng “Can”.",
+   "level": 2
+  },
+  {
+   "topicId": "actions",
+   "text": "Let’s ___ a picture.",
+   "answer": "draw",
+   "options": [
+    "draw",
+    "drink",
+    "sleep"
+   ],
+   "hint": "Vẽ tranh: draw a picture.",
+   "level": 2
+  },
+  {
+   "topicId": "toys",
+   "text": "I can ___ a kite.",
+   "answer": "fly",
+   "options": [
+    "fly",
+    "read",
+    "eat"
+   ],
+   "hint": "Thả diều: fly a kite.",
+   "level": 2
+  },
+  {
+   "topicId": "food",
+   "text": "Do you like milk? – No, I ___.",
+   "answer": "don’t",
+   "options": [
+    "don’t",
+    "can’t",
+    "isn’t"
+   ],
+   "hint": "Trả lời “Không” với “Do you” dùng don’t.",
+   "level": 2
+  },
+  {
+   "topicId": "food",
+   "text": "___ you like bananas? – Yes, I do.",
+   "answer": "Do",
+   "options": [
+    "Do",
+    "Can",
+    "Are"
+   ],
+   "hint": "Câu trả lời “I do” nên hỏi bằng “Do”.",
+   "level": 2
+  },
+  {
+   "topicId": "food",
+   "text": "I have two ___.",
+   "answer": "boxes",
+   "options": [
+    "boxes",
+    "boxs",
+    "box"
+   ],
+   "hint": "“box” thêm “es” thành boxes.",
+   "level": 2
+  },
+  {
+   "topicId": "numbers",
+   "text": "How many ___ are there? – There are two.",
+   "answer": "pens",
+   "options": [
+    "pens",
+    "pen",
+    "a pen"
+   ],
+   "hint": "Sau “How many” dùng danh từ số nhiều.",
+   "level": 2
+  },
+  {
+   "topicId": "numbers",
+   "text": "Ten minus four is ___.",
+   "answer": "six",
+   "options": [
+    "six",
+    "five",
+    "seven"
+   ],
+   "hint": "10 − 4 = 6.",
+   "level": 2
+  },
+  {
+   "topicId": "numbers",
+   "text": "Seven and eight is ___.",
+   "answer": "fifteen",
+   "options": [
+    "fifteen",
+    "fourteen",
+    "fifty"
+   ],
+   "hint": "7 + 8 = 15.",
+   "level": 2
+  },
+  {
+   "topicId": "greetings",
+   "text": "Is this your bag? – Yes, ___ is.",
+   "answer": "it",
+   "options": [
+    "it",
+    "he",
+    "she"
+   ],
+   "hint": "Đồ vật dùng “it”.",
+   "level": 2
+  },
+  {
+   "topicId": "greetings",
+   "text": "Are they your friends? – Yes, they ___.",
+   "answer": "are",
+   "options": [
+    "are",
+    "is",
+    "do"
+   ],
+   "hint": "“they” đi với “are”.",
+   "level": 2
+  },
+  {
+   "topicId": "greetings",
+   "text": "___ are you? – I’m fine, thanks.",
+   "answer": "How",
+   "options": [
+    "How",
+    "What",
+    "Who"
+   ],
+   "hint": "Hỏi thăm sức khỏe: How are you?",
+   "level": 2
+  },
+  {
+   "topicId": "greetings",
+   "text": "Good ___! – It’s seven o’clock in the morning.",
+   "answer": "morning",
+   "options": [
+    "morning",
+    "night",
+    "evening"
+   ],
+   "hint": "Buổi sáng: Good morning.",
+   "level": 2
+  },
+  {
+   "topicId": "nature",
+   "text": "It’s ___ today. Take your umbrella.",
+   "answer": "rainy",
+   "options": [
+    "rainy",
+    "sunny",
+    "hot"
+   ],
+   "hint": "Mang ô vì trời mưa.",
+   "level": 2
+  },
+  {
+   "topicId": "nature",
+   "text": "Fish live in the ___.",
+   "answer": "water",
+   "options": [
+    "water",
+    "tree",
+    "sky"
+   ],
+   "hint": "Cá sống dưới nước.",
+   "level": 2
+  },
+  {
+   "topicId": "animals",
+   "text": "A cow lives on a ___.",
+   "answer": "farm",
+   "options": [
+    "farm",
+    "zoo",
+    "shop"
+   ],
+   "hint": "Bò sống ở nông trại.",
+   "level": 2
+  },
+  {
+   "topicId": "animals",
+   "text": "A monkey can ___ trees.",
+   "answer": "climb",
+   "options": [
+    "climb",
+    "swim",
+    "read"
+   ],
+   "hint": "Khỉ trèo cây: climb.",
+   "level": 2
+  },
+  {
+   "topicId": "places",
+   "text": "We can see lions at the ___.",
+   "answer": "zoo",
+   "options": [
+    "zoo",
+    "farm",
+    "school"
+   ],
+   "hint": "Xem sư tử ở sở thú.",
+   "level": 2
+  },
+  {
+   "topicId": "places",
+   "text": "I buy food at the ___.",
+   "answer": "supermarket",
+   "options": [
+    "supermarket",
+    "hospital",
+    "library"
+   ],
+   "hint": "Mua đồ ăn ở siêu thị.",
+   "level": 2
+  },
+  {
+   "topicId": "places",
+   "text": "I read books in the ___.",
+   "answer": "library",
+   "options": [
+    "library",
+    "kitchen",
+    "pool"
+   ],
+   "hint": "Đọc sách ở thư viện.",
+   "level": 2
+  },
+  {
+   "topicId": "jobs",
+   "text": "My father works in a hospital. He is a ___.",
+   "answer": "doctor",
+   "options": [
+    "doctor",
+    "farmer",
+    "pilot"
+   ],
+   "hint": "Làm ở bệnh viện: bác sĩ.",
+   "level": 2
+  },
+  {
+   "topicId": "jobs",
+   "text": "A ___ flies a plane.",
+   "answer": "pilot",
+   "options": [
+    "pilot",
+    "driver",
+    "chef"
+   ],
+   "hint": "Phi công lái máy bay.",
+   "level": 2
+  },
+  {
+   "topicId": "jobs",
+   "text": "A ___ cooks food in a restaurant.",
+   "answer": "chef",
+   "options": [
+    "chef",
+    "nurse",
+    "singer"
+   ],
+   "hint": "Đầu bếp nấu ăn.",
+   "level": 2
+  },
+  {
+   "topicId": "time",
+   "text": "What ___ is it today? – It’s Monday.",
+   "answer": "day",
+   "options": [
+    "day",
+    "time",
+    "colour"
+   ],
+   "hint": "Hỏi thứ: What day…?",
+   "level": 2
+  },
+  {
+   "topicId": "time",
+   "text": "What ___ is it? – It’s nine o’clock.",
+   "answer": "time",
+   "options": [
+    "time",
+    "day",
+    "old"
+   ],
+   "hint": "Hỏi giờ: What time…?",
+   "level": 2
+  },
+  {
+   "topicId": "time",
+   "text": "I go to school ___ Monday.",
+   "answer": "on",
+   "options": [
+    "on",
+    "in",
+    "at"
+   ],
+   "hint": "Trước thứ trong tuần dùng “on”.",
+   "level": 2
+  },
+  {
+   "topicId": "time",
+   "text": "I get up ___ six o’clock.",
+   "answer": "at",
+   "options": [
+    "at",
+    "on",
+    "in"
+   ],
+   "hint": "Trước giờ dùng “at”.",
+   "level": 2
+  },
+  {
+   "topicId": "time",
+   "text": "The day after Friday is ___.",
+   "answer": "Saturday",
+   "options": [
+    "Saturday",
+    "Thursday",
+    "Sunday"
+   ],
+   "hint": "Sau thứ Sáu là thứ Bảy.",
+   "level": 2
+  },
+  {
+   "topicId": "time",
+   "text": "Sunday, Monday, ___, Wednesday.",
+   "answer": "Tuesday",
+   "options": [
+    "Tuesday",
+    "Thursday",
+    "Friday"
+   ],
+   "hint": "Thứ tự: Chủ nhật, thứ Hai, thứ Ba.",
+   "level": 2
+  },
+  {
+   "topicId": "feelings",
+   "text": "She is crying. She is ___.",
+   "answer": "sad",
+   "options": [
+    "sad",
+    "happy",
+    "hungry"
+   ],
+   "hint": "Khóc vì buồn.",
+   "level": 2
+  },
+  {
+   "topicId": "feelings",
+   "text": "I want to sleep. I’m ___.",
+   "answer": "sleepy",
+   "options": [
+    "sleepy",
+    "thirsty",
+    "angry"
+   ],
+   "hint": "Muốn ngủ: buồn ngủ.",
+   "level": 2
+  }
+ ],
+ "reorders": [
+  {
+   "topicId": "greetings",
+   "sentence": "What is your name?",
+   "level": 1
+  },
+  {
+   "topicId": "greetings",
+   "sentence": "How old are you?",
+   "level": 1
+  },
+  {
+   "topicId": "greetings",
+   "sentence": "Nice to meet you.",
+   "level": 1
+  },
+  {
+   "topicId": "colors",
+   "sentence": "My bag is blue.",
+   "level": 1
+  },
+  {
+   "topicId": "colors",
+   "sentence": "What colour is it?",
+   "level": 1
+  },
+  {
+   "topicId": "numbers",
+   "sentence": "I have two pens.",
+   "level": 1
+  },
+  {
+   "topicId": "numbers",
+   "sentence": "How many birds are there?",
+   "level": 1
+  },
+  {
+   "topicId": "family",
+   "sentence": "She is my sister.",
+   "level": 1
+  },
+  {
+   "topicId": "family",
+   "sentence": "This is my grandpa.",
+   "level": 1
+  },
+  {
+   "topicId": "school",
+   "sentence": "This is my pencil.",
+   "level": 1
+  },
+  {
+   "topicId": "school",
+   "sentence": "Open your book, please.",
+   "level": 1
+  },
+  {
+   "topicId": "toys",
+   "sentence": "I can ride a bike.",
+   "level": 1
+  },
+  {
+   "topicId": "toys",
+   "sentence": "Let’s play with the ball.",
+   "level": 1
+  },
+  {
+   "topicId": "animals",
+   "sentence": "Look at the zebra.",
+   "level": 1
+  },
+  {
+   "topicId": "animals",
+   "sentence": "It is a big elephant.",
+   "level": 1
+  },
+  {
+   "topicId": "food",
+   "sentence": "I like apples.",
+   "level": 1
+  },
+  {
+   "topicId": "food",
+   "sentence": "I want some milk.",
+   "level": 1
+  },
+  {
+   "topicId": "body",
+   "sentence": "I have two hands.",
+   "level": 1
+  },
+  {
+   "topicId": "body",
+   "sentence": "Touch your nose.",
+   "level": 1
+  },
+  {
+   "topicId": "clothes",
+   "sentence": "These are my shoes.",
+   "level": 1
+  },
+  {
+   "topicId": "clothes",
+   "sentence": "I like my red hat.",
+   "level": 1
+  },
+  {
+   "topicId": "home",
+   "sentence": "The cat is on the bed.",
+   "level": 1
+  },
+  {
+   "topicId": "home",
+   "sentence": "Mum is in the kitchen.",
+   "level": 1
+  },
+  {
+   "topicId": "nature",
+   "sentence": "I can see a rainbow.",
+   "level": 1
+  },
+  {
+   "topicId": "nature",
+   "sentence": "It is sunny today.",
+   "level": 1
+  },
+  {
+   "topicId": "actions",
+   "sentence": "Can you swim?",
+   "level": 1
+  },
+  {
+   "topicId": "actions",
+   "sentence": "I can sing a song.",
+   "level": 1
+  },
+  {
+   "topicId": "feelings",
+   "sentence": "I am happy.",
+   "level": 1
+  },
+  {
+   "topicId": "feelings",
+   "sentence": "Are you hungry?",
+   "level": 1
+  },
+  {
+   "topicId": "places",
+   "sentence": "Let’s go to the zoo.",
+   "level": 1
+  },
+  {
+   "topicId": "jobs",
+   "sentence": "My mother is a nurse.",
+   "level": 1
+  },
+  {
+   "topicId": "time",
+   "sentence": "What day is it today?",
+   "level": 1
+  },
+  {
+   "topicId": "numbers",
+   "sentence": "There are two cats on the bed.",
+   "level": 2
+  },
+  {
+   "topicId": "home",
+   "sentence": "The ball is under the chair.",
+   "level": 2
+  },
+  {
+   "topicId": "home",
+   "sentence": "Where are my shoes?",
+   "level": 2
+  },
+  {
+   "topicId": "time",
+   "sentence": "What time is it?",
+   "level": 2
+  },
+  {
+   "topicId": "time",
+   "sentence": "I go to school on Monday.",
+   "level": 2
+  },
+  {
+   "topicId": "body",
+   "sentence": "She has long black hair.",
+   "level": 2
+  },
+  {
+   "topicId": "food",
+   "sentence": "Do you like ice cream?",
+   "level": 2
+  },
+  {
+   "topicId": "family",
+   "sentence": "This is her new doll.",
+   "level": 2
+  },
+  {
+   "topicId": "numbers",
+   "sentence": "How many pens do you have?",
+   "level": 2
+  },
+  {
+   "topicId": "jobs",
+   "sentence": "My father is a doctor.",
+   "level": 2
+  },
+  {
+   "topicId": "actions",
+   "sentence": "I can’t ride a bike.",
+   "level": 2
+  },
+  {
+   "topicId": "greetings",
+   "sentence": "They are my friends.",
+   "level": 2
+  },
+  {
+   "topicId": "places",
+   "sentence": "We buy food at the supermarket.",
+   "level": 2
+  },
+  {
+   "topicId": "animals",
+   "sentence": "A monkey can climb trees.",
+   "level": 2
+  },
+  {
+   "topicId": "actions",
+   "sentence": "Can you fly a kite?",
+   "level": 2
+  },
+  {
+   "topicId": "time",
+   "sentence": "Happy birthday to you!",
+   "level": 2
+  }
+ ]
+}
