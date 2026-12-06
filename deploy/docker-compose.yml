@@ -1,68 +1,35 @@
 services:
-  api:
-    image: learn-english-words-api:1.0.0
-    build:
-      context: ..
-      dockerfile: server/Dockerfile
-    container_name: learn-english-words-api
-    restart: unless-stopped
-    read_only: true
-    user: "1000:1000"
-    security_opt:
-      - no-new-privileges:true
-    environment:
-      NODE_ENV: production
-      PORT: "3000"
-      DB_PATH: /data/learning.sqlite
-      PUBLIC_ORIGIN: https://learn.22792.me
-    volumes:
-      - learning-data:/data
-    tmpfs:
-      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
-    networks:
-      - app-network
-
   web:
-    image: learn-english-words:1.1.0
+    image: mid-term-2026:2.1.0
     build:
       context: ..
       dockerfile: deploy/Dockerfile
-    container_name: learn-english-words
+    container_name: mid-term-2026
     restart: unless-stopped
     read_only: true
     user: "101:101"
     security_opt:
       - no-new-privileges:true
-    depends_on:
-      api:
-        condition: service_healthy
     tmpfs:
       - /var/cache/nginx:rw,noexec,nosuid,size=16m,mode=1777
       - /var/run:rw,noexec,nosuid,size=1m,mode=1777
       - /tmp:rw,noexec,nosuid,size=8m,mode=1777
     networks:
       - edge-network
-      - app-network
     labels:
       - traefik.enable=true
       - traefik.docker.network=edge-network
-      - traefik.http.services.learn-english-words.loadbalancer.server.port=8080
-      - traefik.http.routers.learn-english-words.rule=Host(`learn.22792.me`)
-      - traefik.http.routers.learn-english-words.entrypoints=websecure
-      - traefik.http.routers.learn-english-words.tls=true
-      - traefik.http.routers.learn-english-words.tls.certresolver=letsencrypt
-      - traefik.http.routers.learn-english-words-http.rule=Host(`learn.22792.me`)
-      - traefik.http.routers.learn-english-words-http.entrypoints=web
-      - traefik.http.routers.learn-english-words-http.middlewares=learn-english-words-https
-      - traefik.http.middlewares.learn-english-words-https.redirectscheme.scheme=https
-      - traefik.http.middlewares.learn-english-words-https.redirectscheme.permanent=true
+      - traefik.http.services.mid-term-2026.loadbalancer.server.port=8080
+      - traefik.http.routers.mid-term-2026.rule=Host(`mid-term-2026.22792.me`)
+      - traefik.http.routers.mid-term-2026.entrypoints=websecure
+      - traefik.http.routers.mid-term-2026.tls=true
+      - traefik.http.routers.mid-term-2026.tls.certresolver=letsencrypt
+      - traefik.http.routers.mid-term-2026-http.rule=Host(`mid-term-2026.22792.me`)
+      - traefik.http.routers.mid-term-2026-http.entrypoints=web
+      - traefik.http.routers.mid-term-2026-http.middlewares=mid-term-2026-https
+      - traefik.http.middlewares.mid-term-2026-https.redirectscheme.scheme=https
+      - traefik.http.middlewares.mid-term-2026-https.redirectscheme.permanent=true
 
 networks:
   edge-network:
     external: true
-  app-network:
-    internal: true
-
-volumes:
-  learning-data:
-    name: learn-english-words-data

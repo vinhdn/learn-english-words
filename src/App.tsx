@@ -1,224 +1,162 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useState } from 'react'
 import {
-  BarChart3, BookHeart, BookOpen, CalendarDays, Check, ChevronRight, Clock3, Download,
-  Ear, Heart, Home, Lightbulb, LockKeyhole, Map, Menu, Mic2, Play, RotateCcw, Search, Settings2,
-  ShieldCheck, Sparkles, Sprout, Star, Volume2, X,
+  ArrowLeft, ArrowRight, Atom, BookOpen, Brain, CalendarDays, Check, CheckCircle2, ChevronRight,
+  CircleHelp, Clock3, FlaskConical, GraduationCap, Headphones, Home, Languages, ListChecks,
+  Menu, Mic2, Play, RotateCcw, Ruler, Search, Sparkles, Star, Trophy, Volume2, X, Zap,
 } from 'lucide-react'
-import { CATEGORY_LABELS, WEEKS, WORDS, lessonsForWeek, nextLessonAfter, sessionWordsForLesson } from './data/curriculum'
-import { AccountPanel, type SyncStatus } from './components/AccountPanel'
-import { LearnSession } from './components/LearnSession'
-import { WordIllustration } from './components/WordIllustration'
-import { ApiError, getCloudProgress, getCurrentUser, saveCloudProgress, type AuthUser } from './lib/api'
+import { ALL_TERMS, FIRST_EXAM_DATE, QUIZ_QUESTIONS, STUDY_PLAN, SUBJECTS, SYLLABUS_DATE, TOPICS } from './data/midterm'
+import { isEnglishText, patternAnswerKey, patternQuestionKey, quizAudioKey, speakableText, termAudioKey } from './data/midterm'
+import type { Pattern, QuizQuestion, SubjectId, Topic } from './data/midterm'
 import { speakEnglish } from './lib/speech'
-import { clearState, loadState, makeSessionRecord, mergeLearningStates, saveState, updateWordProgress } from './lib/storage'
-import type { AppPage, LearningLesson, LearningState, LearningWord, WordCategory } from './types'
 
-const NAV_ITEMS: { id: AppPage; label: string; icon: typeof Home }[] = [
-  { id: 'home', label: 'Hôm nay', icon: Home },
-  { id: 'library', label: 'Từ của con', icon: BookOpen },
-  { id: 'roadmap', label: 'Lộ trình', icon: Map },
-  { id: 'parents', label: 'Phụ huynh', icon: Settings2 },
+/** Đọc câu hỏi rồi câu trả lời; dừng nếu bé chạm nút khác giữa chừng. */
+async function speakPattern(item: Pattern) {
+  if (isEnglishText(item.question)) {
+    const finished = await speakEnglish(speakableText(item.question), 0.85, patternQuestionKey(item))
+    if (!finished) return
+  }
+  await speakEnglish(speakableText(item.answer), 0.85, patternAnswerKey(item))
+}
+
+type Page = 'today' | 'topics' | 'practice' | 'handbook'
+type SubjectFilter = SubjectId | 'all'
+type TopicMode = 'words' | 'patterns'
+
+interface ProgressState {
+  masteredTerms: string[]
+  completedDays: string[]
+  quizBest: number
+  quizAttempts: number
+}
+
+const STORAGE_KEY = 'final-2026-progress-v1'
+// Tiến độ ôn thi giữa kỳ cũ: xóa hẳn khỏi trình duyệt khi mở trang.
+const LEGACY_STORAGE_KEYS = ['midterm-2026-progress-v1']
+try { LEGACY_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key)) } catch { /* storage unavailable */ }
+const DEFAULT_PROGRESS: ProgressState = { masteredTerms: [], completedDays: [], quizBest: 0, quizAttempts: 0 }
+
+function loadProgress(): ProgressState {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '') as Partial<ProgressState>
+    const validTerms = new Set(ALL_TERMS.map((item) => item.id))
+    const validDays = new Set(STUDY_PLAN.map((item) => item.date))
+    const masteredTerms = Array.isArray(parsed.masteredTerms)
+      ? [...new Set(parsed.masteredTerms.filter((id): id is string => typeof id === 'string' && validTerms.has(id)))]
+      : []
+    const completedDays = Array.isArray(parsed.completedDays)
+      ? [...new Set(parsed.completedDays.filter((date): date is string => typeof date === 'string' && validDays.has(date)))]
+      : []
+    return {
+      masteredTerms,
+      completedDays,
+      quizBest: typeof parsed.quizBest === 'number' ? Math.max(0, Math.min(10, Math.round(parsed.quizBest))) : 0,
+      quizAttempts: typeof parsed.quizAttempts === 'number' ? Math.max(0, Math.floor(parsed.quizAttempts)) : 0,
+    }
+  } catch {
+    return DEFAULT_PROGRESS
+  }
+}
+
+function localDateKey(date = new Date()) {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+function daysUntil(date: string) {
+  const [year, month, day] = date.split('-').map(Number)
+  const target = new Date(year, month - 1, day)
+  const now = new Date()
+  now.setHours(0, 0, 0, 0)
+  return Math.max(0, Math.ceil((target.getTime() - now.getTime()) / 86_400_000))
+}
+
+function shuffle<T>(items: T[]) {
+  const result = [...items]
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const next = Math.floor(Math.random() * (index + 1))
+    ;[result[index], result[next]] = [result[next], result[index]]
+  }
+  return result
+}
+
+const NAV_ITEMS: { id: Page; label: string; icon: typeof Home }[] = [
+  { id: 'today', label: 'Hôm nay', icon: Home },
+  { id: 'topics', label: 'Chủ đề', icon: BookOpen },
+  { id: 'practice', label: 'Luyện thi', icon: Zap },
+  { id: 'handbook', label: 'Mẫu câu', icon: Languages },
 ]
 
-function masteryLabel(level: number) {
-  if (level >= 3) return 'Đã vững'
-  if (level === 2) return 'Đang nhớ'
-  if (level === 1) return 'Mới gặp'
-  return 'Chưa học'
+const SUBJECT_ICONS: Record<SubjectId, typeof Languages> = {
+  english: Languages,
+  grammar: Brain,
+  math: Ruler,
+  science: FlaskConical,
 }
 
 function App() {
-  const [state, setState] = useState<LearningState>(loadState)
-  const [page, setPage] = useState<AppPage>('home')
-  const [inSession, setInSession] = useState(false)
-  const [activeSessionWords, setActiveSessionWords] = useState<LearningWord[]>([])
-  const [activeSessionLesson, setActiveSessionLesson] = useState<LearningLesson | null>(null)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [authUser, setAuthUser] = useState<AuthUser | null>(null)
-  const [authLoading, setAuthLoading] = useState(true)
-  const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle')
-  const cloudVersion = useRef(0)
+  const [page, setPage] = useState<Page>('today')
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null)
+  const [progress, setProgress] = useState<ProgressState>(loadProgress)
 
-  useEffect(() => saveState(state), [state])
-
-  const hydrateAccount = async (user: AuthUser, localState = state) => {
-    setSyncStatus('loading')
-    try {
-      const remote = await getCloudProgress()
-      cloudVersion.current = remote.version
-      const merged = remote.state ? mergeLearningStates(localState, remote.state) : localState
-      setState(merged)
-      const saved = await saveCloudProgress(merged, remote.version)
-      cloudVersion.current = saved.version
-      setAuthUser(user)
-      setSyncStatus('synced')
-    } catch {
-      setAuthUser(user)
-      setSyncStatus('offline')
-    }
-  }
-
-  useEffect(() => {
-    let active = true
-    void getCurrentUser()
-      .then(async (user) => {
-        if (!active) return
-        if (user) await hydrateAccount(user)
-        else setAuthUser(null)
-      })
-      .catch(() => {
-        if (active) setSyncStatus('offline')
-      })
-      .finally(() => {
-        if (active) setAuthLoading(false)
-      })
-    return () => { active = false }
-    // Run once: state is the local snapshot loaded at startup.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  useEffect(() => {
-    if (!authUser) return
-    const timer = window.setTimeout(async () => {
-      setSyncStatus('saving')
-      try {
-        const saved = await saveCloudProgress(state, cloudVersion.current)
-        cloudVersion.current = saved.version
-        setSyncStatus('synced')
-      } catch (error) {
-        if (error instanceof ApiError && error.status === 409) {
-          try {
-            const remote = await getCloudProgress()
-            const merged = remote.state ? mergeLearningStates(state, remote.state) : state
-            const saved = await saveCloudProgress(merged, remote.version)
-            cloudVersion.current = saved.version
-            setState(merged)
-            setSyncStatus('synced')
-            return
-          } catch {
-            setSyncStatus('error')
-            return
-          }
-        }
-        setSyncStatus(navigator.onLine ? 'error' : 'offline')
-      }
-    }, 1200)
-    return () => window.clearTimeout(timer)
-  }, [authUser, state])
-
-  const handleAuthenticated = async (user: AuthUser) => {
-    setAuthLoading(true)
-    await hydrateAccount(user)
-    setAuthLoading(false)
-  }
-
-  const handleLoggedOut = () => {
-    setAuthUser(null)
-    cloudVersion.current = 0
-    setSyncStatus('idle')
-  }
-
-  const syncNow = async () => {
-    if (!authUser) return
-    await hydrateAccount(authUser)
-  }
-
-  const currentWeek = WEEKS.find((week) => week.week === state.selectedWeek) ?? WEEKS[0]
-  const weekLessons = lessonsForWeek(state.selectedWeek)
-  const completedLessonIds = useMemo(
-    () => new Set(state.sessions.flatMap((session) => session.lessonId ? [session.lessonId] : [])),
-    [state.sessions],
-  )
-  const currentLesson =
-    weekLessons.find((lesson) => lesson.id === state.selectedLessonId) ??
-    weekLessons.find((lesson) => !completedLessonIds.has(lesson.id)) ??
-    weekLessons[weekLessons.length - 1]
-  const sessionWords = useMemo(
-    () => sessionWordsForLesson(currentLesson, state.wordProgress),
-    [currentLesson, state.wordProgress],
-  )
-
-  const recordWord = (wordId: string, result?: boolean) => {
-    setState((previous) => ({
-      ...previous,
-      wordProgress: {
-        ...previous.wordProgress,
-        [wordId]: updateWordProgress(previous.wordProgress[wordId], result),
-      },
-    }))
-  }
-
-  const completeSession = (correct: number, durationSeconds: number) => {
-    const finishedLesson = activeSessionLesson ?? currentLesson
-    setState((previous) => {
-      const wasCompleted = previous.sessions.some((session) => session.lessonId === finishedLesson.id)
-      const completedIds = new Set([
-        ...previous.sessions.flatMap((session) => session.lessonId ? [session.lessonId] : []),
-        finishedLesson.id,
-      ])
-      const nextLesson = wasCompleted ? undefined : nextLessonAfter(finishedLesson, completedIds)
-
-      return {
-        ...previous,
-        selectedWeek: nextLesson?.week ?? finishedLesson.week,
-        selectedLessonId: nextLesson?.id ?? finishedLesson.id,
-        sessions: [
-          ...previous.sessions,
-          makeSessionRecord(
-            finishedLesson.week,
-            finishedLesson.id,
-            activeSessionWords.length,
-            correct,
-            durationSeconds,
-          ),
-        ].slice(-90),
-      }
+  const updateProgress = (updater: (previous: ProgressState) => ProgressState) => {
+    setProgress((previous) => {
+      const next = updater(previous)
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+      return next
     })
   }
 
-  const navigate = (next: AppPage) => {
+  const focusMain = () => window.setTimeout(() => document.getElementById('main-content')?.focus({ preventScroll: true }), 0)
+  const scrollToTop = () => window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+  })
+
+  const navigate = (next: Page) => {
     setPage(next)
-    setMobileMenuOpen(false)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    setSelectedTopic(null)
+    setMobileOpen(false)
+    scrollToTop()
+    focusMain()
   }
 
-  const startSession = () => {
-    setActiveSessionWords(sessionWords)
-    setActiveSessionLesson(currentLesson)
-    setInSession(true)
+  const openTopic = (topic: Topic) => {
+    setSelectedTopic(topic)
+    setPage('topics')
+    scrollToTop()
+    focusMain()
   }
 
-  const exitSession = () => {
-    setInSession(false)
-    setActiveSessionWords([])
-    setActiveSessionLesson(null)
-  }
+  const toggleMastered = (termId: string) => updateProgress((previous) => ({
+    ...previous,
+    masteredTerms: previous.masteredTerms.includes(termId)
+      ? previous.masteredTerms.filter((id) => id !== termId)
+      : [...previous.masteredTerms, termId],
+  }))
 
-  const selectLesson = (lessonId: string) => {
-    setState((previous) => ({ ...previous, selectedLessonId: lessonId }))
-  }
+  const markDayComplete = (date: string) => updateProgress((previous) => ({
+    ...previous,
+    completedDays: previous.completedDays.includes(date)
+      ? previous.completedDays.filter((item) => item !== date)
+      : [...previous.completedDays, date],
+  }))
 
-  if (inSession && activeSessionLesson) {
-    return (
-      <LearnSession
-        week={currentWeek}
-        lesson={activeSessionLesson}
-        words={activeSessionWords}
-        settings={state.settings}
-        onRecord={recordWord}
-        onComplete={completeSession}
-        onExit={exitSession}
-      />
-    )
-  }
+  const recordQuiz = (score: number) => updateProgress((previous) => ({
+    ...previous,
+    quizBest: Math.max(previous.quizBest, score),
+    quizAttempts: previous.quizAttempts + 1,
+  }))
 
   return (
     <div className="app-shell">
       <header className="site-header">
         <div className="header-inner">
-          <button className="brand" onClick={() => navigate('home')} type="button" aria-label="Về trang hôm nay">
-            <span className="brand-mark"><Sprout aria-hidden="true" /></span>
-            <span><strong>Vườn Từ Vựng</strong><small>15 phút mỗi ngày</small></span>
+          <button className="brand" onClick={() => navigate('today')} type="button" aria-label="Về trang hôm nay">
+            <span className="brand-mark"><GraduationCap aria-hidden="true" /></span>
+            <span><strong>Biệt đội Cuối kỳ</strong><small>Lớp 2 · 2026</small></span>
           </button>
           <nav className="desktop-nav" aria-label="Điều hướng chính">
             {NAV_ITEMS.map((item) => {
@@ -226,25 +164,28 @@ function App() {
               return <button key={item.id} className={page === item.id ? 'active' : ''} onClick={() => navigate(item.id)} type="button" aria-current={page === item.id ? 'page' : undefined}><Icon aria-hidden="true" />{item.label}</button>
             })}
           </nav>
-          <button className="icon-button mobile-menu-button" onClick={() => setMobileMenuOpen((open) => !open)} aria-expanded={mobileMenuOpen} aria-label="Mở menu" type="button">
-            {mobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          <div className="header-exam-pill"><CalendarDays aria-hidden="true" /><span>Thi tiếng Anh</span><strong>16/12</strong></div>
+          <button className="icon-button mobile-menu-button" onClick={() => setMobileOpen((value) => !value)} type="button" aria-expanded={mobileOpen} aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}>
+            {mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>
-        {mobileMenuOpen && (
-          <nav className="mobile-menu" aria-label="Điều hướng trên điện thoại">
+        {mobileOpen && (
+          <nav className="mobile-menu" aria-label="Điều hướng điện thoại">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon
-              return <button key={item.id} className={page === item.id ? 'active' : ''} onClick={() => navigate(item.id)} type="button"><Icon aria-hidden="true" />{item.label}</button>
+              return <button key={item.id} className={page === item.id ? 'active' : ''} onClick={() => navigate(item.id)} type="button" aria-current={page === item.id ? 'page' : undefined}><Icon aria-hidden="true" />{item.label}</button>
             })}
           </nav>
         )}
       </header>
 
-      <main id="main-content" className="main-content">
-        {page === 'home' && <HomePage state={state} week={currentWeek} lesson={currentLesson} lessons={weekLessons} completedLessonIds={completedLessonIds} sessionWords={sessionWords} onSelectLesson={selectLesson} onStart={startSession} onNavigate={navigate} />}
-        {page === 'library' && <LibraryPage state={state} />}
-        {page === 'roadmap' && <RoadmapPage state={state} onSelectWeek={(week) => { setState((previous) => ({ ...previous, selectedWeek: week, selectedLessonId: undefined })); navigate('home') }} />}
-        {page === 'parents' && <ParentsPage state={state} setState={setState} authUser={authUser} authLoading={authLoading} syncStatus={syncStatus} onAuthenticated={handleAuthenticated} onLoggedOut={handleLoggedOut} onSyncNow={syncNow} />}
+      <main id="main-content" className="main-content" tabIndex={-1}>
+        {page === 'today' && <TodayPage progress={progress} onOpenTopic={openTopic} onMarkDay={markDayComplete} onNavigate={navigate} />}
+        {page === 'topics' && (selectedTopic
+          ? <TopicDetail topic={selectedTopic} masteredTerms={progress.masteredTerms} onBack={() => setSelectedTopic(null)} onToggleMastered={toggleMastered} onPractice={() => navigate('practice')} />
+          : <TopicsPage masteredTerms={progress.masteredTerms} onOpenTopic={openTopic} />)}
+        {page === 'practice' && <PracticePage bestScore={progress.quizBest} attempts={progress.quizAttempts} onRecordQuiz={recordQuiz} />}
+        {page === 'handbook' && <HandbookPage />}
       </main>
 
       <nav className="bottom-nav" aria-label="Điều hướng nhanh">
@@ -255,309 +196,361 @@ function App() {
       </nav>
 
       <footer className="site-footer">
-        <Sprout aria-hidden="true" />
-        <span>Học ít một, nhớ lâu hơn.</span>
-        <span className="privacy-note"><LockKeyhole aria-hidden="true" /> Lưu trên máy hoặc đồng bộ bằng tài khoản phụ huynh.</span>
+        <span><Sparkles aria-hidden="true" /> Mỗi ngày 15–20 phút, học vui và ngủ đủ.</span>
+        <span>Nội dung bám sát đề cương ôn tập cuối học kỳ I ngày {SYLLABUS_DATE}.</span>
       </footer>
     </div>
   )
 }
 
-interface HomePageProps {
-  state: LearningState
-  week: (typeof WEEKS)[number]
-  lesson: LearningLesson
-  lessons: LearningLesson[]
-  completedLessonIds: Set<string>
-  sessionWords: LearningWord[]
-  onSelectLesson: (lessonId: string) => void
-  onStart: () => void
-  onNavigate: (page: AppPage) => void
-}
-
-function HomePage({ state, week, lesson, lessons, completedLessonIds, sessionWords, onSelectLesson, onStart, onNavigate }: HomePageProps) {
-  const mastered = Object.values(state.wordProgress).filter((progress) => progress.mastery >= 3).length
-  const seen = Object.keys(state.wordProgress).length
-  const recentSessions = state.sessions.filter((session) => Date.now() - new Date(session.date).getTime() < 7 * 86_400_000)
-  const sessionsThisWeek = recentSessions.length
-  const weekWords = WORDS.filter((word) => word.week === state.selectedWeek)
-  const weekMastered = weekWords.filter((word) => (state.wordProgress[word.id]?.mastery ?? 0) >= 3).length
-  const weekProgress = weekWords.length ? Math.round((weekMastered / weekWords.length) * 100) : 0
-  const isReplay = completedLessonIds.has(lesson.id)
+function TodayPage({
+  progress,
+  onOpenTopic,
+  onMarkDay,
+  onNavigate,
+}: {
+  progress: ProgressState
+  onOpenTopic: (topic: Topic) => void
+  onMarkDay: (date: string) => void
+  onNavigate: (page: Page) => void
+}) {
+  const todayKey = localDateKey()
+  const todayPlan = STUDY_PLAN.find((day) => day.date === todayKey) ?? STUDY_PLAN.find((day) => day.date > todayKey) ?? STUDY_PLAN[STUDY_PLAN.length - 1]
+  const todayTopics = todayPlan.topicIds.map((id) => TOPICS.find((topic) => topic.id === id)).filter((topic): topic is Topic => Boolean(topic))
+  const englishDays = daysUntil(FIRST_EXAM_DATE)
+  const overallProgress = Math.round((progress.masteredTerms.length / ALL_TERMS.length) * 100)
+  const dayDone = progress.completedDays.includes(todayPlan.date)
 
   return (
-    <div className="page home-page">
+    <div className="page today-page">
       <section className="hero-card">
         <div className="hero-copy">
-          <span className="eyebrow"><CalendarDays aria-hidden="true" /> Tuần {week.week} · Giai đoạn {week.stage}</span>
-          <h1>Chào {state.settings.childName}!<br /><span>{isReplay ? `Mình ôn lại Buổi ${lesson.order} nhé.` : `Mình học Buổi ${lesson.order} nhé.`}</span></h1>
-          <p><strong>{lesson.title}</strong> · {lesson.description}</p>
+          <span className="eyebrow"><Sparkles aria-hidden="true" /> Nhiệm vụ cuối học kỳ I</span>
+          <h1>Sẵn sàng tỏa sáng,<br /><span>chiến binh lớp 2!</span></h1>
+          <p>Học đúng phần cần thi, từng chặng ngắn và luôn có thể ôn lại.</p>
           <div className="hero-actions">
-            <button className="primary-button large" onClick={onStart} type="button">{isReplay ? <RotateCcw aria-hidden="true" /> : <Play fill="currentColor" aria-hidden="true" />} {isReplay ? 'Học lại bài này' : 'Bắt đầu học'}</button>
-            <span><Clock3 aria-hidden="true" /> Nội dung khoảng 10–15 phút</span>
+            <button className="primary-button large" onClick={() => todayTopics[0] ? onOpenTopic(todayTopics[0]) : onNavigate('practice')} type="button"><Play fill="currentColor" aria-hidden="true" /> Bắt đầu nhiệm vụ</button>
+            <span><Clock3 aria-hidden="true" /> {todayPlan.minutes} phút hôm nay</span>
           </div>
         </div>
-        <div className="hero-garden" aria-hidden="true">
-          <span className="sun-shape" />
-          <span className="cloud-shape cloud-one" />
-          <span className="cloud-shape cloud-two" />
-          <div className="garden-book"><BookHeart /><span>Aa</span></div>
-          <span className="hill hill-one" />
-          <span className="hill hill-two" />
-          <span className="sprout-shape"><Sprout /></span>
+        <div className="hero-countdown" aria-label={`Còn ${englishDays} ngày đến kỳ thi tiếng Anh`}>
+          <div className="countdown-orbit orbit-one" aria-hidden="true" />
+          <div className="countdown-orbit orbit-two" aria-hidden="true" />
+          <span>Còn</span><strong>{englishDays}</strong><span>ngày</span>
+          <small>đến 16/12</small>
         </div>
       </section>
 
-      <section className="today-section" aria-labelledby="today-title">
+      <section className="exam-strip" aria-label="Lịch kiểm tra">
+        <article><span className="exam-icon blue"><Headphones aria-hidden="true" /></span><div><small>Thứ Tư · 16/12</small><strong>Tiếng Anh ngôn ngữ</strong><span>Nghe · Nói · Đọc · Viết</span></div></article>
+        <article><span className="exam-icon green"><Atom aria-hidden="true" /></span><div><small>Thứ Năm · 17/12</small><strong>Toán · Khoa học</strong><span>Nghe · Đọc · Viết</span></div></article>
+        <article><span className="exam-icon purple"><BookOpen aria-hidden="true" /></span><div><small>Thứ Sáu · 18/12</small><strong>Bổ trợ ngữ pháp</strong><span>Đọc · Viết</span></div></article>
+      </section>
+
+      <section className="daily-mission" aria-labelledby="mission-title">
         <div className="section-heading">
-          <div><span className="eyebrow">Phiên học hôm nay</span><h2 id="today-title">5 chặng nhỏ, vừa sức</h2></div>
-          <button className="text-button" onClick={() => onNavigate('roadmap')} type="button">Xem lộ trình <ChevronRight aria-hidden="true" /></button>
+          <div><span className="eyebrow"><CalendarDays aria-hidden="true" /> Nhiệm vụ {todayPlan.shortDate}</span><h2 id="mission-title">{todayPlan.title}</h2><p>{todayPlan.focus}</p></div>
+          <button className={`completion-button${dayDone ? ' done' : ''}`} onClick={() => onMarkDay(todayPlan.date)} type="button" aria-pressed={dayDone}>
+            {dayDone ? <CheckCircle2 aria-hidden="true" /> : <CircleHelp aria-hidden="true" />}{dayDone ? 'Đã hoàn thành' : 'Đánh dấu xong'}
+          </button>
         </div>
-        <div className="lesson-route">
-          {[
-            { icon: Ear, time: '2 phút', title: 'Khởi động', text: '3 lượt nghe và ghép âm' },
-            { icon: Sparkles, time: '3 phút', title: 'Khám phá', text: `${sessionWords.length} từ bằng hình, cụm và câu` },
-            { icon: Mic2, time: '2 phút', title: 'Nói & làm', text: 'Nói lại và vận động với cả 6 từ' },
-            { icon: Volume2, time: '2 phút', title: 'Nghe & chọn', text: '6 câu nghe rồi chọn đúng hình' },
-            { icon: BookOpen, time: '2 phút', title: 'Nghe & viết', text: 'Nghe chính tả và điền 3 từ' },
-          ].map((item, index) => {
-            const Icon = item.icon
-            return (
-              <article className="route-card" key={item.title}>
-                <span className="route-number">{index + 1}</span>
-                <span className="route-icon"><Icon aria-hidden="true" /></span>
-                <small>{item.time}</small><h3>{item.title}</h3><p>{item.text}</p>
-              </article>
-            )
-          })}
-        </div>
+        {todayTopics.length > 0 ? (
+          <div className="mission-topic-list">
+            {todayTopics.map((topic, index) => {
+              const Icon = SUBJECT_ICONS[topic.subject]
+              return (
+                <button key={topic.id} className={`mission-topic subject-${topic.subject}`} onClick={() => onOpenTopic(topic)} type="button">
+                  <span className="mission-step">{index + 1}</span><span className="topic-icon"><Icon aria-hidden="true" /></span>
+                  <span><small>{topic.unit}</small><strong>{topic.title}</strong><em>{topic.terms.length} từ · {topic.patterns.length} mẫu câu</em></span>
+                  <ChevronRight aria-hidden="true" />
+                </button>
+              )
+            })}
+          </div>
+        ) : (
+          <div className="calm-card"><Trophy aria-hidden="true" /><div><h3>Hôm nay mình giữ tinh thần thật thoải mái!</h3><p>Chỉ nghe vài từ quen, đọc hai mẫu câu rồi nghỉ sớm nhé.</p></div><button className="secondary-button" onClick={() => onNavigate('handbook')} type="button">Xem mẫu câu</button></div>
+        )}
       </section>
 
-      <section className="week-lessons-section" aria-labelledby="week-lessons-title">
-        <div className="section-heading">
-          <div><span className="eyebrow">Chi tiết tuần {week.week} · 12 từ</span><h2 id="week-lessons-title">5 buổi học trong tuần</h2></div>
-          <span className={`next-lesson-label${isReplay ? ' replay' : ''}`}>{isReplay ? <RotateCcw aria-hidden="true" /> : <Sparkles aria-hidden="true" />} {isReplay ? `Đang ôn lại: Buổi ${lesson.order}` : `Tiếp theo: Buổi ${lesson.order}`}</span>
-        </div>
-        <div className="weekly-lesson-list">
-          {lessons.map((item) => {
-            const completed = completedLessonIds.has(item.id)
-            const active = item.id === lesson.id
-            return (
-              <button
-                key={item.id}
-                className={`lesson-plan-card${active ? ' active' : ''}${completed ? ' completed' : ''}`}
-                onClick={() => onSelectLesson(item.id)}
-                type="button"
-                aria-current={active ? 'step' : undefined}
-              >
-                <span className="lesson-plan-status">{completed ? <Check aria-hidden="true" /> : item.order}</span>
-                <span className="lesson-plan-copy"><small>{completed ? (active ? 'Đang chọn để học lại' : 'Đã học · Chọn để ôn') : active ? 'Bài tiếp theo' : `Buổi ${item.order}`}</small><strong>{item.title}</strong><span>{item.focus}</span></span>
-                {completed ? <RotateCcw aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
-              </button>
-            )
-          })}
-        </div>
-        <div className="selected-lesson-detail">
-          <div><span className="eyebrow">Buổi {lesson.order} · {lesson.durationMinutes} phút{isReplay ? ' · Đã học' : ''}</span><h3>{lesson.title}</h3><p>{isReplay ? 'Con đã học bài này. Mình có thể ôn lại bất cứ lúc nào để nhớ lâu hơn.' : lesson.description}</p></div>
-          <button className="primary-button" onClick={onStart} type="button">{isReplay ? <RotateCcw aria-hidden="true" /> : <Play fill="currentColor" aria-hidden="true" />} {isReplay ? 'Học lại bài này' : 'Học bài này'}</button>
-        </div>
-      </section>
-
-      <section className="preview-section" aria-labelledby="preview-title">
-        <div className="section-heading">
-          <div><span className="eyebrow">Hạt giống hôm nay</span><h2 id="preview-title">Con sẽ gặp những từ này</h2></div>
-        </div>
-        <div className="word-preview-row">
-          {sessionWords.map((word) => (
-            <button key={word.id} className="preview-word" onClick={() => void speakEnglish(word.english, state.settings.speechRate, `${word.id}-word`)} type="button" aria-label={`Nghe từ ${word.english}`}>
-              <WordIllustration word={word} compact />
-              <strong lang="en">{word.english}</strong>
-              <Volume2 aria-hidden="true" />
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="dashboard-grid" aria-label="Tiến độ học">
+      <section className="overview-grid" aria-label="Tổng quan ôn tập">
         <article className="progress-card">
-          <div className="progress-ring" style={{ '--progress': `${weekProgress * 3.6}deg` } as React.CSSProperties}>
-            <span><strong>{weekProgress}%</strong><small>tuần {week.week}</small></span>
-          </div>
-          <div><span className="eyebrow">Tiến độ nhẹ nhàng</span><h2>Mỗi ngày một chút</h2><p>{weekMastered}/{weekWords.length || sessionWords.length} từ tuần này đã vững. Không cần học bù hay chạy đua.</p></div>
+          <div className="progress-ring" role="progressbar" aria-label="Tỷ lệ thẻ đã nhớ" aria-valuemin={0} aria-valuemax={100} aria-valuenow={overallProgress} style={{ '--progress': `${overallProgress * 3.6}deg` } as React.CSSProperties}><span><strong>{overallProgress}%</strong><small>đã nhớ</small></span></div>
+          <div><span className="eyebrow">Tiến độ của con</span><h2>{progress.masteredTerms.length}/{ALL_TERMS.length} thẻ đã nhớ</h2><p>Chạm “Con nhớ rồi” trong từng chủ đề. Có thể đổi lại bất cứ lúc nào.</p></div>
         </article>
-        <article className="parent-tip-card">
-          <span className="tip-icon"><Lightbulb aria-hidden="true" /></span>
-          <div><span className="eyebrow">Gợi ý cho bố mẹ</span><h2>Đưa từ ra đời thật</h2><p>{week.parentTip}</p></div>
-        </article>
-        <article className="mini-stat-card"><BarChart3 aria-hidden="true" /><strong>{seen}</strong><span>từ đã gặp</span></article>
-        <article className="mini-stat-card"><Star aria-hidden="true" /><strong>{mastered}</strong><span>từ đã vững</span></article>
-        <article className="mini-stat-card"><Heart aria-hidden="true" /><strong>{sessionsThisWeek}</strong><span>buổi trong 7 ngày</span></article>
+        <article className="best-score-card"><span><Trophy aria-hidden="true" /></span><div><small>Kỷ lục luyện thi</small><strong>{progress.quizBest}/10</strong><p>{progress.quizAttempts ? `${progress.quizAttempts} lượt đã luyện` : 'Làm bài đầu tiên nhé!'}</p></div><button onClick={() => onNavigate('practice')} type="button" aria-label="Đi đến luyện thi"><ArrowRight aria-hidden="true" /></button></article>
+      </section>
+
+      <section className="plan-section" aria-labelledby="plan-title">
+        <div className="section-heading"><div><span className="eyebrow">Đường đua nhẹ nhàng</span><h2 id="plan-title">Lộ trình đến ngày thi</h2></div></div>
+        <div className="plan-scroller" tabIndex={0} aria-label="Lộ trình ôn tập theo ngày, có thể cuộn ngang">
+          {STUDY_PLAN.map((day) => {
+            const isToday = day.date === todayKey
+            const done = progress.completedDays.includes(day.date)
+            return <article key={day.date} className={`plan-day${isToday ? ' today' : ''}${done ? ' done' : ''}`}><span className="plan-date">{day.shortDate}</span><span className="plan-dot">{done ? <Check aria-hidden="true" /> : isToday ? <Star fill="currentColor" aria-hidden="true" /> : null}</span><strong>{day.title}</strong><p>{day.focus}</p><small>{day.minutes} phút</small></article>
+          })}
+        </div>
       </section>
     </div>
   )
 }
 
-function LibraryPage({ state }: { state: LearningState }) {
+function TopicsPage({ masteredTerms, onOpenTopic }: { masteredTerms: string[]; onOpenTopic: (topic: Topic) => void }) {
+  const [filter, setFilter] = useState<SubjectFilter>('all')
   const [query, setQuery] = useState('')
-  const [category, setCategory] = useState<WordCategory | 'all'>('all')
-  const filtered = WORDS.filter((word) => {
-    const matchesCategory = category === 'all' || word.category === category
-    const normalized = query.trim().toLowerCase()
-    return matchesCategory && (!normalized || word.english.includes(normalized) || word.vietnamese.toLowerCase().includes(normalized))
+  const visibleTopics = TOPICS.filter((topic) => {
+    const matchesSubject = filter === 'all' || topic.subject === filter
+    const text = `${topic.title} ${topic.unit} ${topic.description}`.toLowerCase()
+    return matchesSubject && text.includes(query.trim().toLowerCase())
   })
 
   return (
-    <div className="page">
-      <header className="page-header">
-        <span className="eyebrow"><BookOpen aria-hidden="true" /> Thư viện của con</span>
-        <h1>Tìm, nghe và ôn lại</h1>
-        <p>Mỗi từ đều có cách đọc, ghép âm, cụm từ, câu ngắn và gợi ý vận động.</p>
-      </header>
-      <div className="library-toolbar">
-        <label className="search-field"><Search aria-hidden="true" /><span className="sr-only">Tìm từ</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Tìm cat, màu đỏ…" /></label>
-        <label className="select-field"><span className="sr-only">Chọn chủ đề</span><select value={category} onChange={(event) => setCategory(event.target.value as WordCategory | 'all')}><option value="all">Tất cả chủ đề</option>{Object.entries(CATEGORY_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-        <span className="result-count">{filtered.length} từ</span>
-      </div>
-      {filtered.length ? (
-        <div className="library-grid">
-          {filtered.map((word) => {
-            const level = state.wordProgress[word.id]?.mastery ?? 0
-            return (
-              <article className="library-word-card" key={word.id}>
-                <WordIllustration word={word} compact />
-                <div className="library-word-main">
-                  <span className="topic-tag">{CATEGORY_LABELS[word.category]}</span>
-                  <h2 lang="en">{word.english}</h2><span className="ipa" lang="en">{word.ipa}</span>
-                  <p>{word.vietnamese}</p><small lang="en">{word.phrase}</small>
-                </div>
-                <button className="sound-button icon-only" onClick={() => void speakEnglish(word.english, state.settings.speechRate, `${word.id}-word`)} type="button" aria-label={`Nghe từ ${word.english}`}><Volume2 aria-hidden="true" /></button>
-                <div className="mastery-status" aria-label={masteryLabel(level)}><span>{[1, 2, 3].map((dot) => <i key={dot} className={dot <= level ? 'filled' : ''} />)}</span><small>{masteryLabel(level)}</small></div>
-              </article>
-            )
-          })}
+    <div className="page topics-page">
+      <PageHeader eyebrow="Kho kiến thức" title="Học theo từng chủ đề" description="Mỗi thẻ có phát âm, nghĩa và cụm từ ngắn. Con học phần nào cũng được, không bị khóa bài." icon={BookOpen} />
+      <div className="topic-tools">
+        <label className="search-field"><Search aria-hidden="true" /><span className="sr-only">Tìm chủ đề</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Tìm Animal, Math…" /></label>
+        <div className="filter-chips" aria-label="Lọc theo môn">
+          <button className={filter === 'all' ? 'active' : ''} aria-pressed={filter === 'all'} onClick={() => setFilter('all')} type="button">Tất cả</button>
+          {(Object.entries(SUBJECTS) as [SubjectId, (typeof SUBJECTS)[SubjectId]][]).map(([id, subject]) => <button key={id} className={filter === id ? 'active' : ''} aria-pressed={filter === id} onClick={() => setFilter(id)} type="button">{subject.shortLabel}</button>)}
         </div>
-      ) : <div className="empty-state"><Search aria-hidden="true" /><h2>Chưa tìm thấy từ</h2><p>Thử một từ hoặc chủ đề khác nhé.</p></div>}
+      </div>
+      <div className="topic-grid">
+        {visibleTopics.map((topic) => {
+          const Icon = SUBJECT_ICONS[topic.subject]
+          const learned = topic.terms.filter((item) => masteredTerms.includes(item.id)).length
+          const percent = topic.terms.length ? Math.round((learned / topic.terms.length) * 100) : 0
+          return (
+            <button key={topic.id} className={`topic-card subject-${topic.subject}`} onClick={() => onOpenTopic(topic)} type="button">
+              <span className="topic-card-top"><span className="topic-icon"><Icon aria-hidden="true" /></span><span className="topic-unit">{topic.unit}</span></span>
+              <span className="topic-card-copy"><strong>{topic.title}</strong><span>{topic.description}</span></span>
+              <span className="topic-stats"><span>{topic.terms.length} từ</span><span>{topic.patterns.length} mẫu câu</span></span>
+              <span className="topic-progress"><i role="progressbar" aria-label={`Tiến độ ${topic.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><b style={{ width: `${percent}%` }} /></i><em>{learned}/{topic.terms.length} đã nhớ</em></span>
+              <span className="topic-open">Mở chủ đề <ChevronRight aria-hidden="true" /></span>
+            </button>
+          )
+        })}
+      </div>
+      {!visibleTopics.length && <div className="empty-state"><Search aria-hidden="true" /><h2>Chưa tìm thấy chủ đề</h2><p>Thử một từ khóa khác nhé.</p></div>}
     </div>
   )
 }
 
-function RoadmapPage({ state, onSelectWeek }: { state: LearningState; onSelectWeek: (week: number) => void }) {
-  const stages = [
-    { id: 1, weeks: 'Tuần 1–4', title: 'Xây lại nền móng', description: 'Âm vị CVC, màu sắc, số, gia đình và trường học.' },
-    { id: 2, weeks: 'Tuần 5–8', title: 'Mở rộng thế giới', description: 'Sight words, động vật, thức ăn và cơ thể.' },
-    { id: 3, weeks: 'Tuần 9–12', title: 'Nói bằng hành động', description: 'Động từ, cảm xúc, nhà cửa và ôn tích hợp.' },
-    { id: 4, weeks: 'Tuần 13+', title: 'Tự tin kể chuyện', description: 'Mini-project 2–3 câu theo bài học trên lớp.' },
-  ]
+function TopicDetail({
+  topic,
+  masteredTerms,
+  onBack,
+  onToggleMastered,
+  onPractice,
+}: {
+  topic: Topic
+  masteredTerms: string[]
+  onBack: () => void
+  onToggleMastered: (termId: string) => void
+  onPractice: () => void
+}) {
+  const [mode, setMode] = useState<TopicMode>('words')
+  const [wordIndex, setWordIndex] = useState(0)
+  const [patternIndex, setPatternIndex] = useState(0)
+  const [revealed, setRevealed] = useState(false)
+  const activeTerm = topic.terms[wordIndex]
+  const activePattern = topic.patterns[patternIndex]
+  const Icon = SUBJECT_ICONS[topic.subject]
+  const learned = topic.terms.filter((item) => masteredTerms.includes(item.id)).length
+
+  const changeWord = (direction: number) => {
+    setWordIndex((current) => (current + direction + topic.terms.length) % topic.terms.length)
+    setRevealed(false)
+  }
 
   return (
-    <div className="page roadmap-page">
-      <header className="page-header">
-        <span className="eyebrow"><Map aria-hidden="true" /> Lộ trình 3–4 tháng · 12 từ mỗi tuần</span>
-        <h1>Đi từ nền tảng đến tự tin</h1>
-        <p>Mỗi tuần là một khu vườn 12 từ, chia thành hai nhóm 6 từ vừa sức. Bố mẹ có thể chọn tuần hoặc mở lại bất kỳ bài đã học.</p>
+    <div className="page topic-detail-page">
+      <button className="back-button" onClick={onBack} type="button"><ArrowLeft aria-hidden="true" /> Tất cả chủ đề</button>
+      <header className={`topic-detail-header subject-${topic.subject}`}>
+        <span className="topic-icon large"><Icon aria-hidden="true" /></span><div><span className="eyebrow">{topic.unit} · {SUBJECTS[topic.subject].label}</span><h1>{topic.title}</h1><p>{topic.description}</p></div>
+        <div className="topic-score"><strong>{learned}/{topic.terms.length}</strong><span>thẻ đã nhớ</span></div>
       </header>
-      <div className="stage-list">
-        {stages.map((stage) => (
-          <section className="stage-card" key={stage.id}>
-            <div className="stage-intro"><span className="stage-number">{stage.id}</span><span className="eyebrow">Giai đoạn {stage.id} · {stage.weeks}</span><h2>{stage.title}</h2><p>{stage.description}</p></div>
-            <div className="week-list">
-              {WEEKS.filter((week) => week.stage === stage.id).map((week) => {
-                const isCurrent = week.week === state.selectedWeek
-                const words = WORDS.filter((word) => word.week === week.week)
-                const mastered = words.filter((word) => (state.wordProgress[word.id]?.mastery ?? 0) >= 3).length
-                return (
-                  <button key={week.week} className={`week-card${isCurrent ? ' current' : ''}`} onClick={() => onSelectWeek(week.week)} type="button">
-                    <span className="week-index">Tuần {week.week}</span>
-                    <span className="week-copy"><strong>{week.title}</strong><small>{week.subtitle}</small></span>
-                    <span className="week-progress">{mastered}/{words.length || 'ôn'}<ChevronRight aria-hidden="true" /></span>
-                  </button>
-                )
+      <div className="mode-switcher" aria-label="Nội dung chủ đề">
+        <button aria-pressed={mode === 'words'} className={mode === 'words' ? 'active' : ''} onClick={() => { setMode('words'); setRevealed(false) }} type="button"><BookOpen aria-hidden="true" /> Từ & cụm từ</button>
+        <button aria-pressed={mode === 'patterns'} className={mode === 'patterns' ? 'active' : ''} onClick={() => { setMode('patterns'); setRevealed(false) }} type="button"><Languages aria-hidden="true" /> Mẫu câu</button>
+      </div>
+
+      {mode === 'words' && activeTerm && (
+        <section className="flashcard-area" aria-label="Thẻ từ vựng">
+          <div className={`study-card subject-${topic.subject}${revealed ? ' revealed' : ''}`}>
+            <span className="card-counter">Thẻ {wordIndex + 1}/{topic.terms.length}</span>
+            <button className="sound-orb" onClick={() => void speakEnglish(speakableText(activeTerm.en), 0.85, termAudioKey(activeTerm))} type="button" aria-label={`Nghe ${activeTerm.en}`}><Volume2 aria-hidden="true" /><span>Nghe từ</span></button>
+            <strong lang="en">{activeTerm.en}</strong>
+            {activeTerm.chunk && <p lang="en">{activeTerm.chunk}</p>}
+            {revealed ? <div className="meaning-panel"><small>Nghĩa</small><b>{activeTerm.vi}</b></div> : <button className="reveal-button" onClick={() => setRevealed(true)} type="button">Chạm để xem nghĩa</button>}
+            <button className={`master-button${masteredTerms.includes(activeTerm.id) ? ' mastered' : ''}`} onClick={() => onToggleMastered(activeTerm.id)} type="button" aria-pressed={masteredTerms.includes(activeTerm.id)}>
+              {masteredTerms.includes(activeTerm.id) ? <CheckCircle2 aria-hidden="true" /> : <Star aria-hidden="true" />}{masteredTerms.includes(activeTerm.id) ? 'Con đã nhớ' : 'Con nhớ rồi'}
+            </button>
+          </div>
+          <div className="card-nav"><button onClick={() => changeWord(-1)} type="button"><ArrowLeft aria-hidden="true" /> Thẻ trước</button><div className="card-dots" aria-hidden="true">{topic.terms.slice(Math.max(0, wordIndex - 2), wordIndex + 3).map((item) => <i key={item.id} className={item.id === activeTerm.id ? 'active' : masteredTerms.includes(item.id) ? 'done' : ''} />)}</div><button onClick={() => changeWord(1)} type="button">Thẻ sau <ArrowRight aria-hidden="true" /></button></div>
+          <div className="all-terms-list">
+            <h2>Danh sách nhanh</h2>
+            <div>{topic.terms.map((item, index) => <button key={item.id} className={index === wordIndex ? 'active' : ''} onClick={() => { setWordIndex(index); setRevealed(false) }} type="button"><span lang="en">{item.en}</span><small>{item.vi}</small>{masteredTerms.includes(item.id) && <Check aria-hidden="true" />}</button>)}</div>
+          </div>
+        </section>
+      )}
+
+      {mode === 'patterns' && activePattern && (
+        <section className="pattern-study-area" aria-label="Mẫu câu">
+          <div className="pattern-card">
+            <span className="card-counter">Mẫu {patternIndex + 1}/{topic.patterns.length}</span>
+            <span className="pattern-label">Hỏi</span>
+            <h2 lang="en">{activePattern.question}</h2>
+            {isEnglishText(activePattern.question) && <button className="inline-sound" onClick={() => void speakEnglish(speakableText(activePattern.question), 0.85, patternQuestionKey(activePattern))} type="button"><Volume2 aria-hidden="true" /> Nghe câu hỏi</button>}
+            <div className="answer-divider"><span>Trả lời</span></div>
+            <p lang="en">{activePattern.answer}</p>
+            <button className="inline-sound" onClick={() => void speakEnglish(speakableText(activePattern.answer), 0.85, patternAnswerKey(activePattern))} type="button"><Volume2 aria-hidden="true" /> Nghe câu trả lời</button>
+            {activePattern.note && <aside><Sparkles aria-hidden="true" /><span>{activePattern.note}</span></aside>}
+          </div>
+          <div className="card-nav"><button onClick={() => setPatternIndex((current) => (current - 1 + topic.patterns.length) % topic.patterns.length)} type="button"><ArrowLeft aria-hidden="true" /> Mẫu trước</button><span>{patternIndex + 1} / {topic.patterns.length}</span><button onClick={() => setPatternIndex((current) => (current + 1) % topic.patterns.length)} type="button">Mẫu sau <ArrowRight aria-hidden="true" /></button></div>
+          <div className="speaking-tip"><Mic2 aria-hidden="true" /><div><h3>Luyện nói 3 bước</h3><p>Nghe một lần → nói cùng máy → tự nói lại không nhìn.</p></div></div>
+        </section>
+      )}
+      <div className="topic-cta"><div><strong>Sẵn sàng thử sức?</strong><span>Làm 10 câu hỗn hợp và xem giải thích ngay.</span></div><button className="primary-button" onClick={onPractice} type="button"><Zap aria-hidden="true" /> Vào luyện thi</button></div>
+    </div>
+  )
+}
+
+function PracticePage({ bestScore, attempts, onRecordQuiz }: { bestScore: number; attempts: number; onRecordQuiz: (score: number) => void }) {
+  const [subject, setSubject] = useState<SubjectFilter>('all')
+  const [questions, setQuestions] = useState<QuizQuestion[]>([])
+  const [index, setIndex] = useState(0)
+  const [selected, setSelected] = useState<string | null>(null)
+  const [score, setScore] = useState(0)
+  const [finished, setFinished] = useState(false)
+  const availableQuestions = subject === 'all'
+    ? QUIZ_QUESTIONS.length
+    : QUIZ_QUESTIONS.filter((question) => question.subject === subject).length
+  const quizLength = Math.min(10, availableQuestions)
+
+  const startQuiz = () => {
+    const pool = subject === 'all' ? QUIZ_QUESTIONS : QUIZ_QUESTIONS.filter((question) => question.subject === subject)
+    const selection = shuffle(pool).slice(0, Math.min(10, pool.length))
+    setQuestions(selection)
+    setIndex(0)
+    setSelected(null)
+    setScore(0)
+    setFinished(false)
+  }
+
+  const answer = (option: string) => {
+    if (selected) return
+    setSelected(option)
+    if (option === questions[index].answer) setScore((value) => value + 1)
+  }
+
+  const next = () => {
+    if (index === questions.length - 1) {
+      const normalizedScore = questions.length ? Math.round((score / questions.length) * 10) : 0
+      setFinished(true)
+      onRecordQuiz(normalizedScore)
+      window.setTimeout(() => document.getElementById('quiz-result-title')?.focus(), 0)
+    } else {
+      setIndex((value) => value + 1)
+      setSelected(null)
+    }
+  }
+
+  if (!questions.length) {
+    return (
+      <div className="page practice-page">
+        <PageHeader eyebrow="Phòng luyện thi" title="10 câu, từng bước tự tin" description="Chọn môn, trả lời từng câu và xem giải thích ngay. Sai không sao — mình thử lại là giỏi rồi!" icon={Zap} />
+        <section className="quiz-setup">
+          <div className="quiz-setup-visual"><span><Trophy aria-hidden="true" /></span><div className="spark spark-one" /><div className="spark spark-two" /></div>
+          <div className="quiz-setup-copy">
+            <span className="eyebrow">Chọn thử thách</span><h2>Con muốn luyện phần nào?</h2>
+            <div className="subject-options">
+              <button className={subject === 'all' ? 'active' : ''} aria-pressed={subject === 'all'} onClick={() => setSubject('all')} type="button"><ListChecks aria-hidden="true" /><span><strong>Tổng hợp</strong><small>Cả 4 môn</small></span></button>
+              {(Object.entries(SUBJECTS) as [SubjectId, (typeof SUBJECTS)[SubjectId]][]).map(([id, item]) => {
+                const Icon = SUBJECT_ICONS[id]
+                return <button key={id} className={subject === id ? 'active' : ''} aria-pressed={subject === id} onClick={() => setSubject(id)} type="button"><Icon aria-hidden="true" /><span><strong>{item.shortLabel}</strong><small>{QUIZ_QUESTIONS.filter((question) => question.subject === id).length} câu</small></span></button>
               })}
             </div>
-          </section>
-        ))}
+            <button className="primary-button large full" onClick={startQuiz} type="button"><Play fill="currentColor" aria-hidden="true" /> Bắt đầu {quizLength} câu</button>
+            <p className="quiz-record"><Trophy aria-hidden="true" /> Kỷ lục {bestScore}/10 · {attempts} lượt luyện</p>
+          </div>
+        </section>
+        <section className="skill-row" aria-label="Bốn kỹ năng"><article><Headphones aria-hidden="true" /><strong>Nghe</strong><span>Nghe từ và chọn</span></article><article><Mic2 aria-hidden="true" /><strong>Nói</strong><span>Lặp lại mẫu câu</span></article><article><BookOpen aria-hidden="true" /><strong>Đọc</strong><span>Đọc kỹ câu hỏi</span></article><article><Languages aria-hidden="true" /><strong>Viết</strong><span>Chọn từ đúng</span></article></section>
       </div>
+    )
+  }
+
+  if (finished) {
+    const total = questions.length
+    const strong = score >= Math.ceil(total * 0.8)
+    return (
+      <div className="page quiz-result-page">
+        <section className={`result-card${strong ? ' strong' : ''}`}>
+          <span className="result-icon">{strong ? <Trophy aria-hidden="true" /> : <Sparkles aria-hidden="true" />}</span>
+          <span className="eyebrow">Hoàn thành thử thách</span><h1 id="quiz-result-title" tabIndex={-1}>{strong ? 'Tuyệt vời, con làm rất chắc!' : 'Giỏi lắm, con đã cố gắng!'}</h1>
+          <div className="result-score"><strong>{score}</strong><span>/ {total} câu đúng</span></div>
+          <p>{strong ? 'Mình giữ nhịp ôn nhẹ mỗi ngày nhé.' : 'Mỗi câu sai là một từ mình sắp nhớ lâu hơn.'}</p>
+          <div className="result-actions"><button className="primary-button" onClick={startQuiz} type="button"><RotateCcw aria-hidden="true" /> Làm lượt mới</button><button className="secondary-button" onClick={() => setQuestions([])} type="button">Đổi môn</button></div>
+        </section>
+      </div>
+    )
+  }
+
+  const question = questions[index]
+  const isCorrect = selected === question.answer
+  return (
+    <div className="page quiz-page">
+      <header className="quiz-header"><div><span className="eyebrow">Câu {index + 1}/{questions.length}</span><div className="quiz-progress" role="progressbar" aria-label="Tiến độ bài luyện" aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={index + 1}><i style={{ width: `${((index + 1) / questions.length) * 100}%` }} /></div></div><span className="live-score"><Star aria-hidden="true" /> {score} điểm</span></header>
+      <section className="question-card">
+        <div className="question-meta"><span>{question.skill}</span><em>{SUBJECTS[question.subject].shortLabel}</em></div>
+        {question.audio && <button className="listen-button" onClick={() => void speakEnglish(question.audio!, 0.85, quizAudioKey(question.audio!))} type="button"><Volume2 aria-hidden="true" /><span>Chạm để nghe</span></button>}
+        <h1>{question.prompt}</h1>
+        <div className="answer-options">
+          {question.options.map((option, optionIndex) => {
+            const correctOption = selected && option === question.answer
+            const wrongOption = selected === option && option !== question.answer
+            return <button key={option} className={`${correctOption ? 'correct' : ''}${wrongOption ? ' wrong' : ''}`} onClick={() => answer(option)} disabled={Boolean(selected)} type="button"><span>{String.fromCharCode(65 + optionIndex)}</span><strong lang="en">{option}</strong>{correctOption && <CheckCircle2 aria-hidden="true" />}{wrongOption && <X aria-hidden="true" />}</button>
+          })}
+        </div>
+        <div className="feedback-region" aria-live="polite">
+          {selected && <div className={`answer-feedback${isCorrect ? ' correct' : ' retry'}`}><span>{isCorrect ? <CheckCircle2 aria-hidden="true" /> : <Brain aria-hidden="true" />}</span><div><strong>{isCorrect ? 'Chính xác!' : 'Mình nhớ thêm một điều nhé!'}</strong><p>{question.explanation}</p></div></div>}
+        </div>
+        <button className="primary-button next-question" onClick={next} disabled={!selected} type="button">{index === questions.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo'} <ArrowRight aria-hidden="true" /></button>
+      </section>
     </div>
   )
 }
 
-function ParentsPage({
-  state,
-  setState,
-  authUser,
-  authLoading,
-  syncStatus,
-  onAuthenticated,
-  onLoggedOut,
-  onSyncNow,
-}: {
-  state: LearningState
-  setState: React.Dispatch<React.SetStateAction<LearningState>>
-  authUser: AuthUser | null
-  authLoading: boolean
-  syncStatus: SyncStatus
-  onAuthenticated: (user: AuthUser) => Promise<void>
-  onLoggedOut: () => void
-  onSyncNow: () => Promise<void>
-}) {
-  const mastered = Object.values(state.wordProgress).filter((progress) => progress.mastery >= 3).length
-  const totalMinutes = state.sessions.reduce((total, session) => total + session.durationMinutes, 0)
-  const exportProgress = () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = `vuon-tu-vung-${new Date().toISOString().slice(0, 10)}.json`
-    link.click()
-    URL.revokeObjectURL(url)
-  }
-  const reset = () => {
-    if (window.confirm('Xóa toàn bộ tiến độ trên thiết bị này? Thao tác này không thể hoàn tác.')) setState(clearState())
-  }
+function HandbookPage() {
+  const [filter, setFilter] = useState<SubjectFilter>('all')
+  const topics = filter === 'all' ? TOPICS : TOPICS.filter((topic) => topic.subject === filter)
+  const count = topics.reduce((total, topic) => total + topic.patterns.length, 0)
 
   return (
-    <div className="page parents-page">
-      <header className="page-header">
-        <span className="eyebrow"><ShieldCheck aria-hidden="true" /> Góc phụ huynh</span>
-        <h1>Đồng hành nhẹ nhàng</h1>
-        <p>Điều chỉnh phiên học, xem tiến độ và đăng nhập để tiếp tục trên mọi thiết bị. Bé vẫn có thể học không cần tài khoản.</p>
-      </header>
-      <AccountPanel
-        user={authUser}
-        loading={authLoading}
-        syncStatus={syncStatus}
-        onAuthenticated={onAuthenticated}
-        onLoggedOut={onLoggedOut}
-        onSyncNow={onSyncNow}
-      />
-      <div className="parent-layout">
-        <section className="settings-card" aria-labelledby="settings-title">
-          <div className="card-heading"><Settings2 aria-hidden="true" /><div><h2 id="settings-title">Cài đặt học</h2><p>Áp dụng ngay cho phiên tiếp theo.</p></div></div>
-          <label className="setting-row"><span><strong>Tên gọi của bé</strong><small>Hiển thị trong lời chào</small></span><input value={state.settings.childName} maxLength={20} onChange={(event) => setState((previous) => ({ ...previous, settings: { ...previous.settings, childName: event.target.value || 'Con' } }))} /></label>
-          <div className="setting-row"><span><strong>Thời lượng</strong><small>Khuyến nghị 15–20 phút</small></span><div className="segmented-control">{([15, 20] as const).map((minutes) => <button key={minutes} className={state.settings.sessionMinutes === minutes ? 'active' : ''} onClick={() => setState((previous) => ({ ...previous, settings: { ...previous.settings, sessionMinutes: minutes } }))} type="button">{minutes} phút</button>)}</div></div>
-          <label className="setting-row"><span><strong>Hiện nghĩa tiếng Việt</strong><small>Có thể tắt để ưu tiên hình và tiếng Anh</small></span><input className="switch-input" type="checkbox" checked={state.settings.showVietnamese} onChange={(event) => setState((previous) => ({ ...previous, settings: { ...previous.settings, showVietnamese: event.target.checked } }))} /></label>
-          <label className="setting-row range-row"><span><strong>Tốc độ phát âm</strong><small>Chậm ← → tự nhiên</small></span><input type="range" min="0.65" max="1" step="0.05" value={state.settings.speechRate} onChange={(event) => setState((previous) => ({ ...previous, settings: { ...previous.settings, speechRate: Number(event.target.value) } }))} /></label>
-          <label className="setting-row"><span><strong>Tuần đang học</strong><small>Chọn theo năng lực hiện tại, không theo ngày</small></span><select value={state.selectedWeek} onChange={(event) => setState((previous) => ({ ...previous, selectedWeek: Number(event.target.value), selectedLessonId: undefined }))}>{WEEKS.map((week) => <option key={week.week} value={week.week}>Tuần {week.week}: {week.title}</option>)}</select></label>
-        </section>
-
-        <aside className="parent-side">
-          <section className="summary-card">
-            <div className="card-heading"><BarChart3 aria-hidden="true" /><div><h2>Tiến độ trên máy này</h2><p>Không so sánh với bạn khác.</p></div></div>
-            <div className="summary-stats"><div><strong>{state.sessions.length}</strong><span>phiên học</span></div><div><strong>{totalMinutes}</strong><span>phút học</span></div><div><strong>{mastered}</strong><span>từ đã vững</span></div></div>
-          </section>
-          <section className="principles-card">
-            <span className="eyebrow"><Lightbulb aria-hidden="true" /> 3 điều quan trọng</span>
-            <ul><li><Check aria-hidden="true" /><span>Dừng khi bé mệt, kể cả chưa đủ 15 phút.</span></li><li><Check aria-hidden="true" /><span>Khen hành động cụ thể: “Con nghe âm đầu rất kỹ”.</span></li><li><Check aria-hidden="true" /><span>Dùng từ trong lúc chơi thay vì kiểm tra nghĩa.</span></li></ul>
-          </section>
-          <section className="data-card">
-            <span className="eyebrow"><LockKeyhole aria-hidden="true" /> Dữ liệu & riêng tư</span>
-            <p>Khi chưa đăng nhập, tiến độ chỉ ở thiết bị này. Khi đăng nhập, tiến độ được mã hóa khi truyền và lưu trong tài khoản phụ huynh trên máy chủ riêng.</p>
-            <div className="data-actions"><button className="secondary-button" onClick={exportProgress} type="button"><Download aria-hidden="true" /> Xuất tiến độ</button><button className="danger-text-button" onClick={reset} type="button"><RotateCcw aria-hidden="true" /> Đặt lại</button></div>
-          </section>
-        </aside>
+    <div className="page handbook-page">
+      <PageHeader eyebrow="Sổ tay mẫu câu" title={`${count} mẫu câu trọng tâm`} description="Chạm mở từng nhóm, nghe câu hỏi và câu trả lời. Các câu được giữ đúng theo đề cương ôn tập." icon={Languages} />
+      <div className="filter-chips handbook-filters" aria-label="Lọc mẫu câu theo môn">
+        <button className={filter === 'all' ? 'active' : ''} aria-pressed={filter === 'all'} onClick={() => setFilter('all')} type="button">Tất cả</button>
+        {(Object.entries(SUBJECTS) as [SubjectId, (typeof SUBJECTS)[SubjectId]][]).map(([id, item]) => <button key={id} className={filter === id ? 'active' : ''} aria-pressed={filter === id} onClick={() => setFilter(id)} type="button">{item.shortLabel}</button>)}
       </div>
+      <div className="handbook-list">
+        {topics.map((topic, topicIndex) => {
+          const Icon = SUBJECT_ICONS[topic.subject]
+          return (
+            <details key={topic.id} className={`handbook-topic subject-${topic.subject}`} open={topicIndex === 0}>
+              <summary><span className="topic-icon"><Icon aria-hidden="true" /></span><span><small>{topic.unit}</small><strong>{topic.title}</strong><em>{topic.patterns.length} mẫu câu</em></span><ChevronRight aria-hidden="true" /></summary>
+              <div className="handbook-patterns">
+                {topic.patterns.map((item, index) => <article key={item.id}><span>{index + 1}</span><div><p lang="en">{item.question}</p><strong lang="en">{item.answer}</strong>{item.note && <small>{item.note}</small>}</div><button onClick={() => void speakPattern(item)} type="button" aria-label={`Nghe mẫu câu ${index + 1}`}><Volume2 aria-hidden="true" /></button></article>)}
+              </div>
+            </details>
+          )
+        })}
+      </div>
+      <aside className="handbook-tip"><Brain aria-hidden="true" /><div><strong>Mẹo nhớ nhanh</strong><p>Không học thuộc lòng cả trang. Mỗi lần chỉ chọn 3 mẫu, nghe và đổi một từ trong câu.</p></div></aside>
     </div>
   )
+}
+
+function PageHeader({ eyebrow, title, description, icon: Icon }: { eyebrow: string; title: string; description: string; icon: typeof BookOpen }) {
+  return <header className="page-header"><span className="page-header-icon"><Icon aria-hidden="true" /></span><div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p></div></header>
 }
 
 export default App

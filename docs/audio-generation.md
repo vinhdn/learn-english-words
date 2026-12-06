@@ -66,3 +66,24 @@ Samantha là giọng hệ thống, chưa phải neural TTS hiện đại. Nếu 
 6. A/B test 20 từ khó trên tablet với phụ huynh và bé trước khi đổi toàn bộ.
 
 Ưu tiên độ rõ và ổn định hơn cảm giác “giống người thật”. Giọng quá biểu cảm hoặc thay đổi cao độ mạnh có thể làm trẻ khó bắt chước âm.
+
+## Audio ôn thi cuối kỳ (v3, `public/audio/final`)
+
+Website ôn thi không dùng giọng đọc của trình duyệt làm nguồn chính. Trên Android tablet, Web Speech API thường chưa tải danh sách giọng hoặc không có giọng tiếng Anh, nên nút nghe im lặng. Mọi nút nghe giờ phát MP3 dựng sẵn; Web Speech chỉ còn là dự phòng khi file không tải được.
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Giọng | `en-US-AriaNeural` (edge-tts), tốc độ -12% |
+| Số file | 402: thẻ từ, câu hỏi/câu trả lời mẫu câu, từ trong câu hỏi nghe |
+| Xử lý | cắt khoảng lặng đầu/cuối, -17 LUFS, true peak -2 dBTP, nghỉ 140ms đầu / 280ms cuối |
+| Encoding | mono, 44.1kHz, 64kbps MP3 |
+
+Tên file suy ra từ dữ liệu trong `src/data/midterm.ts` (`termAudioKey`, `patternQuestionKey`, `patternAnswerKey`, `quizAudioKey`). `speakableText` đổi ký hiệu hiển thị thành câu đọc được, ví dụ `he/she` → `he or she`, `A / B` → hai câu, `kilogram(s)` → `kilograms`.
+
+```bash
+# Cần Python có edge-tts, FFmpeg trong PATH, Node + node_modules
+npm run audio:final            # chỉ render file còn thiếu
+npm run audio:final -- --force # render lại toàn bộ
+```
+
+Sau khi sửa nội dung ôn tập, chạy lại lệnh trên; script tự xóa file không còn dùng và ghi `public/audio/final/manifest.json` (gồm văn bản của từng clip để nghe kiểm tra). Service worker không chặn request `/audio/` để Android nhận đúng phản hồi Range 206.

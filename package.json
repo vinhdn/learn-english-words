@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "audio:generate": "node scripts/generate-audio.mjs",
+    "audio:final": "python scripts/generate-final-audio.py",
     "check": "tsc -b --pretty false",
     "preview": "vite preview --host 0.0.0.0"
   },
